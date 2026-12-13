@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: ShadowSniper
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Shadow Sniper
+  rarity: 3
+  rarityColor: {r: 0.78, g: 0.35, b: 1, a: 1}
+  fireMode: 10
+  energyCost: 7
+  damage: 9
+  fireCooldown: 0.78
+  projectileSpeed: 24
+  projectileCount: 1
+  spreadAngle: 0
+  projectileLifetime: 2
+  projectileScale: 1.1
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 1, g: 0.23921569, b: 0.43137255, a: 1}
+  lightRadius: 3
+  lightIntensity: 2.2
+  muzzleFlashIntensity: 3
+  muzzleFlashRadius: 4.2
+  muzzleFlashDuration: 0.12
+  recoilKick: 0.28
+  screenShake: 0.18
+  weaponSprite: {fileID: 1980896568986903340, guid: 9f1cf320b453e41df86df37a6993e9a8, type: 3}
+  projectileSprite: {fileID: 6081844459818296910, guid: 507ec70f1ba2e487b9ad8b05c5dee266, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.72, y: 0}

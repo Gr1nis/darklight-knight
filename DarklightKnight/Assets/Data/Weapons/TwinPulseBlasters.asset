@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: TwinPulseBlasters
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Twin Pulse Blasters
+  rarity: 1
+  rarityColor: {r: 0.32, g: 0.92, b: 0.45, a: 1}
+  fireMode: 9
+  energyCost: 3
+  damage: 2
+  fireCooldown: 0.24
+  projectileSpeed: 14
+  projectileCount: 2
+  spreadAngle: 0
+  projectileLifetime: 2.6
+  projectileScale: 0.85
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 0.29803923, g: 0.9019608, b: 1, a: 1}
+  lightRadius: 2.6
+  lightIntensity: 1.7
+  muzzleFlashIntensity: 1.9
+  muzzleFlashRadius: 2.8
+  muzzleFlashDuration: 0.07
+  recoilKick: 0.13
+  screenShake: 0.05
+  weaponSprite: {fileID: -3218484761361765783, guid: fbed5ce986945482baa0aae12f81dc7e, type: 3}
+  projectileSprite: {fileID: 6081844459818296910, guid: 507ec70f1ba2e487b9ad8b05c5dee266, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.55, y: 0}

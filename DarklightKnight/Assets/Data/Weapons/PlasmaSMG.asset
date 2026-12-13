@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: PlasmaSMG
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Plasma SMG
+  rarity: 1
+  rarityColor: {r: 0.32, g: 0.92, b: 0.45, a: 1}
+  fireMode: 4
+  energyCost: 2
+  damage: 2
+  fireCooldown: 0.1
+  projectileSpeed: 14.5
+  projectileCount: 1
+  spreadAngle: 8
+  projectileLifetime: 2.2
+  projectileScale: 0.8
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 0.44705883, g: 0.8392157, b: 0.80784315, a: 1}
+  lightRadius: 2.2
+  lightIntensity: 1.5
+  muzzleFlashIntensity: 1.4
+  muzzleFlashRadius: 2.2
+  muzzleFlashDuration: 0.05
+  recoilKick: 0.08
+  screenShake: 0.03
+  weaponSprite: {fileID: 6169797620529056696, guid: 25715fa07705c426692bee2c25213d98, type: 3}
+  projectileSprite: {fileID: 6081844459818296910, guid: 507ec70f1ba2e487b9ad8b05c5dee266, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.55, y: 0}

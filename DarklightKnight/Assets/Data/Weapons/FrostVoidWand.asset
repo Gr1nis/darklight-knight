@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: FrostVoidWand
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Frost Void Wand
+  rarity: 2
+  rarityColor: {r: 0.28, g: 0.72, b: 1, a: 1}
+  fireMode: 5
+  energyCost: 5
+  damage: 4
+  fireCooldown: 0.42
+  projectileSpeed: 10.5
+  projectileCount: 1
+  spreadAngle: 0
+  projectileLifetime: 3.5
+  projectileScale: 1
+  explosionRadius: 0
+  maxBounces: 2
+  slowDuration: 2.5
+  slowMultiplier: 0.45
+  lightColor: {r: 0.40784314, g: 0.8901961, b: 1, a: 1}
+  lightRadius: 3.2
+  lightIntensity: 2
+  muzzleFlashIntensity: 1.8
+  muzzleFlashRadius: 2.6
+  muzzleFlashDuration: 0.09
+  recoilKick: 0.14
+  screenShake: 0.06
+  weaponSprite: {fileID: -1034291289714031650, guid: e28053a3a789d464e96fbb87d0ccdade, type: 3}
+  projectileSprite: {fileID: 4200403768463853035, guid: 1ae22746c34d8459d9fa5a59a1b05ded, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.55, y: 0}

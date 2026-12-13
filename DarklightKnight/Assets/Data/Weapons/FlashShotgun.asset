@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: FlashShotgun
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Flash Shotgun
+  rarity: 1
+  rarityColor: {r: 0.32, g: 0.92, b: 0.45, a: 1}
+  fireMode: 1
+  energyCost: 4
+  damage: 2
+  fireCooldown: 0.62
+  projectileSpeed: 12.5
+  projectileCount: 4
+  spreadAngle: 28
+  projectileLifetime: 0.65
+  projectileScale: 0.95
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 1, g: 0.81960785, b: 0.34901962, a: 1}
+  lightRadius: 2.2
+  lightIntensity: 1.5
+  muzzleFlashIntensity: 3.4
+  muzzleFlashRadius: 5.8
+  muzzleFlashDuration: 0.16
+  recoilKick: 0.22
+  screenShake: 0.14
+  weaponSprite: {fileID: 1231828840186783177, guid: 9129b04612fd94d4b8f375e271dc261a, type: 3}
+  projectileSprite: {fileID: -6181941623537094706, guid: 9c881d3b17acd4109875c464d8baa76e, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.6, y: 0}

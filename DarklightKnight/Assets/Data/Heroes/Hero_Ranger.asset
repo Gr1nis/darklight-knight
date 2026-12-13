@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df68a303ac7e042ae99b7b696f346e76, type: 3}
+  m_Name: Hero_Ranger
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.HeroSO
+  heroName: Ranger
+  heroTitle: Shadow Marksman
+  passive: 1
+  passiveDescription: 22% Crit & Fast Dash
+  accentColor: {r: 0.32156864, g: 0.9607843, b: 0.60784316, a: 1}
+  idleFrames:
+  - {fileID: -8154493969204524628, guid: e9a04a98436b54ad4bc508848beb84ae, type: 3}
+  - {fileID: 4624454229676752102, guid: 8d322a0e1ced0430ea8959b2fd0b14aa, type: 3}
+  - {fileID: 4257279122684674883, guid: 7a04f97796046446ab3bb3880a780078, type: 3}
+  - {fileID: -2233033290454150512, guid: 33519c625b19a417a87032b50fc619db, type: 3}
+  runFrames:
+  - {fileID: -8126326419397055989, guid: 0ef10460e5fb6459d88f8ac3e4c7b4aa, type: 3}
+  - {fileID: 5823562197604254011, guid: 32670b7e8d3834b41abcd1fc983f252c, type: 3}
+  - {fileID: 4434501957311210326, guid: e53ab05313eeb4fffa7b73322ec5f956, type: 3}
+  - {fileID: 3882543322116250457, guid: a4fdef8c48a5e4b709936bce6b4b7a88, type: 3}
+  maxHp: 5
+  maxShield: 4
+  maxEnergy: 165
+  moveSpeed: 6.2
+  dashCooldown: 0.76
+  shieldRegenDelay: 3.5
+  baseLanternRadius: 5.2
+  lanternColor: {r: 0.88, g: 1, b: 0.82, a: 1}
+  critChance: 0.22
+  bonusDamage: 0
+  fireRateBonus: 0
+  extraOrbEnergy: 0
+  extraHeal: 0
+  starterPrimary: {fileID: 11400000, guid: de4f3d10e1ef8430e8f6f8c7aad5910b, type: 2}
+  starterSecondary: {fileID: 11400000, guid: c151d9ee5d8034f7db8fde454341f45b, type: 2}

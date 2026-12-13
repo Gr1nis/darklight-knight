@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: DragonFlamethrower
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Dragon Flamethrower
+  rarity: 2
+  rarityColor: {r: 0.28, g: 0.72, b: 1, a: 1}
+  fireMode: 11
+  energyCost: 2
+  damage: 2
+  fireCooldown: 0.11
+  projectileSpeed: 8.5
+  projectileCount: 1
+  spreadAngle: 18
+  projectileLifetime: 0.48
+  projectileScale: 1.1
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 1, g: 0.47843137, b: 0.14117648, a: 1}
+  lightRadius: 3.2
+  lightIntensity: 2.2
+  muzzleFlashIntensity: 2
+  muzzleFlashRadius: 3
+  muzzleFlashDuration: 0.08
+  recoilKick: 0.06
+  screenShake: 0.03
+  weaponSprite: {fileID: 5857242829221482470, guid: b61de2a99984b4241894a418a3708fa1, type: 3}
+  projectileSprite: {fileID: -5649774601471923247, guid: a23904fcdf7ff49d4880c598cfd294cf, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.62, y: 0}

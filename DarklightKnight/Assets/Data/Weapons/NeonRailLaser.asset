@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: NeonRailLaser
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Neon Rail-Laser
+  rarity: 3
+  rarityColor: {r: 0.78, g: 0.35, b: 1, a: 1}
+  fireMode: 3
+  energyCost: 7
+  damage: 7
+  fireCooldown: 0.72
+  projectileSpeed: 0
+  projectileCount: 1
+  spreadAngle: 0
+  projectileLifetime: 0.25
+  projectileScale: 1
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 0.2, g: 1, b: 0.8509804, a: 1}
+  lightRadius: 2.8
+  lightIntensity: 2.2
+  muzzleFlashIntensity: 2.6
+  muzzleFlashRadius: 3.6
+  muzzleFlashDuration: 0.12
+  recoilKick: 0.24
+  screenShake: 0.16
+  weaponSprite: {fileID: -4193611889984451122, guid: ee5f3a8a2e5ab46f2877e3f1e0f0431e, type: 3}
+  projectileSprite: {fileID: 0}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.65, y: 0}

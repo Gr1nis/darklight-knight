@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df68a303ac7e042ae99b7b696f346e76, type: 3}
+  m_Name: Hero_Pyromancer
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.HeroSO
+  heroName: Pyromancer
+  heroTitle: Arcane Conduit
+  passive: 2
+  passiveDescription: +5 Orb Mana & Bright Spells
+  accentColor: {r: 1, g: 0.47843137, b: 0.23921569, a: 1}
+  idleFrames:
+  - {fileID: -2968867086249429800, guid: bccd846bb9f314c0391e25b0728e9fe0, type: 3}
+  - {fileID: 3919174867957437746, guid: 609657ae7ef29450b920c035bc16e2e6, type: 3}
+  - {fileID: 1435791240291674391, guid: 4f2d797c389554a9497f5f15d285a4a3, type: 3}
+  - {fileID: -2245682301408669832, guid: 2931a3c3fd2234163a7865d49115ab9f, type: 3}
+  runFrames:
+  - {fileID: -5034115418236982084, guid: ca52cd30fa932492b8a6cfed90150630, type: 3}
+  - {fileID: -8108683024659116804, guid: c906ab9974d19482fbc1a0d1c7c9b9a2, type: 3}
+  - {fileID: 2014453800706172781, guid: ce63b1317c20c4f8ab86284eeb24c1d9, type: 3}
+  - {fileID: -62427121598111063, guid: 9118386b2481a480aae1e4bcafa86def, type: 3}
+  maxHp: 5
+  maxShield: 5
+  maxEnergy: 230
+  moveSpeed: 5.1
+  dashCooldown: 0.95
+  shieldRegenDelay: 3.5
+  baseLanternRadius: 5
+  lanternColor: {r: 1, g: 0.78, b: 0.52, a: 1}
+  critChance: 0
+  bonusDamage: 0
+  fireRateBonus: 0
+  extraOrbEnergy: 5
+  extraHeal: 0
+  starterPrimary: {fileID: 11400000, guid: 397664c78b9694e3ea5f92c51438655c, type: 2}
+  starterSecondary: {fileID: 11400000, guid: 5a59c381b8b3e4fa585adca58524de7b, type: 2}

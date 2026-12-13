@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df68a303ac7e042ae99b7b696f346e76, type: 3}
+  m_Name: Hero_Assassin
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.HeroSO
+  heroName: Assassin
+  heroTitle: Night Executioner
+  passive: 3
+  passiveDescription: +1 Damage & +15% Attack Speed
+  accentColor: {r: 0.78039217, g: 0.41960785, b: 1, a: 1}
+  idleFrames:
+  - {fileID: 2356794354673344531, guid: cf607801f20dd4c07bbf8f7f55454f7e, type: 3}
+  - {fileID: -7626901540105629599, guid: ac0b96d55a41f430d9d636b9de12173a, type: 3}
+  - {fileID: -6428957742861836520, guid: 19bfccfc881fd4a4b8df962a55c41e09, type: 3}
+  - {fileID: -4807921493845630457, guid: 848ba6cd0fe6c4637960faeab0e0b20d, type: 3}
+  runFrames:
+  - {fileID: -5986459062345008770, guid: ad9070b2b44c844a4910910d8120178e, type: 3}
+  - {fileID: -4665405384387257495, guid: 544514a2aba9843728a6ab69ed4fb928, type: 3}
+  - {fileID: 5052975266596480500, guid: 9497c288ae1524953984c32b45b71263, type: 3}
+  - {fileID: 935688979224805009, guid: d213ee798e21e433d813b3d2fbe17c46, type: 3}
+  maxHp: 6
+  maxShield: 5
+  maxEnergy: 140
+  moveSpeed: 6.5
+  dashCooldown: 0.88
+  shieldRegenDelay: 3.5
+  baseLanternRadius: 4.4
+  lanternColor: {r: 0.84, g: 0.72, b: 1, a: 1}
+  critChance: 0
+  bonusDamage: 1
+  fireRateBonus: 0.15
+  extraOrbEnergy: 0
+  extraHeal: 0
+  starterPrimary: {fileID: 11400000, guid: edfb361afc9704d72b6b8020a697c231, type: 2}
+  starterSecondary: {fileID: 11400000, guid: c49b3c34a791d489b9752e12361b1c93, type: 2}

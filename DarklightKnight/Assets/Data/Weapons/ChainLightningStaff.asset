@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: ChainLightningStaff
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Chain Lightning Staff
+  rarity: 3
+  rarityColor: {r: 0.78, g: 0.35, b: 1, a: 1}
+  fireMode: 7
+  energyCost: 6
+  damage: 5
+  fireCooldown: 0.58
+  projectileSpeed: 0
+  projectileCount: 3
+  spreadAngle: 0
+  projectileLifetime: 0.22
+  projectileScale: 1
+  explosionRadius: 4.5
+  maxBounces: 3
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 0.4862745, g: 0.9098039, b: 1, a: 1}
+  lightRadius: 3.8
+  lightIntensity: 2.4
+  muzzleFlashIntensity: 2.8
+  muzzleFlashRadius: 4.2
+  muzzleFlashDuration: 0.12
+  recoilKick: 0.15
+  screenShake: 0.1
+  weaponSprite: {fileID: 496044507345124986, guid: 5b170356b7cf24286aacb8e876be9a0c, type: 3}
+  projectileSprite: {fileID: 0}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.6, y: 0}

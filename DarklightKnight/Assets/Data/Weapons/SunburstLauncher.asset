@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: SunburstLauncher
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Sunburst Launcher
+  rarity: 3
+  rarityColor: {r: 0.78, g: 0.35, b: 1, a: 1}
+  fireMode: 8
+  energyCost: 7
+  damage: 9
+  fireCooldown: 0.72
+  projectileSpeed: 9
+  projectileCount: 1
+  spreadAngle: 0
+  projectileLifetime: 2.2
+  projectileScale: 1.15
+  explosionRadius: 2.8
+  maxBounces: 2
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 1, g: 0.74509805, b: 0.2, a: 1}
+  lightRadius: 4.5
+  lightIntensity: 2.6
+  muzzleFlashIntensity: 3.2
+  muzzleFlashRadius: 4.6
+  muzzleFlashDuration: 0.14
+  recoilKick: 0.26
+  screenShake: 0.18
+  weaponSprite: {fileID: -5462622595452621112, guid: ef8bf21c58f06480984bfa46b9d4b8cc, type: 3}
+  projectileSprite: {fileID: -5864214319403502337, guid: bbc71c7be57c3411dab0bbae2f6c8f0f, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.65, y: 0}

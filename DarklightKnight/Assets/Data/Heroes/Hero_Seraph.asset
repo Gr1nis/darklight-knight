@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df68a303ac7e042ae99b7b696f346e76, type: 3}
+  m_Name: Hero_Seraph
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.HeroSO
+  heroName: Seraph
+  heroTitle: Radiant Guardian
+  passive: 5
+  passiveDescription: Fast Shield & Golden Halo
+  accentColor: {r: 1, g: 0.8509804, b: 0.4, a: 1}
+  idleFrames:
+  - {fileID: -4502925872424433701, guid: ba952ea2ec14c4f1c98ceadbde7faa46, type: 3}
+  - {fileID: -6272944141223022897, guid: 0712597d0510e4799abc73fbdaa48d0a, type: 3}
+  - {fileID: 1031876066096598382, guid: 2d6141f98efc74ec9bac0f161d25d8d3, type: 3}
+  - {fileID: -3402376114357586730, guid: e2b7474976b624fba876730736cc2473, type: 3}
+  runFrames:
+  - {fileID: 8762378123169026558, guid: 2a43e6dd5020349bdb688c9fcb13ac54, type: 3}
+  - {fileID: 4800495113749455374, guid: bb460b69879c14fb790338df1e6a8c9b, type: 3}
+  - {fileID: -674348324797979943, guid: 336c127f3dad945fb80e2346f275dfd8, type: 3}
+  - {fileID: 4908326418380041932, guid: df206b7434a204727aca450e943a1643, type: 3}
+  maxHp: 6
+  maxShield: 7
+  maxEnergy: 175
+  moveSpeed: 5.5
+  dashCooldown: 0.92
+  shieldRegenDelay: 2.7
+  baseLanternRadius: 6
+  lanternColor: {r: 1, g: 0.95, b: 0.72, a: 1}
+  critChance: 0
+  bonusDamage: 0
+  fireRateBonus: 0
+  extraOrbEnergy: 0
+  extraHeal: 0
+  starterPrimary: {fileID: 11400000, guid: 300c22f1981024730a07397983691709, type: 2}
+  starterSecondary: {fileID: 11400000, guid: a3da1a3d094614296a2b85f6c0fb3660, type: 2}
