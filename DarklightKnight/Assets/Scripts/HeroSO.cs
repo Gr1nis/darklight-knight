@@ -26,6 +26,17 @@ namespace DarklightKnight
         public Sprite[] idleFrames;
         public Sprite[] runFrames;
 
+        public const int IdleFps = 8;
+        public const int RunFps = 12;
+
+        // Stagger the lineup, but use the same poses in the hub and selection cards.
+        public Sprite IdleAt(float seconds)
+        {
+            if (idleFrames == null || idleFrames.Length == 0) return null;
+            int frame = Mathf.FloorToInt(seconds * IdleFps) + 3 * (int)passive;
+            return idleFrames[frame % idleFrames.Length];
+        }
+
         [Header("Core Stats")]
         public int maxHp = 6;
         public int maxShield = 5;

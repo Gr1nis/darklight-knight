@@ -2389,15 +2389,15 @@ Tilemap:
     m_Data: {fileID: 563183007}
   m_TileSpriteArray:
   - m_RefCount: 40
-    m_Data: {fileID: -2352716953642557100, guid: 8c9281743b2c345de9a8af0b978bdaf2, type: 3}
+    m_Data: {fileID: 577240681038535380, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 41
-    m_Data: {fileID: 1592576676271243998, guid: 3504dd811bbfb400e95313bd858ea8e7, type: 3}
+    m_Data: {fileID: 126935141686047043, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 38
-    m_Data: {fileID: 8936970273286017664, guid: c41b3b2f8216b4d36b3f03680229f70c, type: 3}
+    m_Data: {fileID: 564904179682737105, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 40
-    m_Data: {fileID: 4704078750218319668, guid: 0f9fdab91b4b14f7886684f7a9c33660, type: 3}
+    m_Data: {fileID: 397004898083258761, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 39
-    m_Data: {fileID: -230347990380208152, guid: 1246a709d85d94785887c4a55caf1efe, type: 3}
+    m_Data: {fileID: 492484194643783928, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 198
     m_Data:
@@ -2525,7 +2525,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8087077688831398623, guid: 84299c58cbc2e4699bfe69f12cae1617, type: 3}
+  m_Sprite: {fileID: 571393636514081980, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2616,7 +2616,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2638,7 +2638,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -2352716953642557100, guid: 8c9281743b2c345de9a8af0b978bdaf2, type: 3}
+  m_Sprite: {fileID: 577240681038535380, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -3294,13 +3294,13 @@ Tilemap:
     m_Data: {fileID: 880113376}
   m_TileSpriteArray:
   - m_RefCount: 18
-    m_Data: {fileID: -6438638849891278220, guid: aa1af68d1b68842ccb43aabaa4e21f10, type: 3}
+    m_Data: {fileID: 652421018693135285, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 22
-    m_Data: {fileID: 8414966071563501158, guid: b0730ff1ea5da4f4a923530f58345427, type: 3}
+    m_Data: {fileID: 1056397276501602008, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 2
-    m_Data: {fileID: 2860486301958564466, guid: 241ef436cb6cd49239c02c5ff7689640, type: 3}
+    m_Data: {fileID: 331338247129714125, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   - m_RefCount: 2
-    m_Data: {fileID: -2926587615854508265, guid: 6ad94c5674d1a42ac9fbd7b8f49dc6b4, type: 3}
+    m_Data: {fileID: 766461104202568861, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 44
     m_Data:
@@ -3428,7 +3428,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3519,7 +3519,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3714,7 +3714,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3907,7 +3907,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 8414966071563501158, guid: b0730ff1ea5da4f4a923530f58345427, type: 3}
+  m_Sprite: {fileID: 1056397276501602008, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -4045,7 +4045,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 11
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3859465009703210819, guid: 292e42d9b77e849f6832fb4d157bd23e, type: 3}
+  m_Sprite: {fileID: 144023741794380414, guid: 3d4f14c431b058cf7bdbc93a70a6a662, type: 3}
   m_Color: {r: 1, g: 0.22, b: 0.28, a: 0.95}
   m_FlipX: 0
   m_FlipY: 0
@@ -4086,15 +4086,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SimpleSpriteAnimator
   idleFrames:
-  - {fileID: 880797407718513148, guid: 1841a1ee8a2294e8f875bfea2c0f4d71, type: 3}
-  - {fileID: 2591759197632377346, guid: 7ac912a34153f4a0bb96cae144170860, type: 3}
-  - {fileID: 3809598707101749242, guid: 4ad32f9c0ae0b45c5acf4b5e15cc99f8, type: 3}
-  - {fileID: -1552711186346250295, guid: c8ccadd70b8094d6bbfbcba65b0b5859, type: 3}
+  - {fileID: 458975497498277387, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
+  - {fileID: 770417132790661010, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
+  - {fileID: 934654367708179956, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
+  - {fileID: 500293228697174758, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
   runFrames:
-  - {fileID: 880797407718513148, guid: 1841a1ee8a2294e8f875bfea2c0f4d71, type: 3}
-  - {fileID: 2591759197632377346, guid: 7ac912a34153f4a0bb96cae144170860, type: 3}
-  - {fileID: 3809598707101749242, guid: 4ad32f9c0ae0b45c5acf4b5e15cc99f8, type: 3}
-  - {fileID: -1552711186346250295, guid: c8ccadd70b8094d6bbfbcba65b0b5859, type: 3}
+  - {fileID: 458975497498277387, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
+  - {fileID: 770417132790661010, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
+  - {fileID: 934654367708179956, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
+  - {fileID: 500293228697174758, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
   fps: 8
 --- !u!212 &420181236
 SpriteRenderer:
@@ -4145,7 +4145,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 880797407718513148, guid: 1841a1ee8a2294e8f875bfea2c0f4d71, type: 3}
+  m_Sprite: {fileID: 458975497498277387, guid: 90756fd4f07bb6db3d4b88cf54c082b8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4221,16 +4221,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SimpleSpriteAnimator
   idleFrames:
-  - {fileID: 4171610428287715108, guid: 6cd45dce3121348119da6a77ac7ad9da, type: 3}
-  - {fileID: 3142486352412476369, guid: 9aa5b8478babc48b2a800dab7ab4a52a, type: 3}
-  - {fileID: 5311782179231711814, guid: c1ca557c4a8aa4b7294839210d805c9c, type: 3}
-  - {fileID: 430475065234430554, guid: 12f2b5d2b5be94ed3a332062b5ee193d, type: 3}
+  - {fileID: 382952752241697434, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 553433829373743009, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 1037735171776821271, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 281290958645979086, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 1036862323147571075, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 585776380064506656, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 756564936711847772, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 791400281693404657, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 1120293554042124256, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 316534443493830650, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 326973658035259187, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 281029484150375749, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 621218383931845973, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 737801484056208707, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 916536427473320143, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 782301872549604957, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
   runFrames:
-  - {fileID: 4171610428287715108, guid: 6cd45dce3121348119da6a77ac7ad9da, type: 3}
-  - {fileID: 3142486352412476369, guid: 9aa5b8478babc48b2a800dab7ab4a52a, type: 3}
-  - {fileID: 5311782179231711814, guid: c1ca557c4a8aa4b7294839210d805c9c, type: 3}
-  - {fileID: 430475065234430554, guid: 12f2b5d2b5be94ed3a332062b5ee193d, type: 3}
-  fps: 7
+  - {fileID: 287494347950439670, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 1132342826770179059, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 224395304095877288, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 453162720105340937, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 823252528697965060, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 369074430155546101, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 344871589696288294, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  - {fileID: 27038207600592532, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
+  fps: 8
 --- !u!212 &431642565
 SpriteRenderer:
   serializedVersion: 2
@@ -4280,7 +4296,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4171610428287715108, guid: 6cd45dce3121348119da6a77ac7ad9da, type: 3}
+  m_Sprite: {fileID: 382952752241697434, guid: f56baaa7439f233dd9cd9530b10f0e34, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4371,7 +4387,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4462,7 +4478,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4501,13 +4517,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a396ddddd382e492ead169d6125f2d9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SettingsUI
-  modalWindowSprite: {fileID: 4063100655185209229, guid: ca7080c72076a474da1f40cd83a69312, type: 3}
-  btnNormalSprite: {fileID: -229831309717282026, guid: 85b8b3f66ca6242c8ae3a381eb97ed50, type: 3}
-  btnHoverSprite: {fileID: -7915852174838171137, guid: d1466a7b1f35449e18087b82c48800bc, type: 3}
-  btnPressedSprite: {fileID: -625040000746069094, guid: 1e8f8c37dd6a34d0e9693321911697df, type: 3}
-  barBgSprite: {fileID: 5528751899072553585, guid: 524d58e79634f4462ad8f1a0489ee9cc, type: 3}
-  primaryFont: {fileID: 12800000, guid: e3e9ab05fb0524084ae53f973ec239bd, type: 3}
-  bodyFont: {fileID: 12800000, guid: 791bbb314b4114b24a435758a28e11c8, type: 3}
+  modalWindowSprite: {fileID: 21300000, guid: ca7080c72076a474da1f40cd83a69312, type: 3}
+  btnNormalSprite: {fileID: 21300000, guid: 85b8b3f66ca6242c8ae3a381eb97ed50, type: 3}
+  btnHoverSprite: {fileID: 21300000, guid: d1466a7b1f35449e18087b82c48800bc, type: 3}
+  btnPressedSprite: {fileID: 21300000, guid: 1e8f8c37dd6a34d0e9693321911697df, type: 3}
+  barBgSprite: {fileID: 21300000, guid: 524d58e79634f4462ad8f1a0489ee9cc, type: 3}
+  primaryFont: {fileID: 12800000, guid: 751f549f1ef14c22b373b30943629a13, type: 3}
+  bodyFont: {fileID: 12800000, guid: 03662ff240f147b284f96b5e23f9d425, type: 3}
 --- !u!4 &532462171
 Transform:
   m_ObjectHideFlags: 0
@@ -4659,7 +4675,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7706766155818749191, guid: 9912c5223f06b442094cc59f309b320e, type: 3}
+  m_Sprite: {fileID: 368437807482605655, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4785,7 +4801,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -230347990380208152, guid: 1246a709d85d94785887c4a55caf1efe, type: 3}
+  m_Sprite: {fileID: 492484194643783928, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -4853,13 +4869,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SimpleSpriteAnimator
   idleFrames:
-  - {fileID: 3772991926138012708, guid: f61f4f4c1cf66463c845e41522b81ee2, type: 3}
-  - {fileID: 2686985755775956760, guid: 02ff2a13d7a524baea4f8a3bcd87cd68, type: 3}
-  - {fileID: 1977158594421937281, guid: cab4a650e1c324063a82790526fe75c8, type: 3}
+  - {fileID: 840308812561639529, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 925736019278801956, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 597123406712246220, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   runFrames:
-  - {fileID: 3772991926138012708, guid: f61f4f4c1cf66463c845e41522b81ee2, type: 3}
-  - {fileID: 2686985755775956760, guid: 02ff2a13d7a524baea4f8a3bcd87cd68, type: 3}
-  - {fileID: 1977158594421937281, guid: cab4a650e1c324063a82790526fe75c8, type: 3}
+  - {fileID: 840308812561639529, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 925736019278801956, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 597123406712246220, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   fps: 6
 --- !u!212 &568831891
 SpriteRenderer:
@@ -4910,7 +4926,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3772991926138012708, guid: f61f4f4c1cf66463c845e41522b81ee2, type: 3}
+  m_Sprite: {fileID: 840308812561639529, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5105,7 +5121,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5127,7 +5143,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 1592576676271243998, guid: 3504dd811bbfb400e95313bd858ea8e7, type: 3}
+  m_Sprite: {fileID: 126935141686047043, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -5230,7 +5246,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5276,14 +5292,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1d931ae11fded43568879df2109f50db, type: 2}
   - {fileID: 11400000, guid: 1da583c9a79f540fead75bf63970ed0f, type: 2}
   - {fileID: 11400000, guid: f3949724da26c45e096d4f50f17961f7, type: 2}
-  modalWindowSprite: {fileID: 4063100655185209229, guid: ca7080c72076a474da1f40cd83a69312, type: 3}
-  slotIdleSprite: {fileID: -8179306984696992154, guid: 500afeec2040942a2af86fd1a5774c75, type: 3}
-  slotActiveSprite: {fileID: -2736935088416151262, guid: f4a8d662d2c294001915f5a5a6cbca1c, type: 3}
-  btnNormalSprite: {fileID: -229831309717282026, guid: 85b8b3f66ca6242c8ae3a381eb97ed50, type: 3}
-  btnHoverSprite: {fileID: -7915852174838171137, guid: d1466a7b1f35449e18087b82c48800bc, type: 3}
-  btnPressedSprite: {fileID: -625040000746069094, guid: 1e8f8c37dd6a34d0e9693321911697df, type: 3}
-  primaryFont: {fileID: 12800000, guid: e3e9ab05fb0524084ae53f973ec239bd, type: 3}
-  bodyFont: {fileID: 12800000, guid: 791bbb314b4114b24a435758a28e11c8, type: 3}
+  modalWindowSprite: {fileID: 21300000, guid: ca7080c72076a474da1f40cd83a69312, type: 3}
+  slotIdleSprite: {fileID: 21300000, guid: 500afeec2040942a2af86fd1a5774c75, type: 3}
+  slotActiveSprite: {fileID: 21300000, guid: f4a8d662d2c294001915f5a5a6cbca1c, type: 3}
+  btnNormalSprite: {fileID: 21300000, guid: 85b8b3f66ca6242c8ae3a381eb97ed50, type: 3}
+  btnHoverSprite: {fileID: 21300000, guid: d1466a7b1f35449e18087b82c48800bc, type: 3}
+  btnPressedSprite: {fileID: 21300000, guid: 1e8f8c37dd6a34d0e9693321911697df, type: 3}
+  primaryFont: {fileID: 12800000, guid: 751f549f1ef14c22b373b30943629a13, type: 3}
+  bodyFont: {fileID: 12800000, guid: 03662ff240f147b284f96b5e23f9d425, type: 3}
 --- !u!4 &644611337
 Transform:
   m_ObjectHideFlags: 0
@@ -5465,7 +5481,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 11
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3859465009703210819, guid: 292e42d9b77e849f6832fb4d157bd23e, type: 3}
+  m_Sprite: {fileID: 144023741794380414, guid: 3d4f14c431b058cf7bdbc93a70a6a662, type: 3}
   m_Color: {r: 1, g: 0.22, b: 0.28, a: 0.95}
   m_FlipX: 0
   m_FlipY: 0
@@ -10625,7 +10641,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7706766155818749191, guid: 9912c5223f06b442094cc59f309b320e, type: 3}
+  m_Sprite: {fileID: 368437807482605655, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10789,7 +10805,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11008,7 +11024,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -2926587615854508265, guid: 6ad94c5674d1a42ac9fbd7b8f49dc6b4, type: 3}
+  m_Sprite: {fileID: 766461104202568861, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -11156,7 +11172,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 480522333830884734, guid: 059a46171496848dbb2f45e34f0e2d60, type: 3}
+  m_Sprite: {fileID: 1009216030771629587, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11348,13 +11364,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SimpleSpriteAnimator
   idleFrames:
-  - {fileID: 3772991926138012708, guid: f61f4f4c1cf66463c845e41522b81ee2, type: 3}
-  - {fileID: 2686985755775956760, guid: 02ff2a13d7a524baea4f8a3bcd87cd68, type: 3}
-  - {fileID: 1977158594421937281, guid: cab4a650e1c324063a82790526fe75c8, type: 3}
+  - {fileID: 840308812561639529, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 925736019278801956, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 597123406712246220, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   runFrames:
-  - {fileID: 3772991926138012708, guid: f61f4f4c1cf66463c845e41522b81ee2, type: 3}
-  - {fileID: 2686985755775956760, guid: 02ff2a13d7a524baea4f8a3bcd87cd68, type: 3}
-  - {fileID: 1977158594421937281, guid: cab4a650e1c324063a82790526fe75c8, type: 3}
+  - {fileID: 840308812561639529, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 925736019278801956, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 597123406712246220, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   fps: 6
 --- !u!212 &977354767
 SpriteRenderer:
@@ -11405,7 +11421,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3772991926138012708, guid: f61f4f4c1cf66463c845e41522b81ee2, type: 3}
+  m_Sprite: {fileID: 840308812561639529, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11427,7 +11443,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -6438638849891278220, guid: aa1af68d1b68842ccb43aabaa4e21f10, type: 3}
+  m_Sprite: {fileID: 652421018693135285, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -11530,7 +11546,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11725,7 +11741,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 480522333830884734, guid: 059a46171496848dbb2f45e34f0e2d60, type: 3}
+  m_Sprite: {fileID: 1009216030771629587, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11860,7 +11876,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8087077688831398623, guid: 84299c58cbc2e4699bfe69f12cae1617, type: 3}
+  m_Sprite: {fileID: 571393636514081980, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -11951,7 +11967,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12126,7 +12142,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12182,13 +12198,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SimpleSpriteAnimator
   idleFrames:
-  - {fileID: 8266720257362942580, guid: 871abd10afafd48b0bb8ec87b98606c5, type: 3}
-  - {fileID: -660047733847988056, guid: ef1071cb246f444ec8f068633dd33070, type: 3}
-  - {fileID: -2710121879873905711, guid: 50e15e96db73d4aebb9b2e82b01e40b6, type: 3}
+  - {fileID: 81904556727765064, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 437358251111006035, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 618710990124299370, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   runFrames:
-  - {fileID: 8266720257362942580, guid: 871abd10afafd48b0bb8ec87b98606c5, type: 3}
-  - {fileID: -660047733847988056, guid: ef1071cb246f444ec8f068633dd33070, type: 3}
-  - {fileID: -2710121879873905711, guid: 50e15e96db73d4aebb9b2e82b01e40b6, type: 3}
+  - {fileID: 81904556727765064, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 437358251111006035, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 618710990124299370, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   fps: 6
 --- !u!212 &1475559321
 SpriteRenderer:
@@ -12239,7 +12255,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8266720257362942580, guid: 871abd10afafd48b0bb8ec87b98606c5, type: 3}
+  m_Sprite: {fileID: 81904556727765064, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12376,7 +12392,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12398,7 +12414,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 4704078750218319668, guid: 0f9fdab91b4b14f7886684f7a9c33660, type: 3}
+  m_Sprite: {fileID: 397004898083258761, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -12627,14 +12643,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93b77b144ae774f58b49b2221e31f24b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.MainMenuController
-  titleLogoSprite: {fileID: 6501241228221659006, guid: 79841655de5f44e029f4af392ab22ab6, type: 3}
-  stoneFrameSprite: {fileID: 5092026207323221540, guid: 39c761f0c08464379b03c2b31571bd8c, type: 3}
-  modalWindowSprite: {fileID: 4063100655185209229, guid: ca7080c72076a474da1f40cd83a69312, type: 3}
-  btnNormalSprite: {fileID: -229831309717282026, guid: 85b8b3f66ca6242c8ae3a381eb97ed50, type: 3}
-  btnHoverSprite: {fileID: -7915852174838171137, guid: d1466a7b1f35449e18087b82c48800bc, type: 3}
-  btnPressedSprite: {fileID: -625040000746069094, guid: 1e8f8c37dd6a34d0e9693321911697df, type: 3}
-  primaryFont: {fileID: 12800000, guid: e3e9ab05fb0524084ae53f973ec239bd, type: 3}
-  bodyFont: {fileID: 12800000, guid: 791bbb314b4114b24a435758a28e11c8, type: 3}
+  titleLogoSprite: {fileID: 21300000, guid: 79841655de5f44e029f4af392ab22ab6, type: 3}
+  stoneFrameSprite: {fileID: 21300000, guid: 39c761f0c08464379b03c2b31571bd8c, type: 3}
+  modalWindowSprite: {fileID: 21300000, guid: ca7080c72076a474da1f40cd83a69312, type: 3}
+  btnNormalSprite: {fileID: 21300000, guid: 85b8b3f66ca6242c8ae3a381eb97ed50, type: 3}
+  btnHoverSprite: {fileID: 21300000, guid: d1466a7b1f35449e18087b82c48800bc, type: 3}
+  btnPressedSprite: {fileID: 21300000, guid: 1e8f8c37dd6a34d0e9693321911697df, type: 3}
+  primaryFont: {fileID: 12800000, guid: 751f549f1ef14c22b373b30943629a13, type: 3}
+  bodyFont: {fileID: 12800000, guid: 03662ff240f147b284f96b5e23f9d425, type: 3}
 --- !u!4 &1726584010
 Transform:
   m_ObjectHideFlags: 0
@@ -12731,7 +12747,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13000,7 +13016,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13022,7 +13038,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 2860486301958564466, guid: 241ef436cb6cd49239c02c5ff7689640, type: 3}
+  m_Sprite: {fileID: 331338247129714125, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -13125,7 +13141,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13216,7 +13232,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13362,7 +13378,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7706766155818749191, guid: 9912c5223f06b442094cc59f309b320e, type: 3}
+  m_Sprite: {fileID: 368437807482605655, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13453,7 +13469,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13509,13 +13525,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.SimpleSpriteAnimator
   idleFrames:
-  - {fileID: 8266720257362942580, guid: 871abd10afafd48b0bb8ec87b98606c5, type: 3}
-  - {fileID: -660047733847988056, guid: ef1071cb246f444ec8f068633dd33070, type: 3}
-  - {fileID: -2710121879873905711, guid: 50e15e96db73d4aebb9b2e82b01e40b6, type: 3}
+  - {fileID: 81904556727765064, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 437358251111006035, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 618710990124299370, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   runFrames:
-  - {fileID: 8266720257362942580, guid: 871abd10afafd48b0bb8ec87b98606c5, type: 3}
-  - {fileID: -660047733847988056, guid: ef1071cb246f444ec8f068633dd33070, type: 3}
-  - {fileID: -2710121879873905711, guid: 50e15e96db73d4aebb9b2e82b01e40b6, type: 3}
+  - {fileID: 81904556727765064, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 437358251111006035, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
+  - {fileID: 618710990124299370, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   fps: 6
 --- !u!212 &1946208096
 SpriteRenderer:
@@ -13566,7 +13582,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8266720257362942580, guid: 871abd10afafd48b0bb8ec87b98606c5, type: 3}
+  m_Sprite: {fileID: 81904556727765064, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13900,7 +13916,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7706766155818749191, guid: 9912c5223f06b442094cc59f309b320e, type: 3}
+  m_Sprite: {fileID: 368437807482605655, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -13991,7 +14007,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14197,8 +14213,8 @@ MonoBehaviour:
   m_LightType: 4
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 0.13333334, g: 0.16862746, b: 0.3372549, a: 1}
-  m_Intensity: 0.06
+  m_Color: {r: 0.6156863, g: 0.6745098, b: 0.85882354, a: 1}
+  m_Intensity: 0.54
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -14260,7 +14276,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 8936970273286017664, guid: c41b3b2f8216b4d36b3f03680229f70c, type: 3}
+  m_Sprite: {fileID: 564904179682737105, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
@@ -14363,7 +14379,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14454,7 +14470,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4765183759643336510, guid: 364147be3305344d5b28cda339e182c1, type: 3}
+  m_Sprite: {fileID: 228385185397053160, guid: 62b0d878fef0e40e8871707c1b4fc8ec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

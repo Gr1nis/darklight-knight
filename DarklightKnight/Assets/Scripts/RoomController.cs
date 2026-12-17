@@ -76,6 +76,13 @@ namespace DarklightKnight
             if (trap != null && !_traps.Contains(trap)) _traps.Add(trap);
         }
 
+        public bool InBrazierLight(Vector2 point)
+        {
+            foreach (var brazier in _braziers)
+                if (brazier != null && brazier.Illuminates(point)) return true;
+            return false;
+        }
+
         public void RegisterBrazier(LightableBrazier brazier)
         {
             if (brazier != null && !_braziers.Contains(brazier)) _braziers.Add(brazier);
@@ -229,14 +236,13 @@ namespace DarklightKnight
                 _encounterStarted = true;
                 SetDoorsLocked(true);
 
-                int finalFloor = DungeonGenerator.Instance != null ? DungeonGenerator.Instance.maxFloors : 3;
-                if (Type == RoomType.Exit && _floorNumber >= finalFloor)
+                if (Type == RoomType.Exit)
                 {
                     StartCoroutine(SpawnBossRoutine());
                 }
                 else
                 {
-                    _totalWaves = (Type == RoomType.Exit || _floorNumber >= 2) ? 2 : 1;
+                    _totalWaves = _floorNumber >= 2 ? 2 : 1;
                     _currentWave = 0;
                     StartCoroutine(SpawnNextWaveRoutine());
                 }
@@ -349,7 +355,7 @@ namespace DarklightKnight
         private IEnumerator SpawnBossRoutine()
         {
             AudioManager.PlayMusic(MusicTrack.Boss);
-            TestRoomHUD.ShowToast(Loc.Get("toast.boss_awakens"), 2.8f);
+
 
             Vector3 spawnPos = transform.position;
             LightFlash.Spawn(spawnPos, new Color(0.75f, 0.14f, 1f), 4.0f, 6.2f, 0.65f, false, RuntimeVisuals.GetCircleSprite(), 0.7f);
@@ -362,6 +368,8 @@ namespace DarklightKnight
             if (_activeBoss != null)
             {
                 _activeBoss.OnBossDied += HandleBossDied;
+                TestRoomHUD.ShowToast(_activeBoss.Kind == BossKind.VoidWarden ?
+                    Loc.Get("toast.boss_awakens") : _activeBoss.Title, 2.8f);
             }
             else
             {
@@ -371,14 +379,16 @@ namespace DarklightKnight
 
         private void HandleBossDied()
         {
+            bool final = _activeBoss.Kind == BossKind.VoidWarden;
+            string message = final ? Loc.Get("toast.boss_vanquished") : _activeBoss.Title + Loc.Get("toast.floor_win");
             if (_activeBoss != null)
             {
                 _activeBoss.OnBossDied -= HandleBossDied;
                 _activeBoss = null;
             }
 
-            AudioManager.PlayMusic(MusicTrack.Hub);
-            TestRoomHUD.ShowToast(Loc.Get("toast.boss_vanquished"), 3.0f);
+            AudioManager.PlayMusic(final ? MusicTrack.Hub : MusicTrack.Dungeon);
+            TestRoomHUD.ShowToast(message, 3.0f);
             CompleteRoom();
         }
 
@@ -390,9 +400,13 @@ namespace DarklightKnight
             List<Vector3> spawnPositions = PickSpawnPositions(count);
 
             // Telegraph spawn points for 0.45s so spawns are fair and readable in the dark
-            Color telegraphColor = new Color(1f, 0.22f, 0.35f);
+            // The final slot always uses a non-exploding archetype.
+            int eliteIndex = Type == RoomType.Combat && _currentWave == _totalWaves
+                ? spawnPositions.Count - 1 : -1;
+            ElitePower power = eliteIndex >= 0 ? EnemyAI.RollElitePower(_floorNumber) : ElitePower.None;
             for (int i = 0; i < spawnPositions.Count; i++)
             {
+                Color telegraphColor = i == eliteIndex ? EnemyAI.EliteColor(power) : new Color(1f, 0.22f, 0.35f);
                 LightFlash.Spawn(spawnPositions[i], telegraphColor, 2.3f, 2.1f, 0.48f, false, RuntimeVisuals.GetCircleSprite(), 0.45f);
             }
 
@@ -405,10 +419,14 @@ namespace DarklightKnight
             _aliveInWave = 0;
             for (int i = 0; i < spawnPositions.Count; i++)
             {
-                EnemyArchetype archetype = PickArchetypeForFloor(i, count);
+                EnemyArchetype archetype = PickArchetypeForFloor(i, spawnPositions.Count);
                 EnemyAI enemy = gen.SpawnEnemy(archetype, spawnPositions[i], _floorNumber, transform);
                 if (enemy != null)
                 {
+                    if (i == eliteIndex)
+                    {
+                        enemy.Promote(power);
+                    }
                     enemy.OnDied += HandleEnemyDied;
                     _activeEnemies.Add(enemy);
                     _aliveInWave++;
@@ -426,7 +444,7 @@ namespace DarklightKnight
             if (_floorNumber <= 1)
             {
                 // Floor 1: Goblin, Necromancer, VolatileImp
-                if (index % 3 == 2 || (Type == RoomType.Exit && index == count - 1))
+                if (index % 3 == 2 || (Type == RoomType.Combat && !_challengeActive && index == count - 1))
                 {
                     return EnemyArchetype.RangedNecromancer;
                 }
@@ -591,35 +609,24 @@ namespace DarklightKnight
                 }
             }
 
-            // Room-clear reward: scattered coin fountain in center + 30% chance of bonus chest
+            // Keep the portal lane free for the guaranteed boss chest.
             DungeonGenerator gen = DungeonGenerator.Instance;
-            if (Type == RoomType.Combat && gen != null)
+            bool bossReward = Type == RoomType.Exit;
+            if (gen != null && (bossReward || (Type == RoomType.Combat && Random.value < 0.30f)))
             {
-                int coinCount = 5 + _floorNumber * 2;
-                float angleStep = 360f / Mathf.Max(1, coinCount);
-                for (int i = 0; i < coinCount; i++)
+                Vector3 chestPos = transform.position + (bossReward ? new Vector3(2.2f, 0f) : new Vector3(0f, 0.5f));
+                if (!bossReward && PlayerController.Instance != null && Vector2.Distance(chestPos, PlayerController.Instance.transform.position) < 1.15f)
                 {
-                    float angle = (angleStep * i + Random.Range(-18f, 18f)) * Mathf.Deg2Rad;
-                    float speed = Random.Range(2.4f, 4.4f);
-                    Vector2 scatterVel = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * speed;
-                    CoinPickup.SpawnScattered(transform.position, gen.coinFrames, 1, scatterVel);
+                    Vector2 away = ((Vector2)(chestPos - PlayerController.Instance.transform.position)).normalized;
+                    if (away.sqrMagnitude < 0.01f) away = Vector2.up;
+                    chestPos = transform.position + (Vector3)(away * 1.35f);
                 }
-
-                if (Random.value < 0.30f)
+                TreasureChest bonusChest = TreasureChest.Create(chestPos, gen.chestOpenFrames, gen.litSpriteMaterial, transform);
+                if (bonusChest != null)
                 {
-                    Vector3 chestPos = transform.position + new Vector3(0f, 0.5f, 0f);
-                    if (PlayerController.Instance != null && Vector2.Distance(chestPos, PlayerController.Instance.transform.position) < 1.15f)
-                    {
-                        Vector2 away = ((Vector2)(chestPos - PlayerController.Instance.transform.position)).normalized;
-                        if (away.sqrMagnitude < 0.01f) away = Vector2.up;
-                        chestPos = transform.position + (Vector3)(away * 1.35f);
-                    }
-                    TreasureChest bonusChest = TreasureChest.Create(chestPos, gen.chestOpenFrames, gen.litSpriteMaterial, transform);
-                    if (bonusChest != null)
-                    {
-                        BlobShadow.Attach(bonusChest.transform, gen.shadowBlobSprite, new Vector3(0f, -0.34f, 0f), new Vector3(1.05f, 0.6f, 1f), -3);
-                        RegisterPropLight(bonusChest.chestLight);
-                    }
+                    BlobShadow.Attach(bonusChest.transform, gen.shadowBlobSprite, new Vector3(0f, -0.34f, 0f), new Vector3(1.05f, 0.6f, 1f), -3);
+                    bonusChest.BossReward = bossReward;
+                    RegisterPropLight(bonusChest.chestLight);
                 }
             }
 

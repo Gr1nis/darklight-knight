@@ -5,13 +5,13 @@ using UnityEngine.Rendering.Universal;
 namespace DarklightKnight
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class BossVoidWarden : MonoBehaviour, IDamageable
+    public partial class BossVoidWarden : MonoBehaviour, IDamageable
     {
         public static BossVoidWarden ActiveBoss { get; private set; }
 
         [Header("Boss Identity & Stats")]
         public string bossName = "VOID WARDEN";
-        public int maxHp = 110;
+        public int maxHp = WardenHp;
         public Bounds arenaBounds;
 
         [Header("Visuals, Minions & Drops")]
@@ -26,7 +26,7 @@ namespace DarklightKnight
         public Material unlitSpriteMaterial;
 
         public int CurrentHp { get; private set; }
-        public bool IsPhase2 => CurrentHp <= maxHp / 2;
+        public bool IsPhase2 => _enteredPhase2 || CurrentHp <= maxHp / 2;
         public Transform Transform => transform;
 
         public event System.Action OnBossDied;
@@ -86,7 +86,8 @@ namespace DarklightKnight
                 arenaBounds = new Bounds(transform.position, new Vector3(14f, 10f, 0f));
             }
 
-            StartCoroutine(BossAIRoutine());
+            StartCoroutine(Reinforcements());
+            StartCoroutine(Kind == BossKind.VoidWarden ? BossAIRoutine() : FloorRoutine());
         }
 
         private void Update()
@@ -154,13 +155,19 @@ namespace DarklightKnight
             // Pulse boss aura light
             UpdateAuraLight();
 
-            // Phase 2 periodic Light Devour every 12s
+            if (Kind != BossKind.VoidWarden)
+            {
+                UpdateFloorVisuals();
+                return;
+            }
+
+            // Phase 2 periodic Light Devour every 8s
             if (_enteredPhase2 && _cachedPlayer != null && !_cachedPlayer.IsDead)
             {
                 _lightDevourTimer -= Time.deltaTime;
                 if (_lightDevourTimer <= 0f)
                 {
-                    _lightDevourTimer = 12f;
+                    _lightDevourTimer = 8f;
                     CastLightDevour();
                 }
             }
@@ -192,7 +199,7 @@ namespace DarklightKnight
                 if (_isDead) yield break;
 
                 // Clear DPS recovery window
-                float recoveryA = _enteredPhase2 ? 0.95f : 1.2f;
+                float recoveryA = _enteredPhase2 ? 0.44f : 0.75f;
                 yield return WaitScaled(recoveryA);
                 if (_isDead) yield break;
 
@@ -208,7 +215,12 @@ namespace DarklightKnight
                 if (_isDead) yield break;
 
                 // Clear DPS recovery window
-                float recoveryB = _enteredPhase2 ? 0.95f : 1.2f;
+                if (_enteredPhase2)
+                {
+                    yield return WaitScaled(0.35f);
+                    Volley(Vector2.right, 12, 360f, _spiralBaseAngle + 15f, new Color(1f, 0.22f, 0.5f));
+                }
+                float recoveryB = _enteredPhase2 ? 0.46f : 0.75f;
                 yield return WaitScaled(recoveryB);
             }
         }
@@ -233,10 +245,6 @@ namespace DarklightKnight
                 RuntimeVisuals.GetCircleSprite(),
                 0.8f);
 
-            // Spawn 2 VolatileImp minions inside arenaBounds
-            SpawnVolatileImpMinion();
-            SpawnVolatileImpMinion();
-
             yield return new WaitForSeconds(0.7f);
         }
 
@@ -250,12 +258,12 @@ namespace DarklightKnight
                 _auraLight.pointLightOuterRadius = 3.8f;
             }
 
-            yield return WaitScaled(0.45f);
+            yield return WaitScaled(0.34f);
             _telegraphing = false;
             if (_isDead) yield break;
 
             int bulletCount = _enteredPhase2 ? 12 : 10;
-            float bulletSpeed = _enteredPhase2 ? 6.2f : 5.8f;
+            float bulletSpeed = _enteredPhase2 ? 7.4f : 6.6f;
             float angleStep = 360f / bulletCount;
             Color bulletColor = new Color(1f, 0.16f, 0.58f);
             float visualScale = enemyBulletSprite != null ? 1.05f : 0.3f;
@@ -286,7 +294,7 @@ namespace DarklightKnight
                     LightFlash.Spawn(spawnPos, bulletColor, 2.0f, 2.8f, 0.12f, true);
                 }
 
-                yield return new WaitForSeconds(0.05f);
+                yield return new WaitForSeconds(0.037f);
             }
 
             _spiralBaseAngle = (_spiralBaseAngle + 27f) % 360f;
@@ -332,7 +340,7 @@ namespace DarklightKnight
                 _auraLight.pointLightOuterRadius = 4.0f;
             }
 
-            yield return WaitScaled(0.55f);
+            yield return WaitScaled(0.42f);
             _telegraphing = false;
             if (_isDead || _cachedPlayer == null || _cachedPlayer.IsDead) yield break;
 
@@ -343,7 +351,9 @@ namespace DarklightKnight
             Vector3 spawnPos = transform.position + (Vector3)(aimDir * 0.55f);
             Color fanColor = new Color(1f, 0.22f, 0.5f);
             float visualScale = enemyBulletSprite != null ? 1.08f : 0.3f;
-            float[] fanAngles = { -24f, -12f, 0f, 12f, 24f };
+            float[] fanAngles = _enteredPhase2
+                ? new[] { -42f, -28f, -14f, 0f, 14f, 28f, 42f }
+                : new[] { -24f, -12f, 0f, 12f, 24f };
 
             foreach (float offsetDeg in fanAngles)
             {
@@ -351,7 +361,7 @@ namespace DarklightKnight
                 Projectile.Spawn(
                     spawnPos,
                     shotDir,
-                    6.6f,
+                    7.5f,
                     1,
                     false,
                     fanColor,
@@ -457,112 +467,60 @@ namespace DarklightKnight
             return false;
         }
 
-        private void SpawnVolatileImpMinion()
+        private IEnumerator Reinforcements()
         {
-            Vector3 spawnPos = PickMinionSpawnPosition();
-
-            GameObject impGo = new GameObject("VolatileImp_Minion");
-            if (transform.parent != null)
+            yield return new WaitForSeconds(2.4f);
+            int wave = 0;
+            while (!_isDead)
             {
-                impGo.transform.SetParent(transform.parent, false);
+                var gen = DungeonGenerator.Instance;
+                var player = PlayerController.Instance;
+                if (gen == null || player == null || player.IsDead) yield break;
+                _minions.RemoveAll(m => m == null);
+                int cap = Kind == BossKind.VoidWarden ? 5 : 3;
+                int count = Mathf.Min(IsPhase2 ? 3 : 2, cap - _minions.Count);
+                for (int i = 0; i < count; i++)
+                {
+                    if (!TryMinionPosition(player, out Vector3 pos)) continue;
+                    LightFlash.Spawn(pos, new Color(1f, 0.22f, 0.35f), 2.8f, 2.5f, 0.55f, false,
+                        RuntimeVisuals.GetCircleSprite(), 0.45f);
+                    yield return new WaitForSeconds(0.48f);
+                    if (player == null || player.IsDead || gen == null) yield break;
+                    if (!SafeSpawn(pos, player)) continue;
+                    EnemyArchetype type = EnemyArchetype.MeleeGoblin;
+                    if ((wave + i) % 2 == 1)
+                        type = Kind == BossKind.CursedKnight ? EnemyArchetype.VolatileImp :
+                            Kind == BossKind.ElderGuardian ? EnemyArchetype.RangedNecromancer : EnemyArchetype.LaserShaman;
+                    var ally = gen.SpawnEnemy(type, pos, gen.CurrentFloor, transform.parent);
+                    if (ally != null) _minions.Add(ally);
+                }
+                wave++;
+                bool enraged = IsPhase2;
+                float delay = enraged ? 5f : 8f;
+                while (delay > 0f && enraged == IsPhase2)
+                {
+                    delay -= Time.deltaTime;
+                    yield return null;
+                }
             }
-            impGo.transform.position = spawnPos;
-
-            SpriteRenderer sr = impGo.AddComponent<SpriteRenderer>();
-            sr.material = litSpriteMaterial != null ? litSpriteMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
-            sr.sortingOrder = 9;
-            if (impIdleFrames != null && impIdleFrames.Length > 0)
-            {
-                sr.sprite = impIdleFrames[0];
-            }
-            else
-            {
-                sr.sprite = RuntimeVisuals.GetCircleSprite();
-                sr.color = new Color(1f, 0.25f, 0.25f);
-            }
-
-            Rigidbody2D rb = impGo.AddComponent<Rigidbody2D>();
-            rb.gravityScale = 0f;
-            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
-
-            CircleCollider2D col = impGo.AddComponent<CircleCollider2D>();
-            col.radius = 0.34f;
-            col.offset = new Vector2(0f, -0.15f);
-
-            SimpleSpriteAnimator anim = impGo.AddComponent<SimpleSpriteAnimator>();
-            anim.idleFrames = impIdleFrames;
-            anim.runFrames = (impRunFrames != null && impRunFrames.Length > 0) ? impRunFrames : impIdleFrames;
-            anim.fps = 9f;
-
-            GameObject eyesObj = new GameObject("TelegraphEyes");
-            eyesObj.transform.SetParent(impGo.transform, false);
-            eyesObj.transform.localPosition = new Vector3(0f, 0.08f, 0f);
-
-            SpriteRenderer eyesSr = eyesObj.AddComponent<SpriteRenderer>();
-            if (eyesSprite != null)
-            {
-                eyesObj.transform.localScale = Vector3.one * 0.85f;
-                eyesSr.sprite = eyesSprite;
-                eyesSr.color = new Color(1.6f, 1.6f, 1.6f, 1f);
-            }
-            else
-            {
-                eyesObj.transform.localScale = new Vector3(0.22f, 0.1f, 1f);
-                eyesSr.sprite = RuntimeVisuals.GetCircleSprite();
-                eyesSr.color = new Color(1f, 0.12f, 0.18f) * 3f;
-            }
-            eyesSr.material = unlitSpriteMaterial != null ? unlitSpriteMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
-            eyesSr.sortingOrder = 15;
-            eyesSr.enabled = false;
-
-            Light2D eyesLight = eyesObj.AddComponent<Light2D>();
-            eyesLight.lightType = Light2D.LightType.Point;
-            eyesLight.color = new Color(1f, 0.16f, 0.22f);
-            eyesLight.intensity = 1.1f;
-            eyesLight.pointLightInnerRadius = 0.1f;
-            eyesLight.pointLightOuterRadius = 1.4f;
-            eyesLight.shadowsEnabled = false;
-
-            EnemyAI ai = impGo.AddComponent<EnemyAI>();
-            ai.archetype = EnemyArchetype.VolatileImp;
-            ai.InitializeStats(6, 3.5f, 1.4f, 1f);
-            ai.telegraphEyesRenderer = eyesSr;
-            ai.telegraphLight = eyesLight;
-            ai.enemyBulletSprite = enemyBulletSprite;
-            ai.energyOrbSprite = energyOrbSprite;
-            ai.coinFrames = coinFrames;
-            ai.healthPotionSprite = healthPotionSprite;
-            _minions.Add(ai);
-
-            PixelVFXManager.Play(PixelVFXType.ExplosionDark, spawnPos, 0f, 0.9f);
-            LightFlash.Spawn(spawnPos, new Color(1f, 0.2f, 0.35f), 2.4f, 3.0f, 0.25f, true);
         }
 
-        private Vector3 PickMinionSpawnPosition()
+        private bool SafeSpawn(Vector3 pos, PlayerController player)
         {
-            Vector3 playerPos = _cachedPlayer != null ? _cachedPlayer.transform.position : arenaBounds.center;
-            float minX = arenaBounds.min.x + 2.0f;
-            float maxX = arenaBounds.max.x - 2.0f;
-            float minY = arenaBounds.min.y + 2.0f;
-            float maxY = arenaBounds.max.y - 2.0f;
+            return Vector2.Distance(pos, player.transform.position) >= 2.6f &&
+                   Vector2.Distance(pos, transform.position) >= 1.65f && !IsPositionBlocked(pos, 0.55f);
+        }
 
-            if (minX > maxX) { minX = maxX = arenaBounds.center.x; }
-            if (minY > maxY) { minY = maxY = arenaBounds.center.y; }
-
+        private bool TryMinionPosition(PlayerController player, out Vector3 pos)
+        {
             for (int i = 0; i < 20; i++)
             {
-                Vector3 candidate = new Vector3(Random.Range(minX, maxX), Random.Range(minY, maxY), 0f);
-                if (Vector2.Distance(candidate, playerPos) < 2.8f) continue;
-
-                if (IsPositionBlocked(candidate, 0.55f)) continue;
-
-                return candidate;
+                pos = new Vector3(Random.Range(arenaBounds.min.x + 1f, arenaBounds.max.x - 1f),
+                    Random.Range(arenaBounds.min.y + 1f, arenaBounds.max.y - 1f));
+                if (SafeSpawn(pos, player)) return true;
             }
-
-            return new Vector3(
-                Mathf.Clamp(transform.position.x + Random.Range(-2f, 2f), minX, maxX),
-                Mathf.Clamp(transform.position.y + Random.Range(-2f, 2f), minY, maxY),
-                0f);
+            pos = default;
+            return false;
         }
 
         private IEnumerator WaitScaled(float duration)
@@ -627,11 +585,20 @@ namespace DarklightKnight
         {
             if (_isDead) return;
 
+            var exposure = PlayerController.ExposureAt(transform.position);
+            amount = PlayerController.LightDamage(amount, exposure);
             _hasTakenDamage = true;
             bool isKill = (CurrentHp - amount) <= 0;
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
+            if (Kind != BossKind.VoidWarden && !_enteredPhase2 && IsPhase2 && !isKill)
+            {
+                _enteredPhase2 = true;
+                AudioManager.PlaySfx(SfxId.BossDrain, 0.8f);
+                LightFlash.Spawn(transform.position, Kind == BossKind.CursedKnight ? Tide : Spore,
+                    3.5f, 4f, 0.4f, true);
+            }
             _hitFlashTimer = 0.12f;
-            _knockbackVel = knockback * 0.2f; // Subtle knockback resistance
+            if (Kind == BossKind.VoidWarden) _knockbackVel = knockback * 0.2f; // Subtle knockback resistance
             transform.localScale = new Vector3(_baseScale.x * 1.12f, _baseScale.y * 0.9f, _baseScale.z);
 
             AudioManager.PlaySfx(SfxId.HitEnemy);
@@ -639,7 +606,9 @@ namespace DarklightKnight
             FloatingDamageText.Spawn(
                 transform.position + Vector3.up * 0.85f,
                 amount,
-                isKill ? new Color(1f, 0.85f, 0.3f) : Color.white,
+                isKill ? new Color(1f, 0.85f, 0.3f) :
+                    exposure == PlayerController.Exposure.Beacon ? new Color(1f, 0.82f, 0.25f) :
+                    exposure == PlayerController.Exposure.Dark ? new Color(0.72f, 0.55f, 1f) : Color.white,
                 isKill);
 
             if (CurrentHp <= 0)
@@ -693,19 +662,6 @@ namespace DarklightKnight
                 Vector3 burstPos = transform.position + burstOffsets[i];
                 PixelVFXManager.Play(PixelVFXType.ExplosionDark, burstPos, 0f, 1.35f);
                 LightFlash.Spawn(burstPos, new Color(1f, 0.25f, 0.65f), 2.8f, 3.8f, 0.38f, true);
-            }
-
-            // Drop 6-8 CoinPickups (value 5 each = 30-40 gold!)
-            if (coinFrames != null && coinFrames.Length > 0)
-            {
-                int coinCount = Random.Range(6, 9);
-                for (int i = 0; i < coinCount; i++)
-                {
-                    float angle = (i * (360f / coinCount) + Random.Range(-15f, 15f)) * Mathf.Deg2Rad;
-                    float dist = Random.Range(0.45f, 1.35f);
-                    Vector3 offset = new Vector3(Mathf.Cos(angle) * dist, Mathf.Sin(angle) * dist, 0f);
-                    CoinPickup.Spawn(transform.position + offset, coinFrames, 5);
-                }
             }
 
             AudioManager.PlaySfx(SfxId.Explosion);

@@ -18,15 +18,31 @@ MonoBehaviour:
   passiveDescription: 22% Crit & Fast Dash
   accentColor: {r: 0.32156864, g: 0.9607843, b: 0.60784316, a: 1}
   idleFrames:
-  - {fileID: -8154493969204524628, guid: e9a04a98436b54ad4bc508848beb84ae, type: 3}
-  - {fileID: 4624454229676752102, guid: 8d322a0e1ced0430ea8959b2fd0b14aa, type: 3}
-  - {fileID: 4257279122684674883, guid: 7a04f97796046446ab3bb3880a780078, type: 3}
-  - {fileID: -2233033290454150512, guid: 33519c625b19a417a87032b50fc619db, type: 3}
+  - {fileID: 585938986432430337, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 803295274617320073, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 436134194266475351, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 899323293945380043, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 21331322888821699, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 598551210808205860, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 207280204560272377, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 976483517189866594, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 80335960301407438, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 1028949448039988885, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 989485906845715891, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 1083936839976030273, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 798151387124880698, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 737833423353273288, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 636477295838397515, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 632643809696234035, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
   runFrames:
-  - {fileID: -8126326419397055989, guid: 0ef10460e5fb6459d88f8ac3e4c7b4aa, type: 3}
-  - {fileID: 5823562197604254011, guid: 32670b7e8d3834b41abcd1fc983f252c, type: 3}
-  - {fileID: 4434501957311210326, guid: e53ab05313eeb4fffa7b73322ec5f956, type: 3}
-  - {fileID: 3882543322116250457, guid: a4fdef8c48a5e4b709936bce6b4b7a88, type: 3}
+  - {fileID: 822134408313815115, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 789092674481326259, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 704412542602693640, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 1124427478079829673, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 334115577756509592, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 1109304848831370493, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 299212336972597195, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
+  - {fileID: 851799483042084801, guid: 3bd721837ffc5951a9798d4ff52338d5, type: 3}
   maxHp: 5
   maxShield: 4
   maxEnergy: 165
@@ -41,4 +57,4 @@ MonoBehaviour:
   extraOrbEnergy: 0
   extraHeal: 0
   starterPrimary: {fileID: 11400000, guid: de4f3d10e1ef8430e8f6f8c7aad5910b, type: 2}
-  starterSecondary: {fileID: 11400000, guid: c151d9ee5d8034f7db8fde454341f45b, type: 2}
+  starterSecondary: {fileID: 0}

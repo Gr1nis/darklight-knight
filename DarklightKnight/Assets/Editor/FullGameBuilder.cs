@@ -46,6 +46,7 @@ namespace DarklightKnight.Editor
         [MenuItem("DarklightKnight/Build Complete Game (All Scenes)")]
         public static void BuildCompleteGame()
         {
+            showcaseSprites = null;
             ConfigureAllPixelSprites();
 
             if (!Directory.Exists("Assets/Scenes"))
@@ -93,7 +94,7 @@ namespace DarklightKnight.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("DarklightKnight: Successfully built complete game (6 Heroes, 14 Weapons, HD-2D Post-Processing, Biomes, Living Hub, DungeonRun)!");
+            Debug.Log("DarklightKnight: Successfully built complete game (6 Heroes, 20 Weapons, HD-2D Post-Processing, Biomes, Living Hub, DungeonRun)!");
         }
 
         // =========================================================================
@@ -101,7 +102,7 @@ namespace DarklightKnight.Editor
         // =========================================================================
         private static WeaponSO[] CreateOrUpdateAllWeapons()
         {
-            List<WeaponSO> list = new List<WeaponSO>(14)
+            List<WeaponSO> list = new List<WeaponSO>(20)
             {
                 // 1. EnergyPistol (Common, 0 EN, 2 dmg, 0.20s CD)
                 CreateOrUpdateWeapon("EnergyPistol", w =>
@@ -567,6 +568,11 @@ namespace DarklightKnight.Editor
             };
 
             AssetDatabase.SaveAssets();
+            foreach (string key in new[] { "IceFork", "CinderDrum", "ThornBow", "OrbitCoil", "Daybreak", "NightTide" })
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<WeaponSO>($"{WeaponsDir}/{key}.asset");
+                if (asset != null) list.Add(asset);
+            }
             return list.ToArray();
         }
 
@@ -590,16 +596,6 @@ namespace DarklightKnight.Editor
         private static HeroSO[] CreateOrUpdateAllHeroes()
         {
             WeaponSO energyPistol = LoadWeapon("EnergyPistol");
-            WeaponSO flashShotgun = LoadWeapon("FlashShotgun");
-            WeaponSO shadowSniper = LoadWeapon("ShadowSniper");
-            WeaponSO arcaneFireStaff = LoadWeapon("ArcaneFireStaff");
-            WeaponSO frostVoidWand = LoadWeapon("FrostVoidWand");
-            WeaponSO plasmaKatana = LoadWeapon("PlasmaKatana");
-            WeaponSO twinPulseBlasters = LoadWeapon("TwinPulseBlasters");
-            WeaponSO dragonFlamethrower = LoadWeapon("DragonFlamethrower");
-            WeaponSO sunburstLauncher = LoadWeapon("SunburstLauncher");
-            WeaponSO chainLightningStaff = LoadWeapon("ChainLightningStaff");
-            WeaponSO homingStarWand = LoadWeapon("HomingStarWand");
 
             List<HeroSO> heroes = new List<HeroSO>(6)
             {
@@ -610,8 +606,6 @@ namespace DarklightKnight.Editor
                     h.passive = HeroPassive.IronGuard;
                     h.passiveDescription = "Dash Shockwave";
                     h.accentColor = HexColor("#59D6FF", Color.cyan);
-                    h.idleFrames = LoadFrameSequence("knight_m_idle_anim_f", 4);
-                    h.runFrames = LoadFrameSequence("knight_m_run_anim_f", 4);
                     h.maxHp = 6;
                     h.maxShield = 6;
                     h.maxEnergy = 150;
@@ -626,7 +620,7 @@ namespace DarklightKnight.Editor
                     h.extraOrbEnergy = 0f;
                     h.extraHeal = 0;
                     h.starterPrimary = energyPistol;
-                    h.starterSecondary = flashShotgun;
+                    h.starterSecondary = null;
                 }),
                 CreateOrUpdateHero("Hero_Ranger", h =>
                 {
@@ -635,8 +629,6 @@ namespace DarklightKnight.Editor
                     h.passive = HeroPassive.EagleEye;
                     h.passiveDescription = "22% Crit & Fast Dash";
                     h.accentColor = HexColor("#52F59B", Color.green);
-                    h.idleFrames = LoadFrameSequence("elf_m_idle_anim_f", 4);
-                    h.runFrames = LoadFrameSequence("elf_m_run_anim_f", 4);
                     h.maxHp = 5;
                     h.maxShield = 4;
                     h.maxEnergy = 165;
@@ -651,7 +643,7 @@ namespace DarklightKnight.Editor
                     h.extraOrbEnergy = 0f;
                     h.extraHeal = 0;
                     h.starterPrimary = energyPistol;
-                    h.starterSecondary = shadowSniper;
+                    h.starterSecondary = null;
                 }),
                 CreateOrUpdateHero("Hero_Pyromancer", h =>
                 {
@@ -660,8 +652,6 @@ namespace DarklightKnight.Editor
                     h.passive = HeroPassive.ManaConduit;
                     h.passiveDescription = "+5 Orb Mana & Bright Spells";
                     h.accentColor = HexColor("#FF7A3D", new Color(1f, 0.48f, 0.24f));
-                    h.idleFrames = LoadFrameSequence("wizzard_m_idle_anim_f", 4);
-                    h.runFrames = LoadFrameSequence("wizzard_m_run_anim_f", 4);
                     h.maxHp = 5;
                     h.maxShield = 5;
                     h.maxEnergy = 230;
@@ -675,8 +665,8 @@ namespace DarklightKnight.Editor
                     h.fireRateBonus = 0f;
                     h.extraOrbEnergy = 5f;
                     h.extraHeal = 0;
-                    h.starterPrimary = arcaneFireStaff;
-                    h.starterSecondary = frostVoidWand;
+                    h.starterPrimary = energyPistol;
+                    h.starterSecondary = null;
                 }),
                 CreateOrUpdateHero("Hero_Assassin", h =>
                 {
@@ -685,8 +675,6 @@ namespace DarklightKnight.Editor
                     h.passive = HeroPassive.Executioner;
                     h.passiveDescription = "+1 Damage & +15% Attack Speed";
                     h.accentColor = HexColor("#C76BFF", Color.magenta);
-                    h.idleFrames = LoadFrameSequence("lizard_m_idle_anim_f", 4);
-                    h.runFrames = LoadFrameSequence("lizard_m_run_anim_f", 4);
                     h.maxHp = 6;
                     h.maxShield = 5;
                     h.maxEnergy = 140;
@@ -700,8 +688,8 @@ namespace DarklightKnight.Editor
                     h.fireRateBonus = 0.15f;
                     h.extraOrbEnergy = 0f;
                     h.extraHeal = 0;
-                    h.starterPrimary = plasmaKatana;
-                    h.starterSecondary = twinPulseBlasters;
+                    h.starterPrimary = energyPistol;
+                    h.starterSecondary = null;
                 }),
                 CreateOrUpdateHero("Hero_Alchemist", h =>
                 {
@@ -710,8 +698,6 @@ namespace DarklightKnight.Editor
                     h.passive = HeroPassive.AlchemicalBrew;
                     h.passiveDescription = "+1 Bonus Heal & Wide Lantern";
                     h.accentColor = HexColor("#7AE86B", Color.green);
-                    h.idleFrames = LoadFrameSequence("doc_idle_anim_f", 4);
-                    h.runFrames = LoadFrameSequence("doc_run_anim_f", 4);
                     h.maxHp = 8;
                     h.maxShield = 5;
                     h.maxEnergy = 180;
@@ -725,8 +711,8 @@ namespace DarklightKnight.Editor
                     h.fireRateBonus = 0f;
                     h.extraOrbEnergy = 0f;
                     h.extraHeal = 1;
-                    h.starterPrimary = dragonFlamethrower;
-                    h.starterSecondary = sunburstLauncher;
+                    h.starterPrimary = energyPistol;
+                    h.starterSecondary = null;
                 }),
                 CreateOrUpdateHero("Hero_Seraph", h =>
                 {
@@ -735,8 +721,6 @@ namespace DarklightKnight.Editor
                     h.passive = HeroPassive.HaloRadiance;
                     h.passiveDescription = "Fast Shield & Golden Halo";
                     h.accentColor = HexColor("#FFD966", Color.yellow);
-                    h.idleFrames = LoadFrameSequence("angel_idle_anim_f", 4);
-                    h.runFrames = LoadFrameSequence("angel_run_anim_f", 4);
                     h.maxHp = 6;
                     h.maxShield = 7;
                     h.maxEnergy = 175;
@@ -750,8 +734,8 @@ namespace DarklightKnight.Editor
                     h.fireRateBonus = 0f;
                     h.extraOrbEnergy = 0f;
                     h.extraHeal = 0;
-                    h.starterPrimary = chainLightningStaff;
-                    h.starterSecondary = homingStarWand;
+                    h.starterPrimary = energyPistol;
+                    h.starterSecondary = null;
                 })
             };
 
@@ -769,6 +753,27 @@ namespace DarklightKnight.Editor
                 AssetDatabase.CreateAsset(asset, path);
             }
             configure?.Invoke(asset);
+            string hero = assetName.Substring("Hero_".Length);
+            string atlas = $"Assets/Art/Heroes/{hero}.png";
+            var sprites = new Dictionary<string, Sprite>();
+            foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(atlas))
+                if (obj is Sprite sprite) sprites.Add(sprite.name, sprite);
+
+            // Import order is not guaranteed. Each atlas stores two idle rows and one run row.
+            Sprite[] Sequence(string clip, int count)
+            {
+                var frames = new Sprite[count];
+                for (int i = 0; i < count; i++)
+                {
+                    string key = $"{hero}_{clip}_{i:00}";
+                    if (!sprites.TryGetValue(key, out frames[i]))
+                        throw new InvalidOperationException($"Missing sprite {key} in {atlas}");
+                }
+                return frames;
+            }
+
+            asset.idleFrames = Sequence("Idle", 16);
+            asset.runFrames = Sequence("Run", 8);
             EditorUtility.SetDirty(asset);
             return asset;
         }
@@ -807,7 +812,7 @@ namespace DarklightKnight.Editor
             allHeroes = LoadAllHeroesFromDisk();
 
             CreateCamera(5.6f, false);
-            CreateGlobalDarknessLight(0.06f, HexColor("#222B56", new Color(0.13f, 0.17f, 0.34f, 1f)));
+            CreateGlobalDarknessLight(0.54f, HexColor("#9CACDB", new Color(0.13f, 0.17f, 0.34f, 1f)));
             CreateGlobalVolume(volumeProfile);
 
             // Stone dungeon hall Tilemap (floor_1..5, 2-tile north wall wall_top_mid + wall_mid)
@@ -859,14 +864,14 @@ namespace DarklightKnight.Editor
             knightObj.transform.SetParent(propsRoot.transform, false);
             knightObj.transform.position = new Vector3(-1.35f, 0.55f, 0f);
             SpriteRenderer knightSr = knightObj.AddComponent<SpriteRenderer>();
-            Sprite[] knightIdle = LoadFrameSequence("knight_m_idle_anim_f", 4);
+            Sprite[] knightIdle = allHeroes[0].idleFrames;
             knightSr.sprite = knightIdle.Length > 0 ? knightIdle[0] : null;
             knightSr.material = litMat;
             knightSr.sortingOrder = 10;
             SimpleSpriteAnimator knightAnim = knightObj.AddComponent<SimpleSpriteAnimator>();
             knightAnim.idleFrames = knightIdle;
-            knightAnim.runFrames = knightIdle;
-            knightAnim.fps = 7f;
+            knightAnim.runFrames = allHeroes[0].runFrames;
+            knightAnim.fps = HeroSO.IdleFps;
             AddPointLight(knightObj.transform, "KnightLantern", new Color(1f, 0.88f, 0.64f), 1.4f, 0.4f, 3.6f, true);
             BlobShadow.Attach(knightObj.transform, shadowBlob, new Vector3(0f, -0.38f, 0f), new Vector3(0.95f, 0.55f, 1f), -3, unlitMat);
 
@@ -907,7 +912,7 @@ namespace DarklightKnight.Editor
             allHeroes = LoadAllHeroesFromDisk();
 
             CameraFollow camFollow = CreateCamera(6.2f, true);
-            CreateGlobalDarknessLight(0.20f, HexColor("#3A3858", new Color(0.23f, 0.22f, 0.35f, 1f)));
+            CreateGlobalDarknessLight(0.83f, HexColor("#C8C5E6", new Color(0.23f, 0.22f, 0.35f, 1f)));
             CreateGlobalVolume(volumeProfile);
 
             // 18x14 Cozy Sanctuary Tilemap with 2-tile north wall & CompositeCollider2D
@@ -936,7 +941,7 @@ namespace DarklightKnight.Editor
             CreateAnimatedWallFountain(hubDeco.transform, "HubFountain_Right", new Vector3(4.2f, 6.0f, 0f), litMat, unlitMat, true);
 
             // Central Animated Bonfire (Light2D radius 6.5f) + grounded shadow + rising embers
-            GameObject hubFire = CreateAnimatedBonfire("SanctuaryBonfire", Vector3.zero, unlitMat, 6.5f, 2.4f, false, shadowBlob);
+            GameObject hubFire = CreateAnimatedBonfire("SanctuaryBonfire", Vector3.zero, unlitMat, 6.5f, 1.65f, false, shadowBlob);
             DungeonAtmosphere.AttachEmbers(hubFire.transform, new Color(1f, 0.62f, 0.24f), 7f, unlitMat);
 
             // 6 Interactive HubHeroNPCs seated around the cozy campfire (Soul Knight Living Room!)
@@ -964,7 +969,7 @@ namespace DarklightKnight.Editor
 
                     SpriteRenderer npcSr = npcObj.AddComponent<SpriteRenderer>();
                     npcSr.sprite = (hero.idleFrames != null && hero.idleFrames.Length > 0) ? hero.idleFrames[0] : LoadFrame("knight_m_idle_anim_f0.png");
-                    npcSr.material = litMat;
+                    npcSr.material = unlitMat;
                     npcSr.sortingOrder = 9;
                     npcSr.flipX = heroSpots[i].x > 0f;
 
@@ -973,7 +978,7 @@ namespace DarklightKnight.Editor
                     npc.heroIndex = i;
 
                     BlobShadow.Attach(npcObj.transform, shadowBlob, new Vector3(0f, -0.38f, 0f), new Vector3(0.95f, 0.55f, 1f), -3, unlitMat);
-                    AddPointLight(npcObj.transform, "HeroAccentLight", hero.accentColor, 0.95f, 0.2f, 2.2f, false);
+                    AddPointLight(npcObj.transform, "HeroAccentLight", hero.accentColor, 0.64f, 0.2f, 2.2f, false);
                 }
             }
 
@@ -998,7 +1003,7 @@ namespace DarklightKnight.Editor
             WeaponSO energyPistol = AssetDatabase.LoadAssetAtPath<WeaponSO>($"{WeaponsDir}/EnergyPistol.asset");
 
             GameObject firstRack = CreateHubWeaponRack("WeaponRack_Shotgun", new Vector3(-6.0f, 2.8f, 0f), flashShotgun, 0, litMat, unlitMat, shadowBlob);
-            WorldLabel.Attach(firstRack.transform, "world.armory", new Color(0.75f, 0.92f, 1f, 0.95f), 1.15f);
+            WorldLabel.Attach(firstRack.transform, "world.armory", new Color(0.75f, 0.92f, 1f, 0.95f), -0.95f);
             CreateHubWeaponRack("WeaponRack_Katana", new Vector3(-6.0f, 0.9f, 0f), plasmaKatana, 3, litMat, unlitMat, shadowBlob);
             CreateHubWeaponRack("WeaponRack_FireStaff", new Vector3(-6.0f, -1.0f, 0f), arcaneFireStaff, 1, litMat, unlitMat, shadowBlob);
             CreateHubWeaponRack("WeaponRack_FrostWand", new Vector3(-6.0f, -2.9f, 0f), frostVoidWand, 2, litMat, unlitMat, shadowBlob);
@@ -1050,7 +1055,11 @@ namespace DarklightKnight.Editor
             camFollow.target = playerObj.transform;
 
             // HubManager + Shared Managers + Unified Pixel UI
-            new GameObject("HubManager").AddComponent<HubManager>();
+            var hubManager = new GameObject("HubManager").AddComponent<HubManager>();
+            hubManager.sunSealSprite = LoadCustomSprite("sun_seal.png");
+            hubManager.ivySprite = LoadCustomSprite("ivy.png");
+            hubManager.candleSprite = LoadCustomSprite("votives.png");
+            hubManager.rubbleSprite = LoadCustomSprite("rubble.png");
             CreateSharedManagers(litMat);
             CreateCrosshair();
             CreateGameHUD();
@@ -1086,6 +1095,7 @@ namespace DarklightKnight.Editor
             gen.wallCompositeCollider = wallComposite;
 
             // Architecture Sprites
+            gen.biomes = new[] { LoadBiome("Flood"), LoadBiome("Grove"), LoadBiome("Abyss") };
             gen.floorSprites = new[]
             {
                 LoadFrame("floor_1.png"),
@@ -1147,6 +1157,8 @@ namespace DarklightKnight.Editor
             gen.necroFrames = LoadFrameSequence("necromancer_anim_f", 4);
             gen.shamanFrames = LoadSpriteSequence(CustomArtDir, "enemy_shaman_f", 4, null);
             gen.mimicFrames = LoadFrameSequence("chest_mimic_open_anim_f", 3);
+            gen.knightFrames = LoadSpriteSequence(CustomArtDir, "CursedKnight_f", 8, null);
+            gen.guardianFrames = LoadSpriteSequence(CustomArtDir, "ElderGuardian_f", 8, null);
             gen.bossFrames = LoadSpriteSequence(CustomArtDir, "boss_void_warden_f", 4, null);
             gen.bossEyesSprite = LoadCustomSprite("boss_void_eyes.png");
 
@@ -1162,6 +1174,15 @@ namespace DarklightKnight.Editor
             gen.shadowBlobSprite = LoadCustomSprite("shadow_blob.png");
             gen.carpetRedSprite = LoadCustomSprite("prop_carpet_red.png");
             gen.carpetBlueSprite = LoadCustomSprite("prop_carpet_blue.png");
+            gen.sunSealSprite = LoadCustomSprite("sun_seal.png");
+            gen.ivySprite = LoadCustomSprite("ivy.png");
+            gen.candleSprite = LoadCustomSprite("votives.png");
+            gen.rubbleSprite = LoadCustomSprite("rubble.png");
+            gen.chasmSprite = LoadCustomSprite("chasm.png");
+            gen.lanternSprite = LoadCustomSprite("cage_lantern.png");
+            gen.borderSprite = LoadCustomSprite("inlaid_border.png");
+            gen.mossSprite = LoadCustomSprite("floor_moss.png");
+            gen.crateSprite = LoadCustomSprite("crate.png");
             gen.globalDarknessLight = globalDarkness;
 
             // Player
@@ -1304,21 +1325,25 @@ namespace DarklightKnight.Editor
         {
             GameObject hudObj = new GameObject("GameHUD");
             GameHUD hud = hudObj.AddComponent<GameHUD>();
-            hud.stoneFrameSprite = LoadCustomSprite("ui_stone_frame.png");
             hud.barBgSprite = LoadCustomSprite("ui_bar_bg.png");
-            hud.slotFrameSprite = LoadCustomSprite("ui_slot_frame.png");
-            hud.slotActiveSprite = LoadCustomSprite("ui_hud_slot_active.png");
-            hud.heroBadgeSprite = LoadCustomSprite("ui_hero_badge.png");
-            hud.vitalsPlateSprite = LoadCustomSprite("ui_hud_vitals_plate.png");
-            hud.portraitRingSprite = LoadCustomSprite("ui_hud_portrait_ring.png");
             hud.slotIdleSprite = LoadCustomSprite("ui_hud_slot_idle.png");
             hud.keycapSprite = LoadCustomSprite("ui_hud_keycap.png");
             hud.bossBarFrameSprite = LoadCustomSprite("ui_boss_bar_frame.png");
-            hud.heartSprite = LoadFrame("ui_heart_full.png");
-            hud.shieldSprite = LoadCustomSprite("ui_icon_shield.png");
-            hud.energySprite = LoadCustomSprite("ui_icon_energy.png");
-            hud.flareSprite = LoadCustomSprite("ui_icon_flare.png");
-            hud.coinSprite = LoadCustomSprite("ui_icon_coin.png");
+            hud.plateArt = LoadCustomSprite("ui_knight_plate.png");
+            hud.slotArt = LoadCustomSprite("ui_knight_slot.png");
+            hud.selectedArt = LoadCustomSprite("ui_knight_selected.png");
+            hud.keyArt = LoadCustomSprite("ui_knight_key.png");
+            hud.hotkeyArt = LoadCustomSprite("ui_knight_hotkey.png");
+            hud.trackArt = LoadCustomSprite("ui_knight_track.png");
+            hud.hpArt = LoadCustomSprite("ui_knight_hp.png");
+            hud.armorArt = LoadCustomSprite("ui_knight_armor.png");
+            hud.manaArt = LoadCustomSprite("ui_knight_mana.png");
+            hud.heartArt = LoadCustomSprite("ui_knight_heart.png");
+            hud.shieldArt = LoadCustomSprite("ui_knight_shield.png");
+            hud.boltArt = LoadCustomSprite("ui_knight_bolt.png");
+            hud.coinArt = LoadCustomSprite("ui_knight_coin.png");
+            hud.lanternArt = LoadCustomSprite("ui_knight_lantern.png");
+            hud.dashArt = LoadCustomSprite("ui_knight_dash.png");
             hud.primaryFont = LoadPrimaryFont();
             hud.bodyFont = LoadBodyFont();
         }
@@ -1326,10 +1351,7 @@ namespace DarklightKnight.Editor
         private static void CreateMinimapHUD()
         {
             GameObject mapObj = new GameObject("MinimapHUD");
-            MinimapHUD map = mapObj.AddComponent<MinimapHUD>();
-            map.stoneFrameSprite = LoadCustomSprite("ui_stone_frame.png");
-            map.primaryFont = LoadPrimaryFont();
-            map.bodyFont = LoadBodyFont();
+            mapObj.AddComponent<MinimapHUD>();
         }
 
         private static void CreatePerkSelectionUI()
@@ -1633,6 +1655,10 @@ namespace DarklightKnight.Editor
             Tile wallMidTile = CreateTile(LoadFrame("wall_mid.png"));
             Tile wallTopTile = CreateTile(LoadFrame("wall_top_mid.png"));
 
+            // Block the entire grid cell even when the visible wall cap is shorter.
+            wallMidTile.colliderType = Tile.ColliderType.Grid;
+            wallTopTile.colliderType = Tile.ColliderType.Grid;
+
             int minX = -width / 2;
             int maxX = minX + width - 1;
             int minY = -height / 2;
@@ -1659,6 +1685,8 @@ namespace DarklightKnight.Editor
                 wallTilemap.SetTile(new Vector3Int(x, maxY + 1, 0), wallTopTile);
             }
 
+            // The composite is manual. Flush the tile changes before baking the scene.
+            wallTilemap.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
             wallComposite.GenerateGeometry();
         }
 
@@ -1720,7 +1748,7 @@ namespace DarklightKnight.Editor
             player.transform.position = spawnPos;
 
             SpriteRenderer sr = player.AddComponent<SpriteRenderer>();
-            sr.sprite = LoadFrame("knight_m_idle_anim_f0.png");
+            sr.sprite = allHeroes[0].idleFrames[0];
             sr.material = litMat;
             sr.sortingOrder = 10;
 
@@ -1734,9 +1762,9 @@ namespace DarklightKnight.Editor
             col.offset = new Vector2(0f, -0.25f);
 
             SimpleSpriteAnimator anim = player.AddComponent<SimpleSpriteAnimator>();
-            anim.idleFrames = LoadFrameSequence("knight_m_idle_anim_f", 4);
-            anim.runFrames = LoadFrameSequence("knight_m_run_anim_f", 4);
-            anim.fps = 9f;
+            anim.idleFrames = allHeroes[0].idleFrames;
+            anim.runFrames = allHeroes[0].runFrames;
+            anim.fps = HeroSO.IdleFps;
 
             GameObject lanternObj = new GameObject("PlayerLantern");
             lanternObj.transform.SetParent(player.transform, false);
@@ -1901,6 +1929,19 @@ namespace DarklightKnight.Editor
             string file = Path.GetFileName(path);
             switch (file)
             {
+                case "ui_knight_plate.png":
+                    return new Vector4(12f, 12f, 12f, 12f);
+                case "ui_knight_slot.png":
+                case "ui_knight_selected.png":
+                case "ui_knight_key.png":
+                case "ui_knight_hotkey.png":
+                    return new Vector4(9f, 9f, 9f, 9f);
+                case "ui_knight_track.png":
+                    return new Vector4(3f, 3f, 3f, 3f);
+                case "ui_knight_hp.png":
+                case "ui_knight_armor.png":
+                case "ui_knight_mana.png":
+                    return new Vector4(2f, 2f, 2f, 2f);
                 case "ui_stone_frame.png":
                     return new Vector4(8f, 8f, 8f, 8f);
                 case "ui_btn_normal.png":
@@ -1957,6 +1998,20 @@ namespace DarklightKnight.Editor
                 changed = true;
             }
 
+            // These PNGs are individual sprites. Automatic slicing loses detached
+            // details (logo, eyes, embers) and ignores the importer-level border.
+            string fileName = Path.GetFileName(path);
+            bool wholeSprite = nineSliceBorder.HasValue ||
+                (path.StartsWith(CustomArtDir, StringComparison.Ordinal) &&
+                 (fileName.StartsWith("ui_knight_", StringComparison.Ordinal) ||
+                  fileName == "ui_title_logo.png" || fileName == "vfx_eyes.png" ||
+                  fileName == "ui_crosshair.png" || fileName.StartsWith("prop_bonfire_f", StringComparison.Ordinal)));
+            if (wholeSprite && importer.spriteImportMode != SpriteImportMode.Single)
+            {
+                importer.spriteImportMode = SpriteImportMode.Single;
+                changed = true;
+            }
+
             if (nineSliceBorder.HasValue && importer.spriteBorder != nineSliceBorder.Value)
             {
                 importer.spriteBorder = nineSliceBorder.Value;
@@ -2005,7 +2060,7 @@ namespace DarklightKnight.Editor
             bloom.threshold.overrideState = true;
             bloom.threshold.value = 0.80f;
             bloom.intensity.overrideState = true;
-            bloom.intensity.value = 1.45f;
+            bloom.intensity.value = 0.72f;
             bloom.scatter.overrideState = true;
             bloom.scatter.value = 0.68f;
 
@@ -2015,9 +2070,9 @@ namespace DarklightKnight.Editor
 
             ColorAdjustments colorAdj = GetOrAddOverride<ColorAdjustments>(profile);
             colorAdj.contrast.overrideState = true;
-            colorAdj.contrast.value = 14f;
+            colorAdj.contrast.value = 4f;
             colorAdj.saturation.overrideState = true;
-            colorAdj.saturation.value = 12f;
+            colorAdj.saturation.value = 4f;
             colorAdj.postExposure.overrideState = true;
             colorAdj.postExposure.value = 0.12f;
 
@@ -2050,14 +2105,54 @@ namespace DarklightKnight.Editor
             return comp;
         }
 
-        private static Font LoadPrimaryFont() => AssetDatabase.LoadAssetAtPath<Font>(FontsDir + "PressStart2P-Regular.ttf");
+        private static Font LoadPrimaryFont() => AssetDatabase.LoadAssetAtPath<Font>(FontsDir + "Tiny5-Regular.ttf");
         private static Font LoadBodyFont()
         {
-            Font f = AssetDatabase.LoadAssetAtPath<Font>(FontsDir + "PixelifySans.ttf");
+            Font f = AssetDatabase.LoadAssetAtPath<Font>(FontsDir + "Play-Bold.ttf");
             return f != null ? f : LoadPrimaryFont();
         }
-        private static Sprite LoadFrame(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(FramesDir + name);
-        private static Sprite LoadCustomSprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(CustomArtDir + name);
+        private static DungeonGenerator.BiomeArt LoadBiome(string atlas)
+        {
+            Sprite Part(string key)
+            {
+                string name = atlas + "_" + key;
+                return LoadCustomSprite(name + ".png") ?? throw new InvalidOperationException("Missing biome sprite " + name);
+            }
+
+            return new DungeonGenerator.BiomeArt
+            {
+                floors = new[] { Part("floor1"), Part("floor2"), Part("floor3"), Part("floor4"), Part("floor5") },
+                wall = Part("wall"), cap = Part("cap"), rug = Part("rug"), column = Part("column"),
+                canopy = Part("canopy"), banner = Part("banner"), lamp = Part("lamp"),
+                trim = Part("trim"), seal = Part("seal"), chasm = Part("chasm"),
+                accents = new[] { Part("accent0"), Part("accent1"), Part("accent2"), Part("accent3") }
+            };
+        }
+
+        private static Dictionary<string, Sprite> showcaseSprites;
+
+        private static Sprite LoadArtSprite(string directory, string file)
+        {
+            if (showcaseSprites == null)
+            {
+                showcaseSprites = new Dictionary<string, Sprite>();
+                foreach (string atlas in new[] { "Vault", "Relics", "Bestiary", "Details", "Flood", "Grove", "Abyss", "CursedKnight", "ElderGuardian" })
+                {
+                    foreach (var asset in AssetDatabase.LoadAllAssetsAtPath($"Assets/Art/Showcase32/{atlas}.png"))
+                    {
+                        if (asset is Sprite sprite) showcaseSprites.Add(sprite.name, sprite);
+                    }
+                }
+            }
+
+            string key = Path.GetFileNameWithoutExtension(file);
+            return showcaseSprites.TryGetValue(key, out Sprite replacement)
+                ? replacement
+                : AssetDatabase.LoadAssetAtPath<Sprite>(directory + file);
+        }
+
+        private static Sprite LoadFrame(string name) => LoadArtSprite(FramesDir, name);
+        private static Sprite LoadCustomSprite(string name) => LoadArtSprite(CustomArtDir, name);
         private static AudioClip LoadAudio(string path) => AssetDatabase.LoadAssetAtPath<AudioClip>(path);
 
         private static Sprite[] LoadFrameSequence(string prefix, int count)
@@ -2083,7 +2178,7 @@ namespace DarklightKnight.Editor
             List<Sprite> result = new List<Sprite>(count);
             for (int i = 0; i < count; i++)
             {
-                Sprite s = AssetDatabase.LoadAssetAtPath<Sprite>($"{dir}{prefix}{i}.png");
+                Sprite s = LoadArtSprite(dir, $"{prefix}{i}.png");
                 if (s != null) result.Add(s);
             }
             if (result.Count == 0 && fallback != null)

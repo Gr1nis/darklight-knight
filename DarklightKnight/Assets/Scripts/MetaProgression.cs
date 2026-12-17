@@ -22,7 +22,30 @@ namespace DarklightKnight
         private const string KeyRunsWon = "DLK_RunsWon";
         private const string KeyBestFloor = "DLK_BestFloor";
         private const string KeyTotalKills = "DLK_TotalKills";
-        private const string KeyStarterSecondary = "DLK_StarterSecondary";
+        private const string KeyStarterSecondary = "DLK_Rental";
+        private const string KeyRoster = "DLK_Roster";
+        private static readonly int[] Prices = { 0, 40, 65, 90, 120, 160 };
+        private static int _roster;
+
+        public static int HeroPrice(int index) => Prices[index];
+
+        public static bool OwnsHero(int index)
+        {
+            EnsureLoaded();
+            return index >= 0 && index < Prices.Length && (_roster & (1 << index)) != 0;
+        }
+
+        public static bool TryRecruit(int index)
+        {
+            if (index < 0 || index >= Prices.Length) return false;
+            if (OwnsHero(index)) return true;
+            if (TotalCoins < Prices[index]) return false;
+            TotalCoins -= Prices[index];
+            _roster |= 1 << index;
+            PlayerPrefs.SetInt(KeyRoster, _roster);
+            FlushSave();
+            return true;
+        }
         private const string KeySelectedHero = "DLK_HeroIdx";
         private const string KeyUpgradePrefix = "DLK_MetaUpg_";
 
@@ -59,7 +82,9 @@ namespace DarklightKnight
             _runsWon = Mathf.Max(0, PlayerPrefs.GetInt(KeyRunsWon, 0));
             _bestFloor = Mathf.Max(0, PlayerPrefs.GetInt(KeyBestFloor, 0));
             _totalKills = Mathf.Max(0, PlayerPrefs.GetInt(KeyTotalKills, 0));
+            _roster = PlayerPrefs.GetInt(KeyRoster, 1) | 1;
             _selectedHero = Mathf.Clamp(PlayerPrefs.GetInt(KeySelectedHero, 0), 0, 5);
+            if (!OwnsHero(_selectedHero)) _selectedHero = 0;
             _starterSecondary = Mathf.Clamp(PlayerPrefs.GetInt(KeyStarterSecondary, -1), -1, 3);
 
             for (int i = 0; i < _upgradeLevels.Length; i++)
@@ -160,7 +185,7 @@ namespace DarklightKnight
             {
                 EnsureLoaded();
                 int clamped = Mathf.Clamp(value, 0, 5);
-                if (_selectedHero == clamped) return;
+                if (!OwnsHero(clamped) || _selectedHero == clamped) return;
                 _selectedHero = clamped;
                 PlayerPrefs.SetInt(KeySelectedHero, _selectedHero);
                 _dirty = true;
@@ -168,7 +193,7 @@ namespace DarklightKnight
             }
         }
 
-        // -1 = Hero signature starter secondary, 0 = FlashShotgun, 1 = ArcaneFireStaff, 2 = FrostVoidWand, 3 = PlasmaKatana
+        // -1 = Empty slot, 0 = FlashShotgun, 1 = ArcaneFireStaff, 2 = FrostVoidWand, 3 = PlasmaKatana
         public static int StarterSecondaryIndex
         {
             get { EnsureLoaded(); return _starterSecondary; }

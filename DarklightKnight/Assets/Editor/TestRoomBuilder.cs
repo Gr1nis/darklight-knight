@@ -479,7 +479,8 @@ namespace DarklightKnight.Editor
             player.transform.position = Vector3.zero;
 
             SpriteRenderer sr = player.AddComponent<SpriteRenderer>();
-            sr.sprite = LoadFrame("knight_m_idle_anim_f0.png");
+            HeroSO knight = AssetDatabase.LoadAssetAtPath<HeroSO>("Assets/Data/Heroes/Hero_Knight.asset");
+            sr.sprite = knight.idleFrames[0];
             sr.material = litMat;
             sr.sortingOrder = 10;
 
@@ -493,21 +494,9 @@ namespace DarklightKnight.Editor
             col.offset = new Vector2(0f, -0.25f);
 
             SimpleSpriteAnimator anim = player.AddComponent<SimpleSpriteAnimator>();
-            anim.idleFrames = new[]
-            {
-                LoadFrame("knight_m_idle_anim_f0.png"),
-                LoadFrame("knight_m_idle_anim_f1.png"),
-                LoadFrame("knight_m_idle_anim_f2.png"),
-                LoadFrame("knight_m_idle_anim_f3.png")
-            };
-            anim.runFrames = new[]
-            {
-                LoadFrame("knight_m_run_anim_f0.png"),
-                LoadFrame("knight_m_run_anim_f1.png"),
-                LoadFrame("knight_m_run_anim_f2.png"),
-                LoadFrame("knight_m_run_anim_f3.png")
-            };
-            anim.fps = 9f;
+            anim.idleFrames = knight.idleFrames;
+            anim.runFrames = knight.runFrames;
+            anim.fps = HeroSO.IdleFps;
 
             // Player Lantern Light2D (casts real shadows behind pillars!)
             GameObject lanternObj = new GameObject("PlayerLantern");

@@ -12,12 +12,12 @@ namespace DarklightKnight
 
         private SpriteRenderer _sr;
         private TextMesh _overheadLabel;
-        private float _animTimer;
-        private int _animFrame;
 
         public Vector3 Position => transform.position;
         public bool CanInteract => hero != null && gameObject.activeSelf && MetaProgression.SelectedHeroIndex != heroIndex;
-        public string InteractionPrompt => hero != null
+        public string InteractionPrompt => hero != null && !MetaProgression.OwnsHero(heroIndex)
+            ? Loc.Format("heroes.recruit", Loc.HeroName(hero), MetaProgression.HeroPrice(heroIndex))
+            : hero != null
             ? Loc.Format(
                 "hub.play_hero",
                 Loc.HeroName(hero),
@@ -65,7 +65,9 @@ namespace DarklightKnight
 
             GameObject lblObj = new GameObject("HeroNameplate");
             lblObj.transform.SetParent(transform, false);
-            lblObj.transform.localPosition = new Vector3(0f, 0.94f, 0f);
+            // The lower row has space below, keeping labels clear of wings and hats.
+            float labelY = transform.position.y < -1.5f ? -0.90f : 0.98f;
+            lblObj.transform.localPosition = new Vector3(0f, labelY, 0f);
             lblObj.transform.localScale = Vector3.one * 0.065f;
 
             _overheadLabel = lblObj.AddComponent<TextMesh>();
@@ -123,19 +125,9 @@ namespace DarklightKnight
 
         private void Update()
         {
-            if (_sr == null || hero == null || hero.idleFrames == null || hero.idleFrames.Length == 0) return;
-
-            _animTimer += Time.deltaTime;
-            if (_animTimer >= 0.16f)
-            {
-                _animTimer = 0f;
-                _animFrame = (_animFrame + 1) % hero.idleFrames.Length;
-                Sprite next = hero.idleFrames[_animFrame];
-                if (next != null)
-                {
-                    _sr.sprite = next;
-                }
-            }
+            if (_sr == null || hero == null) return;
+            Sprite next = hero.IdleAt(Time.time);
+            if (next != null && _sr.sprite != next) _sr.sprite = next;
         }
 
         public static void RefreshAllVisibility()
@@ -162,8 +154,13 @@ namespace DarklightKnight
         {
             if (!CanInteract || player == null) return;
 
+            if (!MetaProgression.TryRecruit(heroIndex))
+            {
+                GameHUD.ShowToast(Loc.Format("toast.need_gold", MetaProgression.HeroPrice(heroIndex)));
+                AudioManager.PlaySfx(SfxId.DoorLock);
+                return;
+            }
             MetaProgression.SelectedHeroIndex = heroIndex;
-            MetaProgression.StarterSecondaryIndex = -1;
 
             player.ApplyHero(hero, combat);
             RefreshAllVisibility();

@@ -1,16 +1,7 @@
 fileFormatVersion: 2
 guid: c8ccadd70b8094d6bbfbcba65b0b5859
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -1552711186346250295
-    second: prop_bonfire_f3_0
-  - first:
-      213: 2872629821240073689
-    second: prop_bonfire_f3_1
-  - first:
-      213: -2206592657657453838
-    second: prop_bonfire_f3_2
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -130,78 +121,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: prop_bonfire_f3_0
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 4
-        width: 28
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9cf6e031769a37ae0800000000000000
-      internalID: -1552711186346250295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: prop_bonfire_f3_1
-      rect:
-        serializedVersion: 2
-        x: 25
-        y: 21
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9dd55324a91add720800000000000000
-      internalID: 2872629821240073689
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: prop_bonfire_f3_2
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 0
-        width: 8
-        height: 5
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2f2a75c3bab9061e0800000000000000
-      internalID: -2206592657657453838
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -210,10 +135,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      prop_bonfire_f3_0: -1552711186346250295
-      prop_bonfire_f3_1: 2872629821240073689
-      prop_bonfire_f3_2: -2206592657657453838
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -70,7 +70,7 @@ namespace DarklightKnight
             ["menu.controls_body"] = (
                 "WASD / Стрелки      — Движение\n" +
                 "Мышь + ЛКМ          — Прицел и огонь\n" +
-                "ПКМ / Q             — Световой маяк (Flare)\n" +
+                "ПКМ / Q             — Маяк усиливает урон\n" +
                 "Пробел / Shift      — Рывок с неуязвимостью\n" +
                 "1 / 2 / Tab / Колесо — Смена оружия\n" +
                 "E                   — Взаимодействие / Подбор\n" +
@@ -79,7 +79,7 @@ namespace DarklightKnight
                 "Esc / F3            — Пауза / Счётчик FPS",
                 "WASD / Arrows       — Move\n" +
                 "Mouse + LMB         — Aim & Shoot\n" +
-                "RMB / Q             — Throw Light Flare\n" +
+                "RMB / Q             — Flare boosts damage\n" +
                 "Space / Shift       — Dash (i-frames)\n" +
                 "1 / 2 / Tab / Scroll — Switch Weapon\n" +
                 "E                   — Interact / Pick up\n" +
@@ -92,12 +92,12 @@ namespace DarklightKnight
                 "DARKLIGHT KNIGHT\n\n" +
                 "• 0x72 — 16x16 DungeonTileset II\n" +
                 "• pixelfx — Библиотека пиксельных VFX\n" +
-                "• Press Start 2P & Pixelify Sans (OFL)\n\n" +
+                "• Tiny5 & Play (OFL)\n\n" +
                 "Код, 2D-освещение, босс, оружие, UI и музыка — Darklight Studio.",
                 "DARKLIGHT KNIGHT\n\n" +
                 "• 0x72 — 16x16 DungeonTileset II\n" +
                 "• pixelfx — Pixel VFX Library\n" +
-                "• Press Start 2P & Pixelify Sans (OFL)\n\n" +
+                "• Tiny5 & Play (OFL)\n\n" +
                 "Code, 2D Lighting, Boss, Weapons, UI & Audio — Darklight Studio."
             ),
 
@@ -130,7 +130,10 @@ namespace DarklightKnight
 
             // Hero Select
             ["heroes.title"] = ("ВЫБОР ГЕРОЯ", "CHOOSE YOUR HERO"),
-            ["heroes.hint"] = ("Нажми на героя или подойди к нему в Хабе", "Click a hero or walk up to them in the Hub"),
+            ["heroes.hint"] = ("Золото {0}  •  Герои открываются навсегда", "Gold {0}  •  Heroes unlock permanently"),
+            ["heroes.buy"] = ("Открыть за {0}з", "Unlock for {0}g"),
+            ["heroes.recruit"] = ("{0} • Открыть навсегда за {1}з", "{0} • Unlock permanently for {1}g"),
+            ["hub.rented"] = ("Оружие уже арендовано на следующий забег", "Already rented for the next run"),
             ["heroes.hub_hint"] = ("[H] Выбор героя", "[H] Heroes"),
             ["heroes.stats"] = ("HP {0}  ЩТ {1}  МН {2}", "HP {0}  SH {1}  EN {2}"),
 
@@ -138,7 +141,7 @@ namespace DarklightKnight
             ["hud.hub"] = ("ХАБ-СВЯТИЛИЩЕ", "SANCTUARY HUB"),
             ["hud.sanctuary_hub"] = ("ХАБ-СВЯТИЛИЩЕ", "SANCTUARY HUB"),
             ["hud.hub_hero_hint"] = ("[H] Выбор героя", "[H] Choose Hero"),
-            ["hud.floor"] = ("ЭТАЖ {0} / {1}", "FLOOR {0} / {1}"),
+            ["hud.floor"] = ("< ЭТАЖ {0} >", "< FLOOR {0} >"),
             ["hud.minimap_floor"] = ("ЭТ {0}/{1} • {2}", "FL {0}/{1} • {2}"),
             ["hud.room_cleared"] = ("КОМНАТА ЗАЧИЩЕНА!", "ROOM CLEARED!"),
             ["hud.room_cleared_sub"] = ("Врата открыты • Забери награду", "Gates Unlocked • Claim Your Loot"),
@@ -149,13 +152,19 @@ namespace DarklightKnight
             ["hud.empty_slot"] = ("Пустой слот", "Empty Slot"),
             ["hud.flare_ready"] = ("МАЯК [ПКМ/Q] ГОТОВ", "FLARE [RMB/Q] READY"),
             ["hud.flare_cd"] = ("МАЯК {0:0.0}с", "FLARE {0:0.0}s"),
+            ["hud.knight"] = ("ПРОКЛЯТЫЙ РЫЦАРЬ", "CURSED KNIGHT"),
+            ["hud.guardian"] = ("ДРЕВНИЙ СТРАЖ", "ELDER GUARDIAN"),
+            ["toast.floor_win"] = (" ПОВЕРЖЕН!", " VANQUISHED!"),
+            ["light.guide"] = ("Q • Брось маяк. У маяков и жаровен враги уязвимы", "Q • Throw a flare. Flares and lit braziers expose enemies"),
             ["hud.boss_name"] = ("УЗНИК БЕЗДНЫ", "VOID WARDEN"),
             ["hud.boss_phase2"] = ("УЗНИК БЕЗДНЫ • ЯРОСТЬ", "VOID WARDEN • ENRAGED"),
             ["hud.boss_enraged"] = (" • ЯРОСТЬ", " • ENRAGED"),
-            ["hud.flare"] = ("МАЯК", "FLARE"),
-            ["hud.biome_1"] = ("ЗАТОПЛЕННЫЙ СКЛЕП", "SUNKEN CRYPT"),
-            ["hud.biome_2"] = ("МШИСТЫЕ КАТАКОМБЫ", "MOSSY CATACOMBS"),
-            ["hud.biome_3"] = ("СВЯТИЛИЩЕ БЕЗДНЫ", "VOID SANCTUM"),
+            ["hud.flare"] = ("Маяк", "Flare"),
+            ["hud.dash"] = ("Рывок", "Dash"),
+            ["hud.cooldown"] = ("{0:0.0}с", "{0:0.0}s"),
+            ["hud.biome_1"] = ("Затопленный склеп", "Sunken Crypt"),
+            ["hud.biome_2"] = ("Мшистые катакомбы", "Mossy Catacombs"),
+            ["hud.biome_3"] = ("Святилище Бездны", "Void Sanctum"),
             ["toast.floor_enter"] = ("ЭТАЖ {0} / {1} — {2}", "FLOOR {0} / {1} — {2}"),
             ["toast.boss_awakens"] = ("БОСС: УЗНИК БЕЗДНЫ ПРОБУДИЛСЯ!", "BOSS: VOID WARDEN AWAKENS!"),
             ["toast.boss_vanquished"] = ("УЗНИК БЕЗДНЫ ПОВЕРЖЕН!", "VOID WARDEN VANQUISHED!"),
@@ -237,7 +246,7 @@ namespace DarklightKnight
             ["callout.shrine_shield"] = ("+1 МАКС. ЩИТ!", "+1 MAX SHIELD!"),
             ["callout.shrine_energy"] = ("+30 МАКС. МН!", "+30 MAX EN!"),
 
-            ["prompt.statue_clear"] = ("Помолиться статуе (15з → +1 урон / +20% темп / Дар Тьмы)", "Pray to Statue (15g → +1 DMG / +20% Rate / Perk)"),
+            ["prompt.statue_clear"] = ("Помолиться статуе (15з — +1 урон / +20% темп / Дар Тьмы)", "Pray to Statue (15g — +1 DMG / +20% Rate / Perk)"),
             ["toast.need_gold"] = ("НУЖНО {0} ЗОЛОТА!", "NEED {0} GOLD!"),
             ["toast.statue_dmg"] = ("ДАР СТАТУИ: +1 К УРОНУ ВСЕГО ОРУЖИЯ!", "STATUE BLESSING: +1 ALL WEAPON DAMAGE!"),
             ["toast.statue_firerate"] = ("ДАР СТАТУИ: +20% К СКОРОСТРЕЛЬНОСТИ!", "STATUE BLESSING: +20% FIRE RATE!"),
@@ -247,14 +256,14 @@ namespace DarklightKnight
             ["callout.firerate_up"] = ("+20% ТЕМП!", "+20% RATE!"),
             ["callout.speed_up"] = ("+20% СКОРОСТЬ!", "+20% SPEED!"),
 
-            ["prompt.well_clear"] = ("Бросить монету (10з → Лечение / Оружие / Джекпот, ост. {0}/3)", "Toss Coin (10g → Heal / Weapon / Jackpot, {0}/3 left)"),
+            ["prompt.well_clear"] = ("Бросить монету (10з — Лечение / Оружие / Мана, ост. {0}/3)", "Toss Coin (10g — Heal / Weapon / Mana, {0}/3 left)"),
             ["toast.well_full"] = ("ДАР КОЛОДЦА: ПОЛНОЕ ЗДОРОВЬЕ И МАНА!", "WELL BLESSING: FULL HP & FULL MANA!"),
             ["toast.well_weapon"] = ("ДАР КОЛОДЦА: {0}!", "WELL GIFT: {0}!"),
             ["toast.well_energy"] = ("ДАР КОЛОДЦА: +60 МАНЫ!", "WELL GIFT: +60 MANA!"),
-            ["toast.well_jackpot"] = ("ДЖЕКПОТ КОЛОДЦА! +25 ЗОЛОТА!", "WISHING WELL JACKPOT! +25 GOLD!"),
+            ["toast.well_jackpot"] = ("ДАР КОЛОДЦА! +60 МАНЫ!", "WELL GIFT! +60 MANA!"),
             ["toast.well_empty"] = ("БУЛЬК! Колодец промолчал...", "SPLASH! The well echoes silently..."),
             ["callout.full_restore"] = ("ПОЛНОЕ HP И МН!", "FULL HP & EN!"),
-            ["callout.jackpot"] = ("ДЖЕКПОТ +25з!", "JACKPOT +25g!"),
+            ["callout.jackpot"] = ("+60 МН", "+60 EN"),
 
             ["toast.blood_need_hp"] = ("НУЖНО БОЛЬШЕ 2 HP ДЛЯ КРОВАВОГО ПАКТА!", "NEED > 2 HP FOR BLOOD PACT!"),
             ["toast.blood_weapon"] = ("КРОВАВЫЙ ПАКТ! +40 МН и {0}", "BLOOD PACT! +40 EN & {0}"),
@@ -271,11 +280,11 @@ namespace DarklightKnight
             ["toast.merchant_mana"] = ("КОЛБА МАНЫ: +80 МН!", "MANA FLASK: +80 EN!"),
 
             ["toast.mimic_ambush"] = ("ЭТО МИМИК! ЗАСАДА!", "IT'S A MIMIC AMBUSH!"),
-            ["toast.mimic_slain"] = ("МИМИК ПОВЕРЖЕН! +20з и РЕДКОЕ ОРУЖИЕ!", "MIMIC SLAIN! +20g & RARE LOOT!"),
+            ["toast.mimic_slain"] = ("МИМИК ПОВЕРЖЕН! РЕДКОЕ ОРУЖИЕ!", "MIMIC SLAIN! RARE LOOT!"),
             ["toast.trial_start"] = ("ИСПЫТАНИЕ ТЬМЫ! ВЫЖИВИ В ЗАСАДЕ!", "DARKNESS TRIAL! SURVIVE THE AMBUSH!"),
             ["toast.trial_complete"] = ("ИСПЫТАНИЕ ПРОЙДЕНО! ВЫБЕРИ БОНУСНЫЙ ДАР!", "TRIAL COMPLETE! CHOOSE A BONUS PERK!"),
 
-            ["toast.chest_open"] = ("СОКРОВИЩЕ! +{0} HP и НОВОЕ ОРУЖИЕ!", "TREASURE! +{0} HP & NEW WEAPON!"),
+            ["toast.chest_open"] = ("+{0} HP • {1}з • ОРУЖИЕ", "+{0} HP • {1}g • WEAPON"),
             ["toast.equipped"] = ("ЭКИПИРОВАНО: {0}", "EQUIPPED: {0}"),
             ["prompt.pickup_weapon_stats"] = ("Взять {0} [Урон {1} | {2} МН]", "Pick up {0} [DMG {1} | {2} EN]"),
             ["stats.summary"] = ("Убийств: {0}  |  Побед: {1}  |  Золото: {2}", "Kills: {0}  |  Wins: {1}  |  Gold: {2}"),
@@ -297,7 +306,7 @@ namespace DarklightKnight
             ["prompt.portal_victory"] = ("Забрать победу!", "Claim Victory!"),
             ["prompt.hub_portal"] = ("Войти в Тёмное Подземелье (Этаж 1)", "Enter Dark Dungeon (Floor 1)"),
             ["prompt.hub_forge"] = ("Кузница Душ (Постоянные улучшения)", "Soul Forge (Permanent Upgrades)"),
-            ["prompt.hub_rack"] = ("Взять {0} (Стартовое)", "Equip {0} (Starter)"),
+            ["prompt.hub_rack"] = ("{0} • На один забег за {1}з", "{0} • Rent for one run for {1}g"),
             ["prompt.hub_stats"] = ("Рекорды (Этаж: {0} | Побед: {1})", "Records (Best Floor: {0} | Wins: {1})"),
             ["prompt.hub_hero"] = ("Выбрать {0} ({1}HP/{2}ЩТ/{3}МН)", "Play as {0} ({1}HP/{2}SH/{3}EN)"),
             ["prompt.buy"] = ("Купить {0} ({1}g)", "Buy {0} ({1}g)"),
@@ -432,6 +441,12 @@ namespace DarklightKnight
                 "Neon Rail-Laser" => "Рельсотрон",
                 "Shadow Sniper" => "Теневая снайперка",
                 "Sunburst Launcher" => "Солнечный гранатомёт",
+                "Ice Fork" => "Ледяная вилка",
+                "Cinder Drum" => "Пепломёт",
+                "Thorn Bow" => "Терновник",
+                "Orbit Coil" => "Орбита",
+                "Daybreak" => "Рассвет",
+                "Night Tide" => "Прилив тьмы",
                 "Void Gravity Cannon" => "Гравипушка бездны",
                 _ => weapon.weaponName
             };

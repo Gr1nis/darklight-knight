@@ -21,6 +21,7 @@ namespace DarklightKnight
         private Light2D _light;
         private Rigidbody2D _rb;
         private CircleCollider2D _col;
+        private PixelVFXType _impactEffect;
         private bool _isPlayerOwned;
         private int _damage;
         private float _explosionRadius;
@@ -182,7 +183,7 @@ namespace DarklightKnight
             bool explodeOnExpire = false,
             bool isDarkExplosion = false,
             bool isPiercing = false,
-            bool isCrit = false)
+            bool isCrit = false, PixelVFXType impactEffect = PixelVFXType.BulletImpact)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
 
@@ -247,6 +248,7 @@ namespace DarklightKnight
 
             proj._isPlayerOwned = isPlayerOwned;
             proj._damage = damage;
+            proj._impactEffect = impactEffect;
             proj._explosionRadius = explosionRadius;
             proj._lightColor = color;
             proj._impactLightRadius = explosionRadius > 0f ? explosionRadius * 2.1f : lightRadius * 1.25f;
@@ -465,7 +467,7 @@ namespace DarklightKnight
             else
             {
                 // Ignore friendly fire on enemies/boss, but let enemy bullets hit/stop on crates & barrels!
-                if (other.GetComponent<EnemyAI>() != null || other.GetComponent<BossVoidWarden>() != null) return;
+                if (other.GetComponent<EnemyAI>() != null || other.GetComponent<BossVoidWarden>() != null || other.GetComponent<HealingMushroom>() != null) return;
 
                 PlayerController player = other.GetComponent<PlayerController>();
                 if (player != null)
@@ -652,7 +654,7 @@ namespace DarklightKnight
 
         private void ImpactFlash(float duration, float intensity)
         {
-            PixelVFXManager.Play(PixelVFXType.BulletImpact, transform.position, transform.eulerAngles.z, 0.5f, _lightColor);
+            PixelVFXManager.Play(_impactEffect, transform.position, transform.eulerAngles.z, 0.55f, _lightColor);
             LightFlash.Spawn(transform.position, _lightColor, intensity, _impactLightRadius, duration, true);
         }
 

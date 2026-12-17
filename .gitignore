@@ -44,3 +44,6 @@ DarklightKnight/Assets/Data/.polish7_built
 .DS_Store
 ._*
 Thumbs.db
+
+# Local Windows player export
+/DarklightKnight/DarklightKnightWin/

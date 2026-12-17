@@ -10,26 +10,28 @@ namespace DarklightKnight
     {
         public static GameHUD Instance { get; private set; }
 
-        [Header("Pixel UI Kit")]
-        public Sprite stoneFrameSprite;
-        public Sprite barBgSprite;
-        public Sprite slotFrameSprite;
-        public Sprite slotActiveSprite;
-        public Sprite heroBadgeSprite;
+        [Header("Knight HUD")]
+        public Sprite plateArt;
+        public Sprite slotArt;
+        public Sprite selectedArt;
+        public Sprite keyArt;
+        public Sprite hotkeyArt;
+        public Sprite trackArt;
+        public Sprite hpArt;
+        public Sprite armorArt;
+        public Sprite manaArt;
+        public Sprite heartArt;
+        public Sprite shieldArt;
+        public Sprite boltArt;
+        public Sprite coinArt;
+        public Sprite lanternArt;
+        public Sprite dashArt;
 
-        [Header("Sleek HUD Sprites")]
-        public Sprite vitalsPlateSprite;
-        public Sprite portraitRingSprite;
+        [Header("Perks, prompts and boss")]
         public Sprite slotIdleSprite;
-        public Sprite keycapSprite;
         public Sprite bossBarFrameSprite;
-
-        [Header("HUD Icons")]
-        public Sprite heartSprite;
-        public Sprite shieldSprite;
-        public Sprite energySprite;
-        public Sprite flareSprite;
-        public Sprite coinSprite;
+        public Sprite barBgSprite;
+        public Sprite keycapSprite;
 
         [Header("Pixel Fonts")]
         public Font primaryFont;
@@ -37,27 +39,33 @@ namespace DarklightKnight
 
         private Canvas _canvas;
 
-        // Top-Left Stats
-        private Image _heroPortraitImg;
-        private Text _heroNameText;
-        private HeroSO _lastDisplayedHero;
-        private PixelBar _hpBar;
-        private PixelBar _shieldBar;
-        private PixelBar _energyBar;
-        private Text _coinsText;
+        private static readonly Vector2 TopLeft = new Vector2(0, 1);
+        private static readonly Color Cream = new Color32(255, 246, 224, 255);
+        private static readonly Color Gold = new Color32(255, 201, 49, 255);
 
-        // Bottom-Left Weapons & Flare
-        private Image[] _slotPanels = new Image[2];
-        private Image[] _slotIcons = new Image[2];
-        private Text[] _slotKeyBadges = new Text[2];
-        private Text[] _slotNameLabels = new Text[2];
-        private Text[] _slotCostLabels = new Text[2];
-        private PixelBar _flareBar;
-        private Image _flareIconImg;
+        private class Meter
+        {
+            public Image Track;
+            public Text Number;
+            public readonly List<Image> Cells = new List<Image>();
+            public int Value = -1, Max = -1;
+        }
 
-        // Top-Center Floor, Hub Hint, Perks & Room Cleared Banner
-        private Text _floorText;
-        private Text _subHeaderText;
+        private class Ability
+        {
+            public Image Icon;
+            public Text Label;
+            public int Tenths = -1;
+        }
+
+        private Meter _hp, _shield, _energy;
+        private Ability _flare, _dash;
+        private Text _coinsText, _weaponName, _floorText, _subHeaderText;
+        private int _lastCoins = -1, _lastFloor = -1;
+        private WeaponSO _lastWeapon;
+        private readonly Image[] _slotPanels = new Image[2];
+        private readonly Image[] _slotIcons = new Image[2];
+        private readonly Image[] _slotKeys = new Image[2];
         private RectTransform _perkStripRoot;
         private readonly List<GameObject> _perkIconObjs = new List<GameObject>();
         private int _lastPerkCount = -1;
@@ -108,7 +116,6 @@ namespace DarklightKnight
         private Text _interactPromptText;
 
         private PlayerCombat _cachedCombat;
-        private bool _forceHeroRefresh;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -152,7 +159,10 @@ namespace DarklightKnight
 
         private void HandleLanguageChanged()
         {
-            _forceHeroRefresh = true;
+            _lastFloor = -1;
+            if (_weaponName != null) _weaponName.text = "";
+            if (_flare != null) _flare.Tenths = -1;
+            if (_dash != null) _dash.Tenths = -1;
             if (_roomClearedTitle != null)
             {
                 _roomClearedTitle.text = Loc.Get("hud.room_cleared");
@@ -225,7 +235,7 @@ namespace DarklightKnight
             BuildDamageFlashOverlay(root);
             BuildTopLeftStats(root);
             BuildBottomLeftWeapons(root);
-            BuildTopCenterFloorAndPerks(root);
+            BuildFloorAndPerks(root);
             BuildPerkTooltip(root);
             BuildToastBanner(root);
             BuildRoomClearedBanner(root);
@@ -343,284 +353,97 @@ namespace DarklightKnight
             return img;
         }
 
-        private void BuildTopLeftStats(Transform root)
+        private static Image Panel(Transform parent, Sprite art, Vector2 anchor, int x, int y, int w, int h)
         {
-            // Sleek horizontal obsidian vitals plate (no chunky stone frame)
-            Sprite plateSprite = vitalsPlateSprite;
-            Image panel = PixelUIHelper.CreatePanel(
-                root,
-                plateSprite,
-                new Vector2(276f, 114f),
-                new Vector2(0f, 1f),
-                new Vector2(16f, -14f),
-                plateSprite != null ? Color.white : new Color(0.05f, 0.07f, 0.12f, 0.86f));
+            Image panel = PixelUIHelper.CreatePanel(parent, art, new Vector2(w, h), anchor, new Vector2(x, y));
             panel.raycastTarget = false;
-
-            // Portrait Ring on left side of plate
-            Sprite ringSprite = portraitRingSprite != null ? portraitRingSprite : heroBadgeSprite;
-            Image heroBadge = PixelUIHelper.CreatePanel(
-                panel.transform,
-                ringSprite,
-                new Vector2(54f, 54f),
-                new Vector2(0f, 1f),
-                new Vector2(12f, -12f),
-                ringSprite != null ? Color.white : new Color(0.10f, 0.14f, 0.22f, 0.95f));
-            heroBadge.raycastTarget = false;
-
-            _heroPortraitImg = PixelUIHelper.CreateIcon(
-                heroBadge.transform,
-                null,
-                new Vector2(40f, 40f),
-                Color.white);
-            _heroPortraitImg.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-            _heroPortraitImg.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            _heroPortraitImg.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            _heroPortraitImg.rectTransform.anchoredPosition = Vector2.zero;
-            _heroPortraitImg.enabled = false;
-
-            // Hero Name cleanly above bars on right of portrait
-            GameObject heroNameObj = new GameObject("HeroNameRow");
-            heroNameObj.transform.SetParent(panel.transform, false);
-            RectTransform hnRt = heroNameObj.AddComponent<RectTransform>();
-            hnRt.anchorMin = new Vector2(0f, 1f);
-            hnRt.anchorMax = new Vector2(1f, 1f);
-            hnRt.pivot = new Vector2(0f, 1f);
-            hnRt.anchoredPosition = new Vector2(74f, -10f);
-            hnRt.sizeDelta = new Vector2(-86f, 20f);
-
-            _heroNameText = PixelUIHelper.CreateText(
-                heroNameObj.transform,
-                "KNIGHT",
-                10,
-                new Color(0.92f, 0.96f, 1f, 1f),
-                TextAnchor.MiddleLeft,
-                FontStyle.Normal,
-                true,
-                true);
-
-            // Compact slim HP / SHD / EN bars
-            float barX = 74f;
-            _hpBar = CreateSlimStatRow(panel.transform, heartSprite, new Color(0.88f, 0.20f, 0.26f, 1f), new Color(1f, 0.35f, 0.4f, 1f), barX, -34f);
-            _shieldBar = CreateSlimStatRow(panel.transform, shieldSprite, new Color(0.24f, 0.68f, 0.98f, 1f), new Color(0.55f, 0.85f, 1f, 1f), barX, -58f);
-            _energyBar = CreateSlimStatRow(panel.transform, energySprite, new Color(0.18f, 0.86f, 0.64f, 1f), new Color(0.45f, 1f, 0.82f, 1f), barX, -82f);
-
-            // Borderless Coin Counter right below the vitals plate (no box!)
-            GameObject coinRow = new GameObject("CoinRow");
-            coinRow.transform.SetParent(root, false);
-            RectTransform crRt = coinRow.AddComponent<RectTransform>();
-            crRt.anchorMin = new Vector2(0f, 1f);
-            crRt.anchorMax = new Vector2(0f, 1f);
-            crRt.pivot = new Vector2(0f, 1f);
-            crRt.anchoredPosition = new Vector2(22f, -134f);
-            crRt.sizeDelta = new Vector2(180f, 22f);
-
-            Image coinImg = PixelUIHelper.CreateIcon(
-                coinRow.transform,
-                coinSprite,
-                new Vector2(16f, 16f),
-                coinSprite != null ? Color.white : new Color(1f, 0.84f, 0.22f, 1f));
-            coinImg.rectTransform.anchorMin = new Vector2(0f, 0.5f);
-            coinImg.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            coinImg.rectTransform.pivot = new Vector2(0f, 0.5f);
-            coinImg.rectTransform.anchoredPosition = Vector2.zero;
-
-            _coinsText = PixelUIHelper.CreateText(
-                coinRow.transform,
-                "0",
-                11,
-                new Color(1f, 0.88f, 0.36f, 1f),
-                TextAnchor.MiddleLeft,
-                FontStyle.Normal,
-                true,
-                true);
-            _coinsText.rectTransform.offsetMin = new Vector2(22f, 0f);
-            _coinsText.rectTransform.offsetMax = Vector2.zero;
+            return panel;
         }
 
-        private PixelBar CreateSlimStatRow(Transform parent, Sprite icon, Color fillColor, Color fallbackIconColor, float xOffset, float yOffset)
+        private static Text Label(Transform parent, string value, int size, Vector2 anchor,
+            int x, int y, int width, TextAnchor align = TextAnchor.MiddleCenter)
         {
-            GameObject row = new GameObject("StatRow");
-            row.transform.SetParent(parent, false);
-            RectTransform rt = row.AddComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0f, 1f);
-            rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = new Vector2(xOffset, yOffset);
-            rt.sizeDelta = new Vector2(-(xOffset + 12f), 18f);
+            Text label = PixelUIHelper.CreateText(parent, value, size, Cream, align, usePrimaryFont: true);
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            label.supportRichText = false;
+            RectTransform rt = label.rectTransform;
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.pivot = new Vector2(align == TextAnchor.MiddleLeft ? 0f : 0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(width, size + 8);
+            rt.anchoredPosition = new Vector2(x, y);
+            return label;
+        }
 
-            Image iconImg = PixelUIHelper.CreateIcon(row.transform, icon, new Vector2(15f, 15f), icon != null ? Color.white : fallbackIconColor);
-            iconImg.rectTransform.anchorMin = new Vector2(0f, 0.5f);
-            iconImg.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            iconImg.rectTransform.pivot = new Vector2(0f, 0.5f);
-            iconImg.rectTransform.anchoredPosition = Vector2.zero;
+        private static Image Icon(Transform parent, Sprite art, Vector2 anchor, int x, int y, int w, int h)
+        {
+            Image icon = PixelUIHelper.CreateIcon(parent, art, new Vector2(w, h));
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = anchor;
+            icon.rectTransform.anchoredPosition = new Vector2(x, y);
+            return icon;
+        }
 
-            PixelBar bar = PixelUIHelper.CreateBar(row.transform, fillColor, new Vector2(160f, 16f), Color.white, 9, barBgSprite);
-            bar.root.anchorMin = new Vector2(0f, 0.5f);
-            bar.root.anchorMax = new Vector2(1f, 0.5f);
-            bar.root.pivot = new Vector2(0f, 0.5f);
-            bar.root.anchoredPosition = new Vector2(20f, 0f);
-            bar.root.sizeDelta = new Vector2(-20f, 16f);
-            return bar;
+        private void BuildTopLeftStats(Transform root)
+        {
+            Transform plate = Panel(root, plateArt, TopLeft, 14, -14, 346, 138).transform;
+            _hp = BuildMeter(plate, heartArt, -32);
+            _shield = BuildMeter(plate, shieldArt, -70);
+            _energy = BuildMeter(plate, boltArt, -108);
+            _energy.Cells.Add(Panel(_energy.Track.transform, manaArt, TopLeft, 4, -4, 172, 16));
+            Icon(root, coinArt, TopLeft, 42, -176, 28, 28);
+            _coinsText = Label(root, "", 32, TopLeft, 66, -176, 210, TextAnchor.MiddleLeft);
+        }
+
+        private Meter BuildMeter(Transform plate, Sprite art, int y)
+        {
+            Icon(plate, art, TopLeft, 40, y, 34, 34);
+            return new Meter
+            {
+                Track = Panel(plate, trackArt, TopLeft, 68, y + 12, 180, 24),
+                Number = Label(plate, "", 32, TopLeft, 296, y, 88)
+            };
         }
 
         private void BuildBottomLeftWeapons(Transform root)
         {
-            GameObject container = new GameObject("BottomLeftWeapons");
-            container.transform.SetParent(root, false);
-            RectTransform cRt = container.AddComponent<RectTransform>();
-            cRt.anchorMin = new Vector2(0f, 0f);
-            cRt.anchorMax = new Vector2(0f, 0f);
-            cRt.pivot = new Vector2(0f, 0f);
-            cRt.anchoredPosition = new Vector2(16f, 14f);
-            cRt.sizeDelta = new Vector2(300f, 124f);
-
-            Sprite idleSpr = slotIdleSprite != null ? slotIdleSprite : slotFrameSprite;
-
-            // Two standalone sleek weapon slots (top = slot 1, middle = slot 2)
-            for (int i = 0; i < 2; i++)
+            _weaponName = Label(root, "", 32, Vector2.zero, 30, 154, 460, TextAnchor.MiddleLeft);
+            for (int i = 0; i < _slotPanels.Length; i++)
             {
-                float yPos = i == 0 ? 80f : 34f;
-                Image slotPanel = PixelUIHelper.CreatePanel(
-                    container.transform,
-                    idleSpr,
-                    new Vector2(300f, 42f),
-                    Vector2.zero,
-                    new Vector2(0f, yPos),
-                    idleSpr != null ? Color.white : new Color(0.06f, 0.08f, 0.14f, 0.84f));
-                slotPanel.raycastTarget = false;
-                _slotPanels[i] = slotPanel;
-
-                // Small keycap badge [1] / [2]
-                Image keycapImg = PixelUIHelper.CreatePanel(
-                    slotPanel.transform,
-                    keycapSprite,
-                    new Vector2(22f, 22f),
-                    new Vector2(0f, 0.5f),
-                    new Vector2(8f, 0f),
-                    keycapSprite != null ? Color.white : new Color(0.14f, 0.18f, 0.28f, 0.95f));
-                keycapImg.raycastTarget = false;
-
-                Text keyBadge = PixelUIHelper.CreateText(
-                    keycapImg.transform,
-                    $"{i + 1}",
-                    9,
-                    new Color(0.76f, 0.94f, 1f, 1f),
-                    TextAnchor.MiddleCenter,
-                    FontStyle.Normal,
-                    true,
-                    true);
-                _slotKeyBadges[i] = keyBadge;
-
-                Image wIcon = PixelUIHelper.CreateIcon(slotPanel.transform, null, new Vector2(32f, 26f), Color.white);
-                wIcon.rectTransform.anchorMin = new Vector2(0f, 0.5f);
-                wIcon.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-                wIcon.rectTransform.pivot = new Vector2(0f, 0.5f);
-                wIcon.rectTransform.anchoredPosition = new Vector2(36f, 0f);
-                wIcon.enabled = false;
-                _slotIcons[i] = wIcon;
-
-                Text wName = PixelUIHelper.CreateText(
-                    slotPanel.transform,
-                    Loc.Get("hud.empty_slot"),
-                    12,
-                    Color.white,
-                    TextAnchor.MiddleLeft,
-                    FontStyle.Normal,
-                    true,
-                    false);
-                wName.rectTransform.offsetMin = new Vector2(74f, 0f);
-                wName.rectTransform.offsetMax = new Vector2(-58f, 0f);
-                _slotNameLabels[i] = wName;
-
-                Text wCost = PixelUIHelper.CreateText(
-                    slotPanel.transform,
-                    "",
-                    9,
-                    new Color(0.38f, 0.96f, 0.78f, 1f),
-                    TextAnchor.MiddleRight,
-                    FontStyle.Normal,
-                    true,
-                    true);
-                wCost.rectTransform.offsetMin = new Vector2(214f, 0f);
-                wCost.rectTransform.offsetMax = new Vector2(-10f, 0f);
-                _slotCostLabels[i] = wCost;
+                Image slot = Panel(root, slotArt, Vector2.zero, 30 + 116 * i, 24, 102, 100);
+                _slotPanels[i] = slot;
+                _slotIcons[i] = Icon(slot.transform, null, TopLeft, 52, -56, 76, 56);
+                _slotIcons[i].enabled = false;
+                _slotKeys[i] = Panel(slot.transform, keyArt, TopLeft, 0, 2, 38, 36);
+                Label(_slotKeys[i].transform, (i + 1).ToString(), 32, Vector2.one * 0.5f, 0, 0, 38);
             }
-
-            // Sleek Flare Bar Row (dark glass pill, no heavy frame)
-            Image flarePanel = PixelUIHelper.CreatePanel(
-                container.transform,
-                null,
-                new Vector2(300f, 26f),
-                Vector2.zero,
-                Vector2.zero,
-                new Color(0.04f, 0.06f, 0.11f, 0.78f));
-            flarePanel.raycastTarget = false;
-            Outline flareRim = flarePanel.gameObject.AddComponent<Outline>();
-            flareRim.effectColor = new Color(0.24f, 0.30f, 0.42f, 0.85f);
-            flareRim.effectDistance = new Vector2(1f, -1f);
-
-            _flareIconImg = PixelUIHelper.CreateIcon(
-                flarePanel.transform,
-                flareSprite,
-                new Vector2(18f, 18f),
-                flareSprite != null ? Color.white : new Color(1f, 0.88f, 0.42f, 1f));
-            _flareIconImg.rectTransform.anchorMin = new Vector2(0f, 0.5f);
-            _flareIconImg.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            _flareIconImg.rectTransform.pivot = new Vector2(0f, 0.5f);
-            _flareIconImg.rectTransform.anchoredPosition = new Vector2(8f, 0f);
-
-            _flareBar = PixelUIHelper.CreateBar(flarePanel.transform, new Color(1f, 0.78f, 0.22f, 1f), new Vector2(256f, 16f), Color.white, 9, barBgSprite);
-            _flareBar.root.anchorMin = new Vector2(0f, 0.5f);
-            _flareBar.root.anchorMax = new Vector2(1f, 0.5f);
-            _flareBar.root.pivot = new Vector2(0f, 0.5f);
-            _flareBar.root.anchoredPosition = new Vector2(32f, 0f);
-            _flareBar.root.sizeDelta = new Vector2(-40f, 16f);
+            _flare = BuildAbility(root, 94, "Q", 46, lanternArt);
+            _dash = BuildAbility(root, 26, "Shift", 76, dashArt);
         }
 
-        private void BuildTopCenterFloorAndPerks(Transform root)
+        private Ability BuildAbility(Transform root, int bottom, string key, int keyWidth, Sprite art)
         {
-            // Borderless sleek floor title + subtitle (zero heavy frame!)
-            GameObject headerObj = new GameObject("TopCenterHeader");
-            headerObj.transform.SetParent(root, false);
-            RectTransform hRt = headerObj.AddComponent<RectTransform>();
-            hRt.anchorMin = new Vector2(0.5f, 1f);
-            hRt.anchorMax = new Vector2(0.5f, 1f);
-            hRt.pivot = new Vector2(0.5f, 1f);
-            hRt.anchoredPosition = new Vector2(0f, -12f);
-            hRt.sizeDelta = new Vector2(420f, 44f);
+            Transform plate = Panel(root, plateArt, Vector2.right, -24, bottom, 278, 60).transform;
+            Image cap = Panel(plate, keyArt, TopLeft, 18, -12, keyWidth, 36);
+            Label(cap.transform, key, key.Length == 1 ? 32 : 24, Vector2.one * 0.5f, 0, 0, keyWidth);
+            return new Ability
+            {
+                Icon = Icon(plate, art, TopLeft, keyWidth + 56, -30, 42, 44),
+                Label = Label(plate, "", 32, TopLeft, keyWidth + 94, -30, 112, TextAnchor.MiddleLeft)
+            };
+        }
 
-            _floorText = PixelUIHelper.CreateText(
-                headerObj.transform,
-                Loc.Get("hud.sanctuary_hub"),
-                12,
-                new Color(0.92f, 0.96f, 1f, 1f),
-                TextAnchor.UpperCenter,
-                FontStyle.Normal,
-                true,
-                true);
-            _floorText.rectTransform.offsetMin = new Vector2(0f, 20f);
-            _floorText.rectTransform.offsetMax = Vector2.zero;
+        private void BuildFloorAndPerks(Transform root)
+        {
+            _floorText = Label(root, "", 32, Vector2.one, -138, -26, 260);
+            _floorText.color = Gold;
+            _subHeaderText = Label(root, "", 24, Vector2.one, -138, -58, 264);
 
-            _subHeaderText = PixelUIHelper.CreateText(
-                headerObj.transform,
-                "",
-                12,
-                new Color(0.70f, 0.84f, 0.96f, 0.90f),
-                TextAnchor.LowerCenter,
-                FontStyle.Normal,
-                true,
-                false);
-            _subHeaderText.rectTransform.offsetMin = Vector2.zero;
-            _subHeaderText.rectTransform.offsetMax = new Vector2(0f, -22f);
-
-            // Perk Icon Strip directly under header
             GameObject stripObj = new GameObject("PerkIconStrip");
             stripObj.transform.SetParent(root, false);
             _perkStripRoot = stripObj.AddComponent<RectTransform>();
             _perkStripRoot.anchorMin = new Vector2(0.5f, 1f);
             _perkStripRoot.anchorMax = new Vector2(0.5f, 1f);
             _perkStripRoot.pivot = new Vector2(0.5f, 1f);
-            _perkStripRoot.anchoredPosition = new Vector2(0f, -58f);
+            _perkStripRoot.anchoredPosition = new Vector2(0f, -16f);
             _perkStripRoot.sizeDelta = new Vector2(380f, 34f);
 
             HorizontalLayoutGroup hlg = stripObj.AddComponent<HorizontalLayoutGroup>();
@@ -714,7 +537,7 @@ namespace DarklightKnight
             _bossTitleText = PixelUIHelper.CreateText(
                 bossContainer.transform,
                 "VOID WARDEN",
-                11,
+                24,
                 new Color(0.95f, 0.78f, 1f, 1f),
                 TextAnchor.UpperCenter,
                 FontStyle.Normal,
@@ -733,7 +556,7 @@ namespace DarklightKnight
             bossFrame.raycastTarget = false;
             _bossFrameImg = bossFrame;
 
-            _bossHpBar = PixelUIHelper.CreateBar(bossFrame.transform, new Color(0.68f, 0.18f, 0.88f, 1f), new Vector2(440f, 18f), Color.white, 10, barBgSprite);
+            _bossHpBar = PixelUIHelper.CreateBar(bossFrame.transform, new Color(0.68f, 0.18f, 0.88f, 1f), new Vector2(440f, 18f), Color.white, 16, barBgSprite);
             _bossHpBar.root.anchorMin = new Vector2(0f, 0.5f);
             _bossHpBar.root.anchorMax = new Vector2(1f, 0.5f);
             _bossHpBar.root.pivot = new Vector2(0.5f, 0.5f);
@@ -796,7 +619,7 @@ namespace DarklightKnight
             if (_canvas == null) return;
 
             UpdatePlayerStats();
-            UpdateWeaponSlotsAndFlare();
+            UpdateEquipment();
             UpdateFloorAndPerks();
             UpdateToastBanner();
             UpdateDamageFlash();
@@ -885,131 +708,97 @@ namespace DarklightKnight
             }
         }
 
+        private static void SetSegments(Meter meter, int value, int max, Sprite art)
+        {
+            if (value == meter.Value && max == meter.Max) return;
+            if (max != meter.Max)
+            {
+                while (meter.Cells.Count < max)
+                    meter.Cells.Add(Panel(meter.Track.transform, art, TopLeft, 4, -4, 16, 16));
+
+                // Snap each shared boundary separately so rounding never shifts the last cell.
+                for (int i = 0; i < meter.Cells.Count; i++)
+                {
+                    Image cell = meter.Cells[i];
+                    cell.enabled = i < max;
+                    if (!cell.enabled) continue;
+                    int left = Mathf.RoundToInt(i * 174f / max);
+                    int right = Mathf.RoundToInt((i + 1) * 174f / max);
+                    cell.rectTransform.anchoredPosition = new Vector2(4 + left, -4);
+                    cell.rectTransform.sizeDelta = new Vector2(right - left - 2, 16);
+                }
+                meter.Number.fontSize = max >= 10 ? 24 : 32;
+                meter.Max = max;
+            }
+            for (int i = 0; i < max; i++)
+                meter.Cells[i].color = i < value ? Color.white : new Color32(27, 33, 48, 255);
+            meter.Number.text = $"{value}/{max}";
+            meter.Value = value;
+        }
+
         private void UpdatePlayerStats()
         {
             PlayerController player = PlayerController.Instance;
             if (player != null)
             {
-                HeroSO hero = player.ActiveHero;
-                if (hero != _lastDisplayedHero || _forceHeroRefresh)
+                SetSegments(_hp, player.CurrentHp, player.maxHp, hpArt);
+                SetSegments(_shield, player.CurrentShield, player.maxShield, armorArt);
+                int energy = Mathf.FloorToInt(player.CurrentEnergy);
+                if (energy != _energy.Value || player.maxEnergy != _energy.Max)
                 {
-                    _lastDisplayedHero = hero;
-                    _forceHeroRefresh = false;
-                    if (hero != null)
-                    {
-                        if (_heroPortraitImg != null)
-                        {
-                            Sprite portrait = (hero.idleFrames != null && hero.idleFrames.Length > 0) ? hero.idleFrames[0] : null;
-                            _heroPortraitImg.sprite = portrait;
-                            _heroPortraitImg.enabled = portrait != null;
-                        }
-                        if (_heroNameText != null)
-                        {
-                            _heroNameText.text = Loc.HeroName(hero).ToUpperInvariant();
-                            _heroNameText.color = Color.Lerp(hero.accentColor, Color.white, 0.25f);
-                        }
-                    }
-                    else
-                    {
-                        if (_heroPortraitImg != null) _heroPortraitImg.enabled = false;
-                        if (_heroNameText != null)
-                        {
-                            _heroNameText.text = Loc.HeroName(null).ToUpperInvariant();
-                            _heroNameText.color = new Color(0.88f, 0.96f, 1f, 1f);
-                        }
-                    }
+                    _energy.Value = energy;
+                    _energy.Max = player.maxEnergy;
+                    _energy.Number.text = energy.ToString();
+                    float fraction = Mathf.Clamp01(energy / (float)Mathf.Max(1, player.maxEnergy));
+                    _energy.Cells[0].rectTransform.sizeDelta = new Vector2(Mathf.Round(172 * fraction), 16);
                 }
-
-                float hpFill = player.maxHp > 0 ? player.CurrentHp / (float)player.maxHp : 0f;
-                _hpBar.SetFill(hpFill, $"{Loc.Get("hud.hp")} {player.CurrentHp}/{player.maxHp}");
-
-                float shFill = player.maxShield > 0 ? player.CurrentShield / (float)player.maxShield : 0f;
-                _shieldBar.SetFill(shFill, $"{Loc.Get("hud.shd")} {player.CurrentShield}/{player.maxShield}");
-
-                float enFill = player.maxEnergy > 0 ? player.CurrentEnergy / player.maxEnergy : 0f;
-                _energyBar.SetFill(enFill, $"{Loc.Get("hud.en")} {Mathf.FloorToInt(player.CurrentEnergy)}/{player.maxEnergy}");
             }
 
-            _coinsText.text = $"{MetaProgression.TotalCoins} {Loc.Get("hud.gold")}";
+            int coins = MetaProgression.TotalCoins;
+            if (_lastCoins == coins) return;
+            _lastCoins = coins;
+            _coinsText.text = coins.ToString();
         }
 
-        private void UpdateWeaponSlotsAndFlare()
+        private static void UpdateAbility(Ability ability, float remaining, string nameKey)
+        {
+            int tenths = Mathf.CeilToInt(remaining * 10);
+            if (ability.Tenths == tenths) return;
+            ability.Tenths = tenths;
+            ability.Icon.color = tenths == 0 ? Color.white : new Color(0.5f, 0.5f, 0.5f);
+            ability.Label.text = tenths == 0 ? Loc.Get(nameKey) : Loc.Format("hud.cooldown", tenths * 0.1f);
+        }
+
+        private void UpdateEquipment()
         {
             PlayerController player = PlayerController.Instance;
             if (player != null && (_cachedCombat == null || _cachedCombat.gameObject != player.gameObject))
-            {
                 _cachedCombat = player.GetComponent<PlayerCombat>();
-            }
 
-            if (_cachedCombat == null)
+            if (player == null || _cachedCombat == null)
             {
-                if (_interactPromptRoot != null) _interactPromptRoot.SetActive(false);
+                _interactPromptRoot.SetActive(false);
                 return;
             }
 
-            Sprite idleSpr = slotIdleSprite != null ? slotIdleSprite : slotFrameSprite;
-
-            for (int i = 0; i < 2; i++)
+            WeaponSO[] slots = _cachedCombat.weaponSlots;
+            for (int i = 0; i < _slotPanels.Length; i++)
             {
-                WeaponSO w = (_cachedCombat.weaponSlots != null && i < _cachedCombat.weaponSlots.Length)
-                    ? _cachedCombat.weaponSlots[i]
-                    : null;
                 bool active = _cachedCombat.ActiveSlotIndex == i;
-
-                Sprite targetFrame = active && slotActiveSprite != null ? slotActiveSprite : idleSpr;
-                if (_slotPanels[i].sprite != targetFrame && targetFrame != null)
-                {
-                    _slotPanels[i].sprite = targetFrame;
-                }
-                _slotPanels[i].color = active ? Color.white : new Color(0.76f, 0.80f, 0.88f, 0.88f);
-
-                _slotKeyBadges[i].color = active
-                    ? new Color(1f, 0.92f, 0.45f, 1f)
-                    : new Color(0.62f, 0.72f, 0.84f, 1f);
-
-                if (w != null && w.weaponSprite != null)
-                {
-                    _slotIcons[i].sprite = w.weaponSprite;
-                    _slotIcons[i].enabled = true;
-                }
-                else
-                {
-                    _slotIcons[i].enabled = false;
-                }
-
-                if (w != null)
-                {
-                    Color rarityCol = WeaponSO.GetRarityColor(w.rarity);
-                    _slotNameLabels[i].text = Loc.WeaponName(w);
-                    _slotNameLabels[i].color = active ? rarityCol : Color.Lerp(rarityCol, new Color(0.55f, 0.58f, 0.65f, 1f), 0.35f);
-
-                    int enCost = Mathf.RoundToInt(w.energyCost);
-                    _slotCostLabels[i].text = $"{enCost} {Loc.Get("hud.en")}";
-                    _slotCostLabels[i].color = enCost <= 0
-                        ? new Color(0.42f, 0.96f, 0.66f, 1f)
-                        : new Color(0.46f, 0.88f, 1f, 1f);
-                }
-                else
-                {
-                    _slotNameLabels[i].text = Loc.Get("hud.empty_slot");
-                    _slotNameLabels[i].color = new Color(0.52f, 0.56f, 0.66f, 1f);
-                    _slotCostLabels[i].text = "";
-                }
+                _slotPanels[i].sprite = active ? selectedArt : slotArt;
+                _slotKeys[i].sprite = active ? hotkeyArt : keyArt;
+                WeaponSO item = slots != null && i < slots.Length ? slots[i] : null;
+                _slotIcons[i].sprite = item != null ? item.weaponSprite : null;
+                _slotIcons[i].enabled = _slotIcons[i].sprite != null;
             }
-
-            // Flare cooldown
-            float rem = _cachedCombat.FlareCooldownRemaining;
-            float cd = Mathf.Max(0.01f, _cachedCombat.flareCooldown);
-            if (rem <= 0.05f)
+            if (_lastWeapon != _cachedCombat.ActiveWeapon || string.IsNullOrEmpty(_weaponName.text))
             {
-                _flareBar.fill.color = new Color(1f, 0.82f, 0.24f, 1f);
-                _flareBar.SetFill(1f, Loc.Get("hud.flare_ready"));
+                _lastWeapon = _cachedCombat.ActiveWeapon;
+                _weaponName.text = Loc.WeaponName(_lastWeapon);
+                _weaponName.color = _lastWeapon != null ? WeaponSO.GetRarityColor(_lastWeapon.rarity) : Color.white;
             }
-            else
-            {
-                _flareBar.fill.color = new Color(0.56f, 0.44f, 0.20f, 1f);
-                _flareBar.SetFill(1f - Mathf.Clamp01(rem / cd), Loc.Format("hud.flare_cd", rem));
-            }
+            UpdateAbility(_flare, _cachedCombat.FlareCooldownRemaining, "hud.flare");
+            UpdateAbility(_dash, player.DashCooldownRemaining, "hud.dash");
 
             // Interact prompt (strip leading "[E] " if already present since keycap badge shows E)
             string prompt = _cachedCombat.NearbyInteractPrompt;
@@ -1028,29 +817,21 @@ namespace DarklightKnight
         private void UpdateFloorAndPerks()
         {
             DungeonGenerator gen = DungeonGenerator.Instance;
-            if (gen != null)
+            int floor = gen != null ? gen.CurrentFloor : 0;
+            if (_lastFloor != floor)
             {
-                _floorText.text = Loc.Format("hud.floor", gen.CurrentFloor, gen.maxFloors);
-                if (_subHeaderText != null)
+                _lastFloor = floor;
+                if (gen != null)
                 {
-                    _subHeaderText.text = Loc.BiomeName(gen.CurrentFloor);
-                }
-            }
-            else
-            {
-                string sceneName = SceneManager.GetActiveScene().name;
-                if (sceneName == "HubLobby")
-                {
-                    _floorText.text = Loc.Get("hud.sanctuary_hub");
-                    if (_subHeaderText != null)
-                    {
-                        _subHeaderText.text = Loc.Get("hud.hub_hero_hint");
-                    }
+                    _floorText.text = Loc.Format("hud.floor", floor);
+                    _subHeaderText.text = Loc.BiomeName(floor);
                 }
                 else
                 {
-                    _floorText.text = sceneName.ToUpperInvariant();
-                    if (_subHeaderText != null) _subHeaderText.text = "";
+                    string scene = SceneManager.GetActiveScene().name;
+                    _floorText.fontSize = 24;
+                    _floorText.text = scene == "HubLobby" ? Loc.Get("hud.sanctuary_hub") : scene.ToUpperInvariant();
+                    _subHeaderText.text = scene == "HubLobby" ? Loc.Get("hud.hub_hero_hint") : "";
                 }
             }
 
@@ -1074,7 +855,7 @@ namespace DarklightKnight
 
             if (perks == null || perks.ActivePerks == null) return;
 
-            Sprite badgeSpr = slotIdleSprite != null ? slotIdleSprite : slotFrameSprite;
+            Sprite badgeSpr = slotIdleSprite;
             HashSet<PerkId> seen = new HashSet<PerkId>();
 
             for (int i = 0; i < perks.ActivePerks.Count; i++)
@@ -1144,14 +925,14 @@ namespace DarklightKnight
                 float pulse = 0.78f + 0.22f * Mathf.Sin(Time.unscaledTime * 8f);
                 if (_bossFrameImg != null) _bossFrameImg.color = new Color(1f, 0.75f, 0.78f, pulse);
                 _bossHpBar.fill.color = new Color(0.95f, 0.14f, 0.26f, 1f);
-                _bossTitleText.text = Loc.Get("hud.boss_phase2");
+                _bossTitleText.text = boss.Title + Loc.Get("hud.boss_enraged");
                 _bossTitleText.color = new Color(1f, 0.45f, 0.5f, 1f);
             }
             else
             {
                 if (_bossFrameImg != null) _bossFrameImg.color = Color.white;
                 _bossHpBar.fill.color = new Color(0.68f, 0.22f, 0.90f, 1f);
-                _bossTitleText.text = Loc.Get("hud.boss_name");
+                _bossTitleText.text = boss.Title;
                 _bossTitleText.color = new Color(0.92f, 0.80f, 1f, 1f);
             }
 

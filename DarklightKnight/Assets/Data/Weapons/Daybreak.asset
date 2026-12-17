@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: Daybreak
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Daybreak
+  rarity: 4
+  rarityColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  fireMode: 18
+  energyCost: 8
+  damage: 7
+  fireCooldown: 0.82
+  projectileSpeed: 22
+  projectileCount: 3
+  spreadAngle: 16
+  projectileLifetime: 2.2
+  projectileScale: 0.95
+  explosionRadius: 0
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 1.0, g: 0.8, b: 0.278, a: 1}
+  lightRadius: 2.8
+  lightIntensity: 1.8
+  muzzleFlashIntensity: 1.6
+  muzzleFlashRadius: 2.4
+  muzzleFlashDuration: 0.07
+  recoilKick: 0.12
+  screenShake: 0.04
+  weaponSprite: {fileID: 727710628994645481, guid: 8eb65970fbfd225581c840809f5b94c8, type: 3}
+  projectileSprite: {fileID: 6081844459818296910, guid: 507ec70f1ba2e487b9ad8b05c5dee266, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.55, y: 0}

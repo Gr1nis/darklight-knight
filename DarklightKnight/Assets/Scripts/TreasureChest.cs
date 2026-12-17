@@ -14,6 +14,7 @@ namespace DarklightKnight
         private bool _opened;
         private bool _roomActive = true;
 
+        public bool BossReward { get; set; }
         public string InteractionPrompt => Loc.Get("interact.chest");
         public Vector3 Position => transform.position;
         public bool CanInteract => !_opened;
@@ -79,7 +80,16 @@ namespace DarklightKnight
             PixelVFXManager.Play(PixelVFXType.CollectBurst, transform.position, 0f, 1.3f, gold);
             LightFlash.Spawn(transform.position, gold, 2.8f, 4.2f, 0.4f, true, RuntimeVisuals.GetCircleSprite(), 0.45f);
             FloatingDamageText.SpawnText(transform.position + Vector3.up * 0.75f, $"+{totalHeal} HP", new Color(0.38f, 1f, 0.55f), 20, 1.2f);
-            GameHUD.ShowToast(Loc.Format("toast.chest_open", totalHeal), gold, 2.6f);
+            DungeonGenerator gen = DungeonGenerator.Instance;
+            int floor = gen != null ? gen.CurrentFloor : 1;
+            int stacks = BossReward ? 4 : 2;
+            int value = 3 + floor;
+            for (int i = 0; i < stacks; i++)
+            {
+                Vector2 velocity = Quaternion.Euler(0, 0, i * 360f / stacks) * Vector2.right;
+                CoinPickup.SpawnScattered(transform.position, gen != null ? gen.coinFrames : null, value, velocity * 2f);
+            }
+            GameHUD.ShowToast(Loc.Format("toast.chest_open", totalHeal, stacks * value), gold, 2.6f);
 
             if (chestLight != null)
             {
@@ -120,16 +130,7 @@ namespace DarklightKnight
                 }
             }
 
-            WeaponSO chosen;
-            if (candidates.Count > 0)
-            {
-                chosen = candidates[Random.Range(0, candidates.Count)];
-            }
-            else
-            {
-                chosen = gen.allWeapons[Random.Range(0, gen.allWeapons.Length)];
-            }
-
+            WeaponSO chosen = gen.RollLoot(candidates, BossReward);
             if (chosen != null)
             {
                 Vector3 dropPos = transform.position + new Vector3(0f, -1.25f, 0f);

@@ -4,6 +4,8 @@ using UnityEngine.Rendering.Universal;
 
 namespace DarklightKnight
 {
+    public enum ElitePower { None, Barrier, Renewal, Eclipse }
+
     public enum EnemyArchetype
     {
         MeleeGoblin,
@@ -61,6 +63,10 @@ namespace DarklightKnight
         private PlayerController _cachedPlayer;
         private LineRenderer _laserLine;
 
+        public ElitePower Power { get; private set; }
+        private LineRenderer _aura;
+        private float _powerTimer;
+        private bool _shieldReady;
         private int _currentHp;
         private bool _hasTakenDamage;
         private float _attackTimer;
@@ -104,6 +110,88 @@ namespace DarklightKnight
             attackCooldown = cooldown;
             _baseScale = Vector3.one * Mathf.Max(0.2f, scale);
             transform.localScale = _baseScale;
+        }
+
+        internal static ElitePower RollElitePower(int floor)
+        {
+            // 50% local affinity, 25% for each other power.
+            int roll = Random.Range(0, 4);
+            return (ElitePower)(roll == 0 ? Mathf.Clamp(floor, 1, 3) : roll);
+        }
+
+        internal static Color EliteColor(ElitePower power)
+        {
+            if (power == ElitePower.Barrier) return new Color(0.25f, 0.85f, 1f);
+            if (power == ElitePower.Renewal) return new Color(0.55f, 1f, 0.25f);
+            return new Color(0.9f, 0.4f, 1f);
+        }
+
+        internal void Promote(ElitePower power)
+        {
+            if (Power != ElitePower.None || power == ElitePower.None) return;
+            Power = power;
+            _currentHp = maxHp = Mathf.CeilToInt(maxHp * 1.5f);
+            _powerTimer = 3f;
+            _shieldReady = power == ElitePower.Barrier;
+            _aura = new GameObject("EliteAura").AddComponent<LineRenderer>();
+            _aura.transform.SetParent(transform, false);
+            _aura.useWorldSpace = false;
+            _aura.sharedMaterial = RuntimeVisuals.GetUnlitSpriteMaterial();
+            _aura.sortingOrder = _sr.sortingOrder - 1;
+            _aura.loop = true;
+            _aura.positionCount = 24;
+            _aura.startColor = _aura.endColor = EliteColor(power);
+            for (int i = 0; i < _aura.positionCount; i++)
+            {
+                float angle = 2f * Mathf.PI * i / _aura.positionCount;
+                _aura.SetPosition(i, new Vector3(0.63f * Mathf.Cos(angle), 0.24f * Mathf.Sin(angle) - 0.34f));
+            }
+            UpdateAura();
+        }
+
+        private void UpdateAura()
+        {
+            float width = _shieldReady ? 0.1f : 0.055f;
+            _aura.startWidth = _aura.endWidth = width + 0.012f * Mathf.Sin(Time.time * 5f);
+        }
+
+        private void UpdateElite(PlayerController player, float distance)
+        {
+            UpdateAura();
+            _powerTimer -= Time.deltaTime;
+            if (_powerTimer > 0f) return;
+            if (Power == ElitePower.Barrier)
+            {
+                if (_shieldReady) return;
+                _shieldReady = true;
+            }
+            else if (Power == ElitePower.Renewal)
+            {
+                EnemyAI target = null;
+                foreach (var ally in ActiveEnemies)
+                {
+                    if (ally == null || ally == this || ally._isDead || ally._isPrimingExplosion ||
+                        ally.transform.parent != transform.parent || ally._currentHp >= ally.maxHp ||
+                        (ally.transform.position - transform.position).sqrMagnitude > 25f) continue;
+                    if (target == null || ally._currentHp < target._currentHp) target = ally;
+                }
+                if (target == null)
+                {
+                    _powerTimer = 0.5f;
+                    return;
+                }
+                target._currentHp = Mathf.Min(target.maxHp, target._currentHp + 3);
+                target.UpdateHealthBar();
+                LightFlash.Spawn(target.transform.position, EliteColor(Power), 2f, 1.6f, 0.3f, true);
+            }
+            else
+            {
+                if (distance > 4f) return;
+                player.ApplyLanternShrink(0.65f, 2f);
+                AudioManager.PlaySfx(SfxId.BossDrain, 0.45f);
+            }
+            _powerTimer = Power == ElitePower.Renewal ? 4f : 7f;
+            LightFlash.Spawn(transform.position, EliteColor(Power), 2f, 1.8f, 0.3f, true);
         }
 
         public void ApplyExternalPull(Vector2 pullVel)
@@ -227,9 +315,12 @@ namespace DarklightKnight
                 return;
             }
 
+            if (Power != ElitePower.None && Time.deltaTime > 0f) UpdateElite(player, dist);
             _anim?.SetFacingLeft(toPlayer.x < 0f);
 
             float slowFactor = _slowTimer > 0f ? _slowMultiplier : 1f;
+            if (PlayerController.ExposureAt(transform.position) == PlayerController.Exposure.Dark)
+                slowFactor *= 1.2f;
             float effectiveSpeed = moveSpeed * slowFactor;
 
             switch (archetype)
@@ -695,6 +786,16 @@ namespace DarklightKnight
         {
             if (_isDead) return;
 
+            if (_shieldReady && amount > 0)
+            {
+                _shieldReady = false;
+                _powerTimer = 7f;
+                AudioManager.PlaySfx(SfxId.ShieldBreak, 0.65f);
+                LightFlash.Spawn(transform.position, EliteColor(Power), 3f, 2f, 0.24f, true);
+                return;
+            }
+            var exposure = PlayerController.ExposureAt(transform.position);
+            amount = PlayerController.LightDamage(amount, exposure);
             _hasTakenDamage = true;
             bool isKill = (_currentHp - amount) <= 0;
             _currentHp -= amount;
@@ -707,7 +808,9 @@ namespace DarklightKnight
             FloatingDamageText.Spawn(
                 transform.position + Vector3.up * 0.45f,
                 amount,
-                isKill ? new Color(1f, 0.85f, 0.3f) : Color.white,
+                isKill ? new Color(1f, 0.85f, 0.3f) :
+                    exposure == PlayerController.Exposure.Beacon ? new Color(1f, 0.82f, 0.25f) :
+                    exposure == PlayerController.Exposure.Dark ? new Color(0.72f, 0.55f, 1f) : Color.white,
                 isKill);
 
             UpdateHealthBar();
@@ -795,8 +898,6 @@ namespace DarklightKnight
 
             PlayerController player = _cachedPlayer != null ? _cachedPlayer : PlayerController.Instance;
             player?.AddRunKill();
-
-            // Coins now burst as a Room Clear reward fountain at room center (not per enemy)!
 
             // Guaranteed 1 EnergyOrbPickup (+10 EN) + 50% chance for a 2nd EnergyOrbPickup
             Material unlitMat = RuntimeVisuals.GetUnlitSpriteMaterial();

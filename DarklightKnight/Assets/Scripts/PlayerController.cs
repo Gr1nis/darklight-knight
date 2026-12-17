@@ -49,6 +49,7 @@ namespace DarklightKnight
         public bool IsInHub;
         public bool InputLocked { get; set; }
         public bool IsDead { get; private set; }
+        public float DashCooldownRemaining => Mathf.Max(0f, _dashCooldownTimer);
         public bool IsDashing => _dashTimer > 0f;
 
         private Rigidbody2D _rb;
@@ -103,9 +104,15 @@ namespace DarklightKnight
                 {
                     PlayerCombat combat = GetComponent<PlayerCombat>();
                     ApplyHero(hero, combat);
-                    if (!IsInHub && MetaProgression.StarterSecondaryIndex >= 0)
+                    if (MetaProgression.StarterSecondaryIndex >= 0 && combat != null)
                     {
-                        combat?.ApplyStarterSecondaryOverride();
+                        if (IsInHub)
+                        {
+                            foreach (var rack in FindObjectsByType<HubWeaponRack>(FindObjectsSortMode.None))
+                                if (rack.starterIndex == MetaProgression.StarterSecondaryIndex)
+                                    combat.weaponSlots[1] = rack.weapon;
+                        }
+                        else combat.ApplyStarterSecondaryOverride();
                     }
                     return;
                 }
@@ -173,7 +180,7 @@ namespace DarklightKnight
                 }
 
                 combat.weaponSlots[0] = hero.starterPrimary;
-                combat.weaponSlots[1] = hero.starterSecondary;
+                if (!IsInHub || MetaProgression.StarterSecondaryIndex < 0) combat.weaponSlots[1] = null;
                 combat.SelectSlot(0);
             }
         }
@@ -203,6 +210,47 @@ namespace DarklightKnight
             CurrentHp = maxHp;
             CurrentShield = maxShield;
             CurrentEnergy = maxEnergy;
+        }
+
+        public enum Exposure { Dark, Lantern, Beacon }
+
+        // Temporary flashes and enemy lights never count as player illumination.
+        public static Exposure ExposureAt(Vector2 point)
+        {
+            var p = Instance;
+            if (p == null || p.IsInHub) return Exposure.Lantern;
+            foreach (var flare in FlareBeacon.ActiveFlares)
+                if (flare != null && flare.Illuminates(point)) return Exposure.Beacon;
+            var room = DungeonGenerator.Instance?.CurrentRoom;
+            if (room != null && room.InBrazierLight(point)) return Exposure.Beacon;
+
+            Vector2 delta = point - (Vector2)p.transform.position;
+            float distance = delta.magnitude;
+            var beam = p.aimFlashlight;
+            bool lit = p.playerLantern != null && p.playerLantern.isActiveAndEnabled &&
+                distance <= p.playerLantern.pointLightOuterRadius;
+            if (!lit && beam != null && beam.isActiveAndEnabled && distance <= beam.pointLightOuterRadius)
+                lit = Vector2.Angle(beam.transform.up, delta) <= beam.pointLightOuterAngle * 0.5f;
+            if (!lit) return Exposure.Dark;
+
+            int hits = Physics2D.Raycast(p.transform.position, delta.normalized,
+                new ContactFilter2D { useTriggers = false }, LightHits, distance);
+            for (int i = 0; i < hits; i++)
+            {
+                var hit = LightHits[i].collider;
+                if (hit.attachedRigidbody == null && !hit.TryGetComponent<HealingMushroom>(out _))
+                    return Exposure.Dark;
+            }
+            return Exposure.Lantern;
+        }
+
+        private static readonly RaycastHit2D[] LightHits = new RaycastHit2D[16];
+
+        public static int LightDamage(int damage, Exposure light)
+        {
+            if (damage <= 0 || light == Exposure.Lantern) return damage;
+            int change = Mathf.Max(1, Mathf.RoundToInt(damage * 0.25f));
+            return light == Exposure.Dark ? Mathf.Max(1, damage - change) : damage + change;
         }
 
         public void ApplyLanternShrink(float multiplier, float duration)
@@ -292,7 +340,9 @@ namespace DarklightKnight
             // Animate & face cursor
             if (_anim != null)
             {
-                _anim.SetMoving(_moveInput.sqrMagnitude > 0.01f || IsDashing);
+                bool moving = _moveInput.sqrMagnitude > 0.01f || IsDashing;
+                _anim.fps = moving ? HeroSO.RunFps : HeroSO.IdleFps;
+                _anim.SetMoving(moving);
                 if (Mouse.current != null && Camera.main != null)
                 {
                     Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());

@@ -115,6 +115,9 @@ namespace DarklightKnight
             LightFlash.Spawn(transform.position, WarmAmber, 2.2f, 5.2f, 0.25f, true);
         }
 
+        public bool Illuminates(Vector2 point) => IsLit && _roomActive && _light != null &&
+            Vector2.Distance(point, transform.position) <= _light.pointLightOuterRadius;
+
         public void SetRoomActive(bool active)
         {
             _roomActive = active;

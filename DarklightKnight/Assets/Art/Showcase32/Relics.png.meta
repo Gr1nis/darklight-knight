@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: 90756fd4f07bb6db3d4b88cf54c082b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 502267180481528862
+    second: skull
+  - first:
+      213: 389400722366859375
+    second: skelet_idle_anim_f0
+  - first:
+      213: 811748579626747741
+    second: crate
+  - first:
+      213: 163066753594686006
+    second: prop_explosive_barrel
+  - first:
+      213: 83972364774781085
+    second: chest_full_open_anim_f0
+  - first:
+      213: 675799683505300051
+    second: chest_full_open_anim_f1
+  - first:
+      213: 1002692790434553727
+    second: chest_full_open_anim_f2
+  - first:
+      213: 529074458550687967
+    second: prop_shrine_anvil
+  - first:
+      213: 382083066883431310
+    second: prop_dungeon_statue
+  - first:
+      213: 593967247971440728
+    second: portal_floor_f0
+  - first:
+      213: 458975497498277387
+    second: prop_bonfire_f0
+  - first:
+      213: 278573735997301756
+    second: portal_floor_f1
+  - first:
+      213: 770417132790661010
+    second: prop_bonfire_f1
+  - first:
+      213: 1081010586997114122
+    second: portal_floor_f2
+  - first:
+      213: 934654367708179956
+    second: prop_bonfire_f2
+  - first:
+      213: 524293457515812849
+    second: portal_floor_f3
+  - first:
+      213: 500293228697174758
+    second: prop_bonfire_f3
+  - first:
+      213: 780834049654575420
+    second: prop_brazier_off
+  - first:
+      213: 732563150436749603
+    second: prop_brazier_on_f0
+  - first:
+      213: 117043862314678867
+    second: prop_brazier_on_f1
+  - first:
+      213: 1014153379424636944
+    second: coin_anim_f0
+  - first:
+      213: 100838301024075663
+    second: coin_anim_f1
+  - first:
+      213: 34453985072279499
+    second: coin_anim_f2
+  - first:
+      213: 1060996209486218201
+    second: coin_anim_f3
+  - first:
+      213: 883972876087545157
+    second: flask_red
+  - first:
+      213: 809903123085269683
+    second: pickup_energy_orb
+  - first:
+      213: 1079605072306832173
+    second: sun_seal
+  - first:
+      213: 761143501797714301
+    second: ivy
+  - first:
+      213: 844849200516120110
+    second: rubble
+  - first:
+      213: 268027684162570904
+    second: votives
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: skull
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 270
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f86956eaf0441ebeaacabfa652921da
+      internalID: 502267180481528862
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skelet_idle_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 250
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5676de4d3f5086fc4e884cfb45cb8104
+      internalID: 389400722366859375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crate
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 252
+        width: 32
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43e9084794875dbf87971f67a91aa82
+      internalID: 811748579626747741
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_explosive_barrel
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 250
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243545932affa36e782979ca82c569f1
+      internalID: 163066753594686006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_full_open_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 254
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a546bbd59b09deb983e2bf79470308
+      internalID: 83972364774781085
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_full_open_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 254
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960ec3b4aa7a253be73e971f331a1abf
+      internalID: 675799683505300051
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_full_open_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 254
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea47c7c8b25f7fe895d75f72de58518
+      internalID: 1002692790434553727
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_shrine_anvil
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 246
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757a66ab9a558df04a6cab2105c755a1
+      internalID: 529074458550687967
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_dungeon_statue
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 232
+        width: 44
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d6e8664475b8e1afb33a0762a13c6b
+      internalID: 382083066883431310
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portal_floor_f0
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 222
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e3210a78dd8589af492d0fc64efaa2
+      internalID: 593967247971440728
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_bonfire_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e9bc880fe360b9520b8422e0f15b9b
+      internalID: 458975497498277387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portal_floor_f1
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 156
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ddb15641df63fc1897f468ee28caeab
+      internalID: 278573735997301756
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_bonfire_f1
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 156
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1124ce8dcbf9296c628fde6fae8b10
+      internalID: 770417132790661010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portal_floor_f2
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 156
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f008566c466450a316636d38047ac909
+      internalID: 1081010586997114122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_bonfire_f2
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 156
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf88f3207036df48ea3c0e74c89bde80
+      internalID: 934654367708179956
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: portal_floor_f3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746aa1f2d4a97f183c8081eeccac1698
+      internalID: 524293457515812849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_bonfire_f3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 90
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1660a740742e6a1d0ba9395fae2bc6
+      internalID: 500293228697174758
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_brazier_off
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 106
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6146e5e30d13ceb6c64eb3748b7a77
+      internalID: 780834049654575420
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_brazier_on_f0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 106
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a964dd552d123c959f4baf42cf68d2
+      internalID: 732563150436749603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_brazier_on_f1
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 106
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19fd2c5cc67fa537735da99a40e59e22
+      internalID: 117043862314678867
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coin_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 138
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12ff20185e1010b4ff0e506bb4fcb7d
+      internalID: 1014153379424636944
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coin_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 138
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1663fe6884b3f8fa94fcc5654589c660
+      internalID: 100838301024075663
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coin_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 138
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a67b785546fcbe30184a2655eceb60
+      internalID: 34453985072279499
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coin_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 138
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb96a6e5e7643d9a296b6ae8f6397df5
+      internalID: 1060996209486218201
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flask_red
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 128
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4480a5b6474d450d3842ce15f002e8c
+      internalID: 883972876087545157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pickup_energy_orb
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 136
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d5a9971fa1ab3b66a55815dd3c8bd7
+      internalID: 809903123085269683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sun_seal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb8717e08f032d2170b51b704da63ac
+      internalID: 1079605072306832173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ivy
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 56
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a901ffb6fbfe97d73aaa3e6adfb6149d
+      internalID: 761143501797714301
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rubble
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 58
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb981df25893e2ef8dcb238b0116ab94
+      internalID: 844849200516120110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votives
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 50
+        width: 32
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b839c2387b0a9818ebc70e2c9856bab
+      internalID: 268027684162570904
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      skull: 502267180481528862
+      skelet_idle_anim_f0: 389400722366859375
+      crate: 811748579626747741
+      prop_explosive_barrel: 163066753594686006
+      chest_full_open_anim_f0: 83972364774781085
+      chest_full_open_anim_f1: 675799683505300051
+      chest_full_open_anim_f2: 1002692790434553727
+      prop_shrine_anvil: 529074458550687967
+      prop_dungeon_statue: 382083066883431310
+      portal_floor_f0: 593967247971440728
+      prop_bonfire_f0: 458975497498277387
+      portal_floor_f1: 278573735997301756
+      prop_bonfire_f1: 770417132790661010
+      portal_floor_f2: 1081010586997114122
+      prop_bonfire_f2: 934654367708179956
+      portal_floor_f3: 524293457515812849
+      prop_bonfire_f3: 500293228697174758
+      prop_brazier_off: 780834049654575420
+      prop_brazier_on_f0: 732563150436749603
+      prop_brazier_on_f1: 117043862314678867
+      coin_anim_f0: 1014153379424636944
+      coin_anim_f1: 100838301024075663
+      coin_anim_f2: 34453985072279499
+      coin_anim_f3: 1060996209486218201
+      flask_red: 883972876087545157
+      pickup_energy_orb: 809903123085269683
+      sun_seal: 1079605072306832173
+      ivy: 761143501797714301
+      rubble: 844849200516120110
+      votives: 268027684162570904
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

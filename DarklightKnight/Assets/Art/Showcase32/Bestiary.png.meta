@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: 3d4f14c431b058cf7bdbc93a70a6a662
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1057212141809450005
+    second: goblin_idle_anim_f0
+  - first:
+      213: 1001755932548760016
+    second: goblin_idle_anim_f1
+  - first:
+      213: 1123476813696527860
+    second: goblin_idle_anim_f2
+  - first:
+      213: 55674848952087450
+    second: goblin_idle_anim_f3
+  - first:
+      213: 517099173490684442
+    second: goblin_run_anim_f0
+  - first:
+      213: 652899516585101557
+    second: goblin_run_anim_f1
+  - first:
+      213: 135738180808577894
+    second: goblin_run_anim_f2
+  - first:
+      213: 151237055826801323
+    second: goblin_run_anim_f3
+  - first:
+      213: 218801051329472698
+    second: imp_idle_anim_f0
+  - first:
+      213: 662212591798201876
+    second: imp_idle_anim_f1
+  - first:
+      213: 1087190588493632311
+    second: imp_idle_anim_f2
+  - first:
+      213: 927980533952861489
+    second: imp_idle_anim_f3
+  - first:
+      213: 1099736606618357713
+    second: imp_run_anim_f0
+  - first:
+      213: 437588721663467366
+    second: imp_run_anim_f1
+  - first:
+      213: 137090399407050520
+    second: imp_run_anim_f2
+  - first:
+      213: 150643157855701345
+    second: imp_run_anim_f3
+  - first:
+      213: 604364910034693472
+    second: necromancer_anim_f0
+  - first:
+      213: 1024089018248305409
+    second: necromancer_anim_f1
+  - first:
+      213: 109395982275151157
+    second: necromancer_anim_f2
+  - first:
+      213: 1032594802378343346
+    second: necromancer_anim_f3
+  - first:
+      213: 654538956687412922
+    second: enemy_shaman_f0
+  - first:
+      213: 104648961360936005
+    second: enemy_shaman_f1
+  - first:
+      213: 70547181643928439
+    second: enemy_shaman_f2
+  - first:
+      213: 4816679095620539
+    second: enemy_shaman_f3
+  - first:
+      213: 863122167752993722
+    second: chest_mimic_open_anim_f0
+  - first:
+      213: 742980068472486094
+    second: chest_mimic_open_anim_f1
+  - first:
+      213: 349305435735737612
+    second: chest_mimic_open_anim_f2
+  - first:
+      213: 288161734590897361
+    second: boss_void_warden_f0
+  - first:
+      213: 979424130273351604
+    second: boss_void_warden_f1
+  - first:
+      213: 949070161345777109
+    second: boss_void_warden_f2
+  - first:
+      213: 369071372263819492
+    second: boss_void_warden_f3
+  - first:
+      213: 1138472642300048008
+    second: boss_void_eyes
+  - first:
+      213: 144023741794380414
+    second: vfx_eyes
+  - first:
+      213: 1127972286328615592
+    second: doc_idle_anim_f0
+  - first:
+      213: 1132888770629984925
+    second: doc_idle_anim_f1
+  - first:
+      213: 61230504610097257
+    second: doc_idle_anim_f2
+  - first:
+      213: 228267088263085076
+    second: doc_idle_anim_f3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: goblin_idle_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabf8d774c83c15cc7e0bf44dd3233df
+      internalID: 1057212141809450005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_idle_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6f3b68f3581d07408369dee9adaf73
+      internalID: 1001755932548760016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_idle_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f976435a9c4edf4842820240dac8b1ea
+      internalID: 1123476813696527860
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_idle_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5cbfaeab6739a39378f96c7a3b602c
+      internalID: 55674848952087450
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_run_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d1af5658f721ac623ecfdb576e5d4c
+      internalID: 517099173490684442
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_run_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f90a6b01448f5148e7a2ec0e6d22a6
+      internalID: 652899516585101557
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_run_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e23d28018d9366ff929420870b2763e
+      internalID: 135738180808577894
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblin_run_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2194d4d0d6eb2abea24d0bfdc00f1659
+      internalID: 151237055826801323
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_idle_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 338
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30956659cf9a8bad324206905ab640f5
+      internalID: 218801051329472698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_idle_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930a6d7fbec2e14d39df5e263530fd90
+      internalID: 662212591798201876
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_idle_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f167a147e4f933790a1c62ced9b008af
+      internalID: 1087190588493632311
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_idle_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0d96104bcd531a795de21435ed8d62
+      internalID: 927980533952861489
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_run_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f430c9df7fb0fd1f39954e7fbf1ecce9
+      internalID: 1099736606618357713
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_run_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612a09fb877df666843aecb34763c7f0
+      internalID: 437588721663467366
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_run_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e70afdeec60f18dfc3891718b21c01c
+      internalID: 137090399407050520
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: imp_run_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 296
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217312767d5096156f7acf6da5a01605
+      internalID: 150643157855701345
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: necromancer_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 284
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86322af01542d609d78e41ac13853535
+      internalID: 604364910034693472
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: necromancer_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 230
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e364b8947119b01a598ffc0f68ecfb34
+      internalID: 1024089018248305409
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: necromancer_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 230
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184a710f75d8535874db3cfc582dfa79
+      internalID: 109395982275151157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: necromancer_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 230
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54838078ad03b228156f463299efac4
+      internalID: 1032594802378343346
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_shaman_f0
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 230
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91563b695020ebacf64847d74ecd0a49
+      internalID: 654538956687412922
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_shaman_f1
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 230
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 173c9ad08083c456f6e174bba5401794
+      internalID: 104648961360936005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_shaman_f2
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 230
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0faa249b5ca9377497b61ad2edf1b89b
+      internalID: 70547181643928439
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_shaman_f3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 230
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0111cbe7e7dd3bbe7d66636f654835ea
+      internalID: 4816679095620539
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_mimic_open_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa6d09deaeabba303da3a4e03d6e038
+      internalID: 863122167752993722
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_mimic_open_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 196
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f986f907f78ce556c0c87dc3238f8a
+      internalID: 742980068472486094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chest_mimic_open_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 196
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8fb716f24450c90de30866244e651a
+      internalID: 349305435735737612
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss_void_warden_f0
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 148
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ffc19224269cd18629b65e3b0dbe97c
+      internalID: 288161734590897361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss_void_warden_f1
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 148
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d979d0ea96397b478c338b5eed6d50db
+      internalID: 979424130273351604
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss_void_warden_f2
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 148
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bc64889f00dd5327c99828e2c89400
+      internalID: 949070161345777109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss_void_warden_f3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f3475288d08e44afcaa286e27ba44b
+      internalID: 369071372263819492
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss_void_eyes
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 141
+        width: 24
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fccaad616cb72882f21546cd2393b254
+      internalID: 1138472642300048008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_eyes
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 142
+        width: 14
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ffacd480e06a7e931e298aab46b1376
+      internalID: 144023741794380414
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doc_idle_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 82
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa75cd1731a32a8e6be7afd955c6fc5e
+      internalID: 1127972286328615592
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doc_idle_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 82
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8d455a76de29dde799408772dc113f
+      internalID: 1132888770629984925
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doc_idle_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 82
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d988d1ccb3e869032ce89e39044282b
+      internalID: 61230504610097257
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doc_idle_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32af7b515d57c1441986b1db7f0079d5
+      internalID: 228267088263085076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      goblin_idle_anim_f0: 1057212141809450005
+      goblin_idle_anim_f1: 1001755932548760016
+      goblin_idle_anim_f2: 1123476813696527860
+      goblin_idle_anim_f3: 55674848952087450
+      goblin_run_anim_f0: 517099173490684442
+      goblin_run_anim_f1: 652899516585101557
+      goblin_run_anim_f2: 135738180808577894
+      goblin_run_anim_f3: 151237055826801323
+      imp_idle_anim_f0: 218801051329472698
+      imp_idle_anim_f1: 662212591798201876
+      imp_idle_anim_f2: 1087190588493632311
+      imp_idle_anim_f3: 927980533952861489
+      imp_run_anim_f0: 1099736606618357713
+      imp_run_anim_f1: 437588721663467366
+      imp_run_anim_f2: 137090399407050520
+      imp_run_anim_f3: 150643157855701345
+      necromancer_anim_f0: 604364910034693472
+      necromancer_anim_f1: 1024089018248305409
+      necromancer_anim_f2: 109395982275151157
+      necromancer_anim_f3: 1032594802378343346
+      enemy_shaman_f0: 654538956687412922
+      enemy_shaman_f1: 104648961360936005
+      enemy_shaman_f2: 70547181643928439
+      enemy_shaman_f3: 4816679095620539
+      chest_mimic_open_anim_f0: 863122167752993722
+      chest_mimic_open_anim_f1: 742980068472486094
+      chest_mimic_open_anim_f2: 349305435735737612
+      boss_void_warden_f0: 288161734590897361
+      boss_void_warden_f1: 979424130273351604
+      boss_void_warden_f2: 949070161345777109
+      boss_void_warden_f3: 369071372263819492
+      boss_void_eyes: 1138472642300048008
+      vfx_eyes: 144023741794380414
+      doc_idle_anim_f0: 1127972286328615592
+      doc_idle_anim_f1: 1132888770629984925
+      doc_idle_anim_f2: 61230504610097257
+      doc_idle_anim_f3: 228267088263085076
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -81,6 +81,17 @@ namespace DarklightKnight
 
         private void Update()
         {
+            // The roster can be open while the gameplay clock is paused.
+            if (IsOpen && allHeroes != null)
+            {
+                for (int i = 0; i < Mathf.Min(_portraits.Length, allHeroes.Length); i++)
+                {
+                    if (allHeroes[i] == null || _portraits[i] == null) continue;
+                    Sprite frame = allHeroes[i].IdleAt(Time.unscaledTime);
+                    if (_portraits[i].sprite != frame) _portraits[i].sprite = frame;
+                }
+            }
+
             Keyboard kb = Keyboard.current;
             if (kb == null) return;
 
@@ -168,27 +179,29 @@ namespace DarklightKnight
                 pRt.anchorMin = new Vector2(0f, 1f);
                 pRt.anchorMax = new Vector2(0f, 1f);
                 pRt.pivot = new Vector2(0f, 1f);
-                pRt.anchoredPosition = new Vector2(14f, -14f);
-                pRt.sizeDelta = new Vector2(48f, 64f);
+                pRt.anchoredPosition = new Vector2(8f, -4f);
+                // Match the atlas cell at the reference resolution to avoid resampling each pose.
+                pRt.sizeDelta = new Vector2(80f, 80f);
                 Image pImg = pObj.AddComponent<Image>();
                 pImg.preserveAspect = true;
+                pImg.raycastTarget = false;
                 _portraits[i] = pImg;
 
                 _nameTexts[i] = PixelUIHelper.CreateText(card.transform, "", 12, Color.white, TextAnchor.UpperLeft, FontStyle.Normal, true, true);
-                _nameTexts[i].rectTransform.offsetMin = new Vector2(72f, 148f);
+                _nameTexts[i].rectTransform.offsetMin = new Vector2(92f, 148f);
                 _nameTexts[i].rectTransform.offsetMax = new Vector2(-10f, -16f);
 
                 _statsTexts[i] = PixelUIHelper.CreateText(card.transform, "", 13, new Color(0.68f, 0.90f, 1f, 1f), TextAnchor.UpperLeft, FontStyle.Normal, true, false);
-                _statsTexts[i].rectTransform.offsetMin = new Vector2(72f, 122f);
+                _statsTexts[i].rectTransform.offsetMin = new Vector2(92f, 122f);
                 _statsTexts[i].rectTransform.offsetMax = new Vector2(-10f, -44f);
 
                 _weaponTexts[i] = PixelUIHelper.CreateText(card.transform, "", 12, new Color(1f, 0.85f, 0.50f, 1f), TextAnchor.UpperLeft, FontStyle.Normal, true, false);
-                _weaponTexts[i].rectTransform.offsetMin = new Vector2(14f, 82f);
-                _weaponTexts[i].rectTransform.offsetMax = new Vector2(-12f, -84f);
+                _weaponTexts[i].rectTransform.offsetMin = new Vector2(14f, 80f);
+                _weaponTexts[i].rectTransform.offsetMax = new Vector2(-12f, -78f);
 
                 _passiveTexts[i] = PixelUIHelper.CreateText(card.transform, "", 12, new Color(0.80f, 0.86f, 0.94f, 1f), TextAnchor.UpperLeft, FontStyle.Normal, true, false);
                 _passiveTexts[i].rectTransform.offsetMin = new Vector2(14f, 48f);
-                _passiveTexts[i].rectTransform.offsetMax = new Vector2(-12f, -110f);
+                _passiveTexts[i].rectTransform.offsetMax = new Vector2(-12f, -116f);
 
                 Button selBtn = PixelUIHelper.CreateStoneButton(card.transform, btnNormalSprite, btnHoverSprite, btnPressedSprite, Loc.Get("ui.select"), () => SelectHero(idx), new Vector2(220f, 34f), 11);
                 RectTransform bRt = selBtn.GetComponent<RectTransform>();
@@ -216,8 +229,14 @@ namespace DarklightKnight
             HeroSO hero = allHeroes[idx];
             if (hero == null) return;
 
+            if (!MetaProgression.TryRecruit(idx))
+            {
+                _hintText.text = Loc.Format("toast.need_gold", MetaProgression.HeroPrice(idx)) + "   " +
+                    Loc.Format("forge.coins", MetaProgression.TotalCoins);
+                AudioManager.PlaySfx(SfxId.DoorLock);
+                return;
+            }
             MetaProgression.SelectedHeroIndex = idx;
-            MetaProgression.StarterSecondaryIndex = -1;
             AudioManager.PlaySfx(SfxId.PerkSelect);
 
             if (PlayerController.Instance != null)
@@ -235,7 +254,7 @@ namespace DarklightKnight
         {
             if (_titleText == null) return;
             _titleText.text = Loc.Get("heroes.title");
-            _hintText.text = Loc.Get("heroes.hint");
+            _hintText.text = Loc.Format("heroes.hint", MetaProgression.TotalCoins);
             _closeBtnText.text = Loc.Get("ui.back");
 
             int selected = MetaProgression.SelectedHeroIndex;
@@ -252,7 +271,7 @@ namespace DarklightKnight
                 }
                 if (_portraits[i] != null && h.idleFrames != null && h.idleFrames.Length > 0)
                 {
-                    _portraits[i].sprite = h.idleFrames[0];
+                    _portraits[i].sprite = h.IdleAt(Time.unscaledTime);
                 }
                 if (_nameTexts[i] != null)
                 {
@@ -266,8 +285,7 @@ namespace DarklightKnight
                 if (_weaponTexts[i] != null)
                 {
                     string w1 = h.starterPrimary != null ? Loc.WeaponName(h.starterPrimary) : "-";
-                    string w2 = h.starterSecondary != null ? Loc.WeaponName(h.starterSecondary) : "-";
-                    _weaponTexts[i].text = $"{w1} + {w2}";
+                    _weaponTexts[i].text = w1;
                 }
                 if (_passiveTexts[i] != null)
                 {
@@ -275,7 +293,8 @@ namespace DarklightKnight
                 }
                 if (_selectBtnTexts[i] != null)
                 {
-                    _selectBtnTexts[i].text = isSel ? Loc.Get("ui.active") : Loc.Get("ui.select");
+                    _selectBtnTexts[i].text = !MetaProgression.OwnsHero(i)
+                        ? Loc.Format("heroes.buy", MetaProgression.HeroPrice(i)) : isSel ? Loc.Get("ui.active") : Loc.Get("ui.select");
                     _selectBtnTexts[i].color = isSel ? new Color(1f, 0.88f, 0.42f, 1f) : Color.white;
                 }
             }

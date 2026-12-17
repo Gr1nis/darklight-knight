@@ -77,7 +77,7 @@ namespace DarklightKnight
                 if (_spawnedMimic != null)
                 {
                     _spawnedMimic.gameObject.name = "MimicMiniBoss";
-                    _spawnedMimic.InitializeStats(24 + gen.CurrentFloor * 10, 2.25f, 2.0f, 1.35f);
+                    _spawnedMimic.InitializeStats(30 + gen.CurrentFloor * 12, 2.25f, 2.0f, 1.35f);
                     _spawnedMimic.OnDied += HandleMimicDied;
                 }
             }
@@ -96,14 +96,6 @@ namespace DarklightKnight
             Color gold = new Color(1f, 0.85f, 0.25f);
 
             DungeonGenerator gen = DungeonGenerator.Instance;
-            Sprite[] coinFrames = gen != null ? gen.coinFrames : null;
-            for (int i = 0; i < 4; i++)
-            {
-                float angle = i * (Mathf.PI * 2f / 4f);
-                Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * 0.75f;
-                CoinPickup.Spawn(dropPos + offset, coinFrames, 5);
-            }
-
             if (gen != null)
             {
                 PlayerCombat combat = PlayerController.Instance != null

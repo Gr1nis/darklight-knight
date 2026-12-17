@@ -26,7 +26,13 @@ namespace DarklightKnight
         SniperSight,
         Flamethrower,
         HomingStar,
-        VoidSingularity
+        VoidSingularity,
+        IceFork,
+        CinderDrum,
+        ThornBow,
+        OrbitCoil,
+        Daybreak,
+        NightTide
     }
 
     [CreateAssetMenu(fileName = "NewWeapon", menuName = "DarklightKnight/Weapon")]
@@ -49,6 +55,20 @@ namespace DarklightKnight
                 case WeaponRarity.Common:
                 default:
                     return new Color(0.85f, 0.88f, 0.92f);
+            }
+        }
+
+        public PixelVFXType ImpactEffect()
+        {
+            switch (fireMode)
+            {
+                case WeaponFireMode.IceFork: return PixelVFXType.FrostNova;
+                case WeaponFireMode.CinderDrum: return PixelVFXType.ExplosionFire;
+                case WeaponFireMode.ThornBow: return PixelVFXType.Ricochet;
+                case WeaponFireMode.OrbitCoil: return PixelVFXType.ShieldBlock;
+                case WeaponFireMode.Daybreak: return PixelVFXType.CollectBurst;
+                case WeaponFireMode.NightTide: return PixelVFXType.ExplosionDark;
+                default: return PixelVFXType.BulletImpact;
             }
         }
 

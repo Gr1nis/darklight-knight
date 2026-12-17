@@ -22,6 +22,18 @@ namespace DarklightKnight
         public Tilemap wallTilemap;
         public CompositeCollider2D wallCompositeCollider;
 
+        [System.Serializable]
+        public sealed class BiomeArt
+        {
+            public Sprite[] floors;
+            public Sprite wall, cap, rug, column, canopy, banner, lamp, trim, seal, chasm;
+            public Sprite[] accents;
+        }
+
+        [Header("Biome art in floor order")]
+        public BiomeArt[] biomes;
+        private BiomeArt _biome;
+
         [Header("Architecture Sprites")]
         public Sprite[] floorSprites;
         public Sprite wallSprite;
@@ -67,6 +79,8 @@ namespace DarklightKnight
         public Sprite[] necroFrames;
         public Sprite[] shamanFrames;
         public Sprite[] mimicFrames;
+        public Sprite[] knightFrames;
+        public Sprite[] guardianFrames;
         public Sprite[] bossFrames;
         public Sprite bossEyesSprite;
         public Sprite enemyBulletSprite;
@@ -84,12 +98,36 @@ namespace DarklightKnight
         public Sprite shadowBlobSprite;
         public Sprite carpetRedSprite;
         public Sprite carpetBlueSprite;
+        public Sprite sunSealSprite;
+        public Sprite ivySprite;
+        public Sprite candleSprite;
+        public Sprite rubbleSprite;
+        public Sprite chasmSprite;
+        public Sprite lanternSprite;
+        public Sprite borderSprite;
+        public Sprite mossSprite;
+        public Sprite crateSprite;
         public Light2D globalDarknessLight;
 
         public int CurrentFloor { get; private set; } = 1;
         public bool RunVictory { get; private set; }
         public RoomController CurrentRoom { get; private set; }
         public IReadOnlyList<RoomController> Rooms => _rooms;
+
+        // Layout 7 is reserved for the final arena. Keep the draw pool across floors.
+        private readonly int[] _combatLayouts = { 0, 1, 2, 3, 4, 5, 6 };
+        private int _layoutsLeft;
+
+        private int DrawCombatLayout()
+        {
+            if (_layoutsLeft == 0) _layoutsLeft = _combatLayouts.Length;
+            int index = Random.Range(0, _layoutsLeft);
+            int layout = _combatLayouts[index];
+            _layoutsLeft--;
+            _combatLayouts[index] = _combatLayouts[_layoutsLeft];
+            _combatLayouts[_layoutsLeft] = layout;
+            return layout;
+        }
 
         private readonly List<RoomController> _rooms = new List<RoomController>();
         private readonly Dictionary<Vector2Int, RoomController> _roomByCoord = new Dictionary<Vector2Int, RoomController>();
@@ -111,13 +149,11 @@ namespace DarklightKnight
         private float _roomCheckTimer;
         private bool _advancingFloor;
         private readonly Queue<DungeonEventKind> _floorEventQueue = new Queue<DungeonEventKind>();
-        private static Sprite _chasmSprite;
         private static Sprite _wallAoSprite;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetGeneratorStatics()
         {
-            _chasmSprite = null;
             _wallAoSprite = null;
         }
 
@@ -200,72 +236,29 @@ namespace DarklightKnight
             return _connections.TryGetValue(coord, out List<Vector2Int> list) ? list : EmptyCoordList;
         }
 
+        public WeaponSO RollLoot(List<WeaponSO> candidates, bool premium)
+        {
+            if (candidates.Count == 0) return null;
+            float chance = (premium ? 0.10f : 0.02f) + CurrentFloor * 0.02f;
+            bool legendary = Random.value < chance;
+            var pool = candidates.FindAll(w => (w.rarity == WeaponRarity.Legendary) == legendary);
+            if (pool.Count == 0) pool = candidates;
+            return pool[Random.Range(0, pool.Count)];
+        }
+
         public WeaponSO PickHighTierWeapon(bool preferTopTier, PlayerCombat combat = null)
         {
-            if (allWeapons == null || allWeapons.Length == 0) return null;
-
-            List<WeaponSO> tierMatches = new List<WeaponSO>();
-            List<WeaponSO> unequippedPool = new List<WeaponSO>();
-            List<WeaponSO> anyValid = new List<WeaponSO>();
-
-            for (int i = 0; i < allWeapons.Length; i++)
+            if (allWeapons == null) return null;
+            var pool = new List<WeaponSO>();
+            var minimum = preferTopTier ? WeaponRarity.Epic : WeaponRarity.Rare;
+            foreach (var w in allWeapons)
             {
-                WeaponSO w = allWeapons[i];
-                if (w == null) continue;
-                anyValid.Add(w);
-
-                bool alreadyEquipped = false;
-                if (combat != null && combat.weaponSlots != null)
-                {
-                    for (int s = 0; s < combat.weaponSlots.Length; s++)
-                    {
-                        if (combat.weaponSlots[s] == w)
-                        {
-                            alreadyEquipped = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (!alreadyEquipped)
-                {
-                    unequippedPool.Add(w);
-                }
-
-                bool matchesTier = preferTopTier
-                    ? (w.rarity == WeaponRarity.Epic || w.rarity == WeaponRarity.Legendary)
-                    : (w.rarity == WeaponRarity.Rare || w.rarity == WeaponRarity.Epic || w.rarity == WeaponRarity.Legendary);
-
-                if (matchesTier && !alreadyEquipped)
-                {
-                    tierMatches.Add(w);
-                }
+                if (w == null || (int)w.rarity < (int)minimum) continue;
+                if (combat != null && combat.weaponSlots != null &&
+                    System.Array.IndexOf(combat.weaponSlots, w) >= 0) continue;
+                pool.Add(w);
             }
-
-            if (tierMatches.Count > 0)
-            {
-                return tierMatches[Random.Range(0, tierMatches.Count)];
-            }
-
-            // If all matching tier weapons are equipped, still prefer matching tier
-            for (int i = 0; i < anyValid.Count; i++)
-            {
-                WeaponSO w = anyValid[i];
-                bool matchesTier = preferTopTier
-                    ? (w.rarity == WeaponRarity.Epic || w.rarity == WeaponRarity.Legendary)
-                    : (w.rarity == WeaponRarity.Rare || w.rarity == WeaponRarity.Epic || w.rarity == WeaponRarity.Legendary);
-                if (matchesTier) tierMatches.Add(w);
-            }
-
-            if (tierMatches.Count > 0)
-            {
-                return tierMatches[Random.Range(0, tierMatches.Count)];
-            }
-            if (unequippedPool.Count > 0)
-            {
-                return unequippedPool[Random.Range(0, unequippedPool.Count)];
-            }
-            return anyValid.Count > 0 ? anyValid[Random.Range(0, anyValid.Count)] : null;
+            return RollLoot(pool, preferTopTier);
         }
 
         public void AdvanceFloor()
@@ -318,6 +311,13 @@ namespace DarklightKnight
             }
         }
 
+        private System.Collections.IEnumerator ShowLightGuide()
+        {
+            yield return new WaitForSeconds(1.2f);
+            if (CurrentRoom != null && CurrentRoom.Type == RoomType.Start)
+                GameHUD.ShowToast(Loc.Get("light.guide"), Color.yellow, 4f);
+        }
+
         public void GenerateFloor(int floorNumber)
         {
             _advancingFloor = false;
@@ -338,7 +338,9 @@ namespace DarklightKnight
             AudioManager.PlayMusic(MusicTrack.Dungeon);
             if (CurrentFloor == 1)
             {
+                _layoutsLeft = 0;
                 MetaProgression.RecordRunStart();
+                StartCoroutine(ShowLightGuide());
             }
             MetaProgression.RecordFloor(CurrentFloor);
             MetaProgression.FlushSave();
@@ -366,6 +368,7 @@ namespace DarklightKnight
             if (floorTilemap != null) floorTilemap.ClearAllTiles();
             if (wallTilemap != null) wallTilemap.ClearAllTiles();
 
+            _biome = biomes != null && CurrentFloor <= biomes.Length ? biomes[CurrentFloor - 1] : null;
             string biomeName = ApplyFloorBiomePalette(CurrentFloor);
 
             PrepareFloorEventQueue();
@@ -417,7 +420,6 @@ namespace DarklightKnight
             }
 
             UpdateRoomActivation();
-            TestRoomHUD.ShowToast(Loc.Format("toast.floor_enter", CurrentFloor, maxFloors, Loc.BiomeName(CurrentFloor)), 2.4f);
         }
 
         private string ApplyFloorBiomePalette(int floorNumber)
@@ -444,22 +446,22 @@ namespace DarklightKnight
             switch (floorNumber)
             {
                 case 2:
-                    ColorUtility.TryParseHtmlString("#163034", out lightCol);
-                    lightIntensity = 0.095f;
+                    ColorUtility.TryParseHtmlString("#A6D7CF", out lightCol);
+                    lightIntensity = 0.84f;
                     floorTint = new Color(0.84f, 0.97f, 0.90f, 1f);
                     moteTint = new Color(0.45f, 0.95f, 0.78f);
                     biomeName = "MOSSY CATACOMBS";
                     break;
                 case 3:
-                    ColorUtility.TryParseHtmlString("#2D173A", out lightCol);
-                    lightIntensity = 0.09f;
+                    ColorUtility.TryParseHtmlString("#D5AFE6", out lightCol);
+                    lightIntensity = 0.80f;
                     floorTint = new Color(0.95f, 0.85f, 0.98f, 1f);
                     moteTint = new Color(1f, 0.45f, 0.75f);
                     biomeName = "OBSIDIAN VOID SANCTUM";
                     break;
                 default:
-                    ColorUtility.TryParseHtmlString("#222B52", out lightCol);
-                    lightIntensity = 0.095f;
+                    ColorUtility.TryParseHtmlString("#B3C1EE", out lightCol);
+                    lightIntensity = 0.84f;
                     floorTint = new Color(0.92f, 0.95f, 1.0f, 1f);
                     moteTint = new Color(1f, 0.9f, 0.65f);
                     biomeName = "SUNKEN CRYPT";
@@ -790,23 +792,25 @@ namespace DarklightKnight
 
         private void SetFloorTile(int x, int y)
         {
-            if (floorSprites == null || floorSprites.Length == 0) return;
-            Sprite sprite = floorSprites[Random.Range(0, floorSprites.Length)];
+            Sprite[] tiles = _biome?.floors is { Length: > 0 } ? _biome.floors : floorSprites;
+            if (tiles == null || tiles.Length == 0) return;
+            Sprite sprite = tiles[Random.Range(0, tiles.Length)];
             floorTilemap.SetTile(new Vector3Int(x, y, 0), GetOrCreateTile(sprite));
         }
 
         private void TrySetWallTile(int x, int y)
         {
             Vector3Int cell = new Vector3Int(x, y, 0);
-            if (floorTilemap.GetTile(cell) != null || wallSprite == null) return;
-            wallTilemap.SetTile(cell, GetOrCreateTile(wallSprite));
+            Sprite wall = _biome?.wall ?? wallSprite;
+            if (floorTilemap.GetTile(cell) != null || wall == null) return;
+            wallTilemap.SetTile(cell, GetOrCreateTile(wall));
         }
 
         private void TrySetWallCapTile(int x, int y)
         {
             Vector3Int cell = new Vector3Int(x, y, 0);
             if (floorTilemap.GetTile(cell) != null) return;
-            Sprite capSprite = wallTopMidSprite != null ? wallTopMidSprite : wallSprite;
+            Sprite capSprite = _biome?.cap ?? wallTopMidSprite ?? wallSprite;
             if (capSprite == null) return;
             wallTilemap.SetTile(cell, GetOrCreateTile(capSprite));
         }
@@ -916,7 +920,15 @@ namespace DarklightKnight
                     }
                     else
                     {
-                        BuildRoomBlueprint(rc, center, 0, hasNorthDoor);
+                        DecorateNorthWall(rc, center, hasNorthDoor, CurrentFloor == 1, false);
+                        if (CurrentFloor == 1) SpawnCarpetRunner(rc, center, carpetBlueSprite, 3, 7);
+                        for (int x = -1; x <= 1; x += 2)
+                        for (int y = -1; y <= 1; y += 2)
+                        {
+                            Vector3 corner = center + new Vector3(x * 6.5f, y * 4.5f);
+                            if (CurrentFloor == 1) SpawnColumnAt(rc, corner, true, true);
+                            else SpawnWallDecorSprite(rc, "GroveLantern", corner, _biome?.lamp ?? lanternSprite, 6, Color.white);
+                        }
                     }
                     FloorPortal portal = FloorPortal.Create(center, portalFrames, unlitSpriteMaterial, isBossRoom, rc.transform);
                     ParticleSystem portalEmbers = DungeonAtmosphere.AttachEmbers(
@@ -930,10 +942,86 @@ namespace DarklightKnight
                 }
                 case RoomType.Combat:
                 {
-                    int blueprint = Random.Range(0, 7);
+                    int blueprint = DrawCombatLayout();
                     BuildRoomBlueprint(rc, center, blueprint, hasNorthDoor);
                     break;
                 }
+            }
+
+            DressRoom(rc, coord, center, type);
+        }
+
+        // Derive visual variations from room coordinates without advancing the gameplay RNG.
+        private void DressRoom(RoomController rc, Vector2Int coord, Vector3 center, RoomType type)
+        {
+            int variant = (coord.x * 7 + coord.y * 11 + CurrentFloor) & 3;
+            if (type == RoomType.Exit || (type == RoomType.Combat && variant != 0))
+            {
+                SpawnWallDecorSprite(rc, "InlaidCompass", center, _biome?.seal ?? sunSealSprite, -3, Color.white);
+            }
+
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float offset = (variant + side + 1) % 3;
+                Vector3 ledge = center + new Vector3(side * (6.25f + offset * 0.5f), RoomInteriorHeight * 0.5f + 0.5f);
+                SpawnWallDecorSprite(rc, "HangingIvy", ledge, _biome?.canopy ?? ivySprite, 4, Color.white);
+                if (CurrentFloor == 2)
+                    SpawnWallDecorSprite(rc, "HangingIvy", ledge - new Vector3(side * 1.0f, 0.1f), ivySprite, 4, Color.white);
+
+                if (_biome?.accents is { Length: > 0 })
+                {
+                    // These are background details. Keep doorways, traps and loot unobstructed.
+                    float y = type == RoomType.Start ? 0.5f : side * (2.1f + 0.4f * offset);
+                    float x = type == RoomType.Start ? 4.65f : 6.35f;
+                    Vector3 pos = center + new Vector3(side * x, y);
+                    var detail = new GameObject("BiomeAccent");
+                    detail.transform.SetParent(rc.transform, false);
+                    detail.transform.position = pos;
+                    var renderer = detail.AddComponent<SpriteRenderer>();
+                    renderer.sprite = _biome.accents[0];
+                    renderer.flipX = side > 0;
+                    renderer.sortingOrder = -3;
+                    renderer.sharedMaterial = litSpriteMaterial;
+                    var animator = detail.AddComponent<SimpleSpriteAnimator>();
+                    animator.idleFrames = _biome.accents;
+                    animator.fps = CurrentFloor == 1 ? 5f : 3f;
+                }
+
+                Vector3 corner = center + new Vector3(side * (6.75f - 0.5f * offset), -5.3f + offset * 0.25f);
+                SpawnWallDecorSprite(rc, "FallenStone", corner, rubbleSprite, -2, Color.white);
+                if (CurrentFloor == 2 || (_biome == null && type == RoomType.Start))
+                    SpawnWallDecorSprite(rc, "Moss", center + new Vector3(side * 5.2f, -3.1f), mossSprite, -2, Color.white);
+                if (type == RoomType.Start)
+                {
+                    SpawnWallDecorSprite(rc, "Threshold", center + new Vector3(side * 4.5f, 2.6f), _biome?.trim ?? borderSprite, -3, Color.white);
+                    SpawnWallDecorSprite(rc, "Threshold", center + new Vector3(side * 4.5f, -2.6f), _biome?.trim ?? borderSprite, -3, Color.white);
+                }
+                if (type == RoomType.Start || type == RoomType.Exit || type == RoomType.Treasure)
+                {
+                    for (int row = -1; row <= 1; row += 2)
+                    {
+                        Vector3 edge = center + new Vector3(side * (RoomInteriorWidth * 0.5f + 0.3f), row * 2.7f);
+                        SpawnWallDecorSprite(rc, "CageLantern", edge, _biome?.lamp ?? lanternSprite, 6, Color.white);
+                        var glow = new GameObject("LanternGlow");
+                        glow.transform.SetParent(rc.transform, false);
+                        glow.transform.position = edge - Vector3.right * (side * 0.5f);
+                        Light2D light = glow.AddComponent<Light2D>();
+                        light.lightType = Light2D.LightType.Point;
+                        light.color = CurrentFloor switch
+                        {
+                            2 => new Color(0.69f, 1f, 0.39f),
+                            3 => new Color(0.92f, 0.45f, 1f),
+                            _ => new Color(0.42f, 0.86f, 1f)
+                        };
+                        light.intensity = 1.65f;
+                        light.pointLightInnerRadius = 0.4f;
+                        light.pointLightOuterRadius = 3.4f;
+                        light.shadowsEnabled = false;
+                        rc.RegisterPropLight(light);
+                    }
+                }
+                Vector3 candles = center + new Vector3(side * (type == RoomType.Start ? 2f : 5.5f), type == RoomType.Start ? 1.55f : 5.15f);
+                SpawnWallDecorSprite(rc, "Votives", candles, candleSprite, 4, Color.white);
             }
         }
 
@@ -1060,6 +1148,7 @@ namespace DarklightKnight
 
         private void SpawnCarpetRunner(RoomController rc, Vector3 center, Sprite carpetSprite, int cols, int rows)
         {
+            carpetSprite = _biome?.rug ?? carpetSprite;
             if (carpetSprite == null || cols <= 0 || rows <= 0) return;
 
             GameObject root = new GameObject("DungeonCarpet");
@@ -1092,7 +1181,9 @@ namespace DarklightKnight
             // Banners flanking the north wall (well clear of north doorway [-1.5..+1.5])
             if (wallBannerSprites != null && wallBannerSprites.Length > 0)
             {
+                // Keep the same random draws for gameplay regardless of the active art set.
                 Sprite bannerSprite = PickBannerSprite(redTheme);
+                bannerSprite = _biome?.banner ?? bannerSprite;
                 if (bannerSprite != null)
                 {
                     SpawnWallDecorSprite(rc, "NorthBanner_L", new Vector3(center.x - 4.5f, northWallY, 0f), bannerSprite, 3, redTheme ? new Color(1f, 0.8f, 0.8f, 1f) : Color.white);
@@ -1164,7 +1255,7 @@ namespace DarklightKnight
 
             SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
-            sr.material = litSpriteMaterial != null ? litSpriteMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
+            sr.sharedMaterial = litSpriteMaterial != null ? litSpriteMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
             sr.color = tint;
             sr.sortingOrder = sortingOrder;
         }
@@ -1277,7 +1368,6 @@ namespace DarklightKnight
                 GameObject top = new GameObject("FrameTop");
                 top.transform.SetParent(archRoot.transform, false);
                 top.transform.localPosition = new Vector3(0f, 0.85f, 0f);
-                top.transform.localScale = new Vector3(1.55f, 1f, 1f);
                 SpriteRenderer sr = top.AddComponent<SpriteRenderer>();
                 sr.sprite = doorFrameTop;
                 sr.material = mat;
@@ -1486,6 +1576,22 @@ namespace DarklightKnight
             }
         }
 
+        private static void RegisterPillarShadow(RoomController room, BoxCollider2D footprint)
+        {
+            // A caster on the renderer takes the full sprite bounds. The tall cap can then
+            // surround the player's light even while the player is outside the collider.
+            var shadow = new GameObject("PillarShadow");
+            shadow.transform.SetParent(footprint.transform, false);
+            shadow.transform.localPosition = footprint.offset;
+
+            // Without a renderer URP initializes a unit square in Awake. Scale it afterwards.
+            var caster = shadow.AddComponent<ShadowCaster2D>();
+            shadow.transform.localScale = new Vector3(footprint.size.x, footprint.size.y, 1f);
+            caster.castsShadows = true;
+            caster.selfShadows = false;
+            room.RegisterShadowCaster(caster);
+        }
+
         private void SpawnColumnAt(RoomController rc, Vector3 pos, bool useTallColumn, bool castShadow)
         {
             GameObject pillar = new GameObject(useTallColumn ? "Column" : "StonePillar");
@@ -1496,7 +1602,7 @@ namespace DarklightKnight
             Sprite chosen = useTallColumn && columnSprite != null
                 ? columnSprite
                 : (pillarSprite != null ? pillarSprite : wallSprite);
-            sr.sprite = chosen;
+            sr.sprite = _biome?.column ?? chosen;
             sr.material = litSpriteMaterial != null ? litSpriteMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
             sr.sortingOrder = 5;
 
@@ -1505,39 +1611,10 @@ namespace DarklightKnight
 
             if (castShadow)
             {
-                ShadowCaster2D caster = pillar.AddComponent<ShadowCaster2D>();
-                caster.castsShadows = true;
-                caster.selfShadows = false;
-                rc.RegisterShadowCaster(caster);
+                RegisterPillarShadow(rc, col);
             }
 
             BlobShadow.Attach(pillar.transform, shadowBlobSprite, new Vector3(0f, -0.45f, 0f), new Vector3(1.15f, 0.65f, 1f), -3);
-        }
-
-        private static Sprite GetChasmSquareSprite()
-        {
-            if (_chasmSprite != null) return _chasmSprite;
-
-            const int size = 16;
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.filterMode = FilterMode.Point;
-            Color rim = new Color(0.14f, 0.13f, 0.20f, 1f);
-            Color abyss = new Color(0.02f, 0.02f, 0.05f, 0.98f);
-            Color[] pixels = new Color[size * size];
-
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    bool isRim = (x == 0 || y == 0 || x == size - 1 || y == size - 1);
-                    pixels[y * size + x] = isRim ? rim : abyss;
-                }
-            }
-
-            tex.SetPixels(pixels);
-            tex.Apply();
-            _chasmSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
-            return _chasmSprite;
         }
 
         private void SpawnChasmRect(RoomController rc, Vector3 centerPos, Vector2 size)
@@ -1547,14 +1624,13 @@ namespace DarklightKnight
             pit.transform.position = centerPos;
 
             SpriteRenderer sr = pit.AddComponent<SpriteRenderer>();
-            sr.sprite = GetChasmSquareSprite();
+            sr.sprite = _biome?.chasm ?? chasmSprite;
             sr.material = unlitSpriteMaterial != null ? unlitSpriteMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
             sr.color = Color.white;
             sr.sortingOrder = 1;
-            pit.transform.localScale = new Vector3(size.x, size.y, 1f);
 
             BoxCollider2D col = pit.AddComponent<BoxCollider2D>();
-            col.size = Vector2.one;
+            col.size = size;
 
             pit.AddComponent<ChasmPit>();
         }
@@ -1563,7 +1639,7 @@ namespace DarklightKnight
         {
             Sprite sprite = explosiveBarrel
                 ? explosiveBarrelSprite
-                : (pillarSprite != null ? pillarSprite : explosiveBarrelSprite);
+                : crateSprite;
             DestructibleCrate crate = DestructibleCrate.Create(
                 pos,
                 sprite,
@@ -1691,18 +1767,15 @@ namespace DarklightKnight
                 pillar.transform.position = center + offsets[i];
 
                 SpriteRenderer sr = pillar.AddComponent<SpriteRenderer>();
-                sr.sprite = pillarSprite != null ? pillarSprite : wallSprite;
+                sr.sprite = _biome?.column ?? pillarSprite ?? wallSprite;
                 sr.material = litSpriteMaterial;
                 sr.sortingOrder = 4;
 
                 BoxCollider2D col = pillar.AddComponent<BoxCollider2D>();
                 col.size = new Vector2(0.95f, 0.95f);
 
-                ShadowCaster2D caster = pillar.AddComponent<ShadowCaster2D>();
-                caster.castsShadows = true;
-                caster.selfShadows = false;
+                RegisterPillarShadow(rc, col);
                 BlobShadow.Attach(pillar.transform, shadowBlobSprite, new Vector3(0f, -0.45f, 0f), new Vector3(1.15f, 0.65f, 1f), -3);
-                rc.RegisterShadowCaster(caster);
             }
         }
 
@@ -1872,23 +1945,23 @@ namespace DarklightKnight
 
             EnemyAI ai = enemy.AddComponent<EnemyAI>();
             ai.archetype = archetype;
-            int bonusHp = (floorNumber - 1) * 2;
+            int bonusHp = (floorNumber - 1) * 3;
             switch (archetype)
             {
                 case EnemyArchetype.MeleeGoblin:
-                    ai.InitializeStats(8 + bonusHp, 3.1f + (floorNumber - 1) * 0.2f, 1.5f);
+                    ai.InitializeStats(10 + bonusHp, 3.1f + (floorNumber - 1) * 0.2f, 1.5f);
                     break;
                 case EnemyArchetype.VolatileImp:
-                    ai.InitializeStats(6 + bonusHp, 3.6f + (floorNumber - 1) * 0.15f, 1.4f);
+                    ai.InitializeStats(8 + bonusHp, 3.6f + (floorNumber - 1) * 0.15f, 1.4f);
                     break;
                 case EnemyArchetype.RangedNecromancer:
-                    ai.InitializeStats(10 + bonusHp, 2.15f, Mathf.Max(1.6f, 2.3f - (floorNumber - 1) * 0.2f));
+                    ai.InitializeStats(12 + bonusHp, 2.15f, Mathf.Max(1.6f, 2.3f - (floorNumber - 1) * 0.2f));
                     break;
                 case EnemyArchetype.LaserShaman:
-                    ai.InitializeStats(11 + bonusHp, 2.0f, Mathf.Max(1.8f, 2.5f - (floorNumber - 1) * 0.15f));
+                    ai.InitializeStats(13 + bonusHp, 2.0f, Mathf.Max(1.8f, 2.5f - (floorNumber - 1) * 0.15f));
                     break;
                 case EnemyArchetype.ShadowMimic:
-                    ai.InitializeStats(14 + bonusHp, 1.6f, 2.6f);
+                    ai.InitializeStats(16 + bonusHp, 1.6f, 2.6f);
                     break;
             }
 
@@ -1906,7 +1979,11 @@ namespace DarklightKnight
 
         public BossVoidWarden SpawnBoss(Vector3 position, Bounds arenaBounds, Transform parent)
         {
-            GameObject bossObj = new GameObject("Boss_VoidWarden");
+            BossKind kind = CurrentFloor >= maxFloors ? BossKind.VoidWarden :
+                CurrentFloor == 1 ? BossKind.CursedKnight : BossKind.ElderGuardian;
+            Sprite[] bossFrames = kind == BossKind.CursedKnight ? knightFrames :
+                kind == BossKind.ElderGuardian ? guardianFrames : this.bossFrames;
+            GameObject bossObj = new GameObject("Boss_" + kind);
             bossObj.transform.SetParent(parent, false);
             bossObj.transform.position = position;
 
@@ -1931,7 +2008,7 @@ namespace DarklightKnight
             CircleCollider2D col = bossObj.AddComponent<CircleCollider2D>();
             col.radius = 0.65f;
 
-            if (bossFrames != null && bossFrames.Length > 0)
+            if (kind == BossKind.VoidWarden && bossFrames != null && bossFrames.Length > 0)
             {
                 SimpleSpriteAnimator anim = bossObj.AddComponent<SimpleSpriteAnimator>();
                 anim.idleFrames = bossFrames;
@@ -1939,7 +2016,7 @@ namespace DarklightKnight
                 anim.fps = 7f;
             }
 
-            if (bossEyesSprite != null)
+            if (kind == BossKind.VoidWarden && bossEyesSprite != null)
             {
                 GameObject eyesObj = new GameObject("BossEyes");
                 eyesObj.transform.SetParent(bossObj.transform, false);
@@ -1954,6 +2031,7 @@ namespace DarklightKnight
 
             BossVoidWarden boss = bossObj.AddComponent<BossVoidWarden>();
             boss.arenaBounds = arenaBounds;
+            boss.Configure(kind, bossFrames, _biome?.lamp, _biome?.canopy);
             boss.enemyBulletSprite = enemyBulletSprite;
             boss.coinFrames = coinFrames;
             boss.healthPotionSprite = healthPotionSprite;

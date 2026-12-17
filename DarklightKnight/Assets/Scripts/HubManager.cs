@@ -7,6 +7,11 @@ namespace DarklightKnight
     {
         public static HubManager Instance { get; private set; }
 
+        public Sprite sunSealSprite;
+        public Sprite ivySprite;
+        public Sprite candleSprite;
+        public Sprite rubbleSprite;
+
         private void Awake()
         {
             Instance = this;
@@ -32,8 +37,37 @@ namespace DarklightKnight
                 PlayerController.Instance.InputLocked = false;
             }
 
+            DressSanctuary();
             EnsureHubHeroesPresent();
             HubHeroNPC.RefreshAllVisibility();
+        }
+
+        private void DressSanctuary()
+        {
+            var player = PlayerController.Instance;
+            if (player == null || !player.TryGetComponent(out SpriteRenderer playerRenderer)) return;
+
+            void AddDetail(Sprite sprite, float x, float y, int order)
+            {
+                if (sprite == null) return;
+                var detail = new GameObject(sprite.name);
+                detail.transform.SetParent(transform, false);
+                detail.transform.position = new Vector3(x, y);
+                var renderer = detail.AddComponent<SpriteRenderer>();
+                renderer.sprite = sprite;
+                renderer.sharedMaterial = playerRenderer.sharedMaterial;
+                renderer.sortingOrder = order;
+            }
+
+            AddDetail(sunSealSprite, 0f, 0f, -3);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                AddDetail(ivySprite, 7.25f * side, 6f, 4);
+                AddDetail(ivySprite, 1.5f * side, 6f, 4);
+                AddDetail(candleSprite, 1.7f * side, 3.65f, 3);
+                AddDetail(candleSprite, 4.65f * side, -1.65f, 3);
+                AddDetail(rubbleSprite, 6.6f * side, -4.55f, -2);
+            }
         }
 
         private void EnsureHubHeroesPresent()
@@ -55,8 +89,7 @@ namespace DarklightKnight
                 new Vector3(2.1f, -2.1f, 0f)
             };
 
-            SpriteRenderer playerSr = player.GetComponent<SpriteRenderer>();
-            Material litMat = playerSr != null ? playerSr.sharedMaterial : RuntimeVisuals.GetUnlitSpriteMaterial();
+            Material portraitMaterial = RuntimeVisuals.GetUnlitSpriteMaterial();
 
             for (int i = 0; i < player.availableHeroes.Length && i < heroSpots.Length; i++)
             {
@@ -69,7 +102,7 @@ namespace DarklightKnight
 
                 SpriteRenderer sr = npcObj.AddComponent<SpriteRenderer>();
                 sr.sprite = (hero.idleFrames != null && hero.idleFrames.Length > 0) ? hero.idleFrames[0] : null;
-                sr.material = litMat;
+                sr.sharedMaterial = portraitMaterial;
                 sr.sortingOrder = 9;
                 sr.flipX = heroSpots[i].x > 0f;
 
@@ -82,7 +115,7 @@ namespace DarklightKnight
                 Light2D light2D = lightObj.AddComponent<Light2D>();
                 light2D.lightType = Light2D.LightType.Point;
                 light2D.color = hero.accentColor;
-                light2D.intensity = 0.95f;
+                light2D.intensity = 0.64f;
                 light2D.pointLightInnerRadius = 0.2f;
                 light2D.pointLightOuterRadius = 2.2f;
                 light2D.shadowsEnabled = false;

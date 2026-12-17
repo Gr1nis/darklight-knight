@@ -227,7 +227,7 @@ namespace DarklightKnight
             CreatePedestal(
                 position + new Vector3(-2.3f, -0.65f, 0f),
                 MerchantOfferType.Weapon,
-                25,
+                weaponOffer != null && weaponOffer.rarity == WeaponRarity.Legendary ? 45 : 25,
                 weaponOffer,
                 weaponOffer != null ? weaponOffer.weaponSprite : null,
                 weaponOffer != null ? weaponOffer.rarityColor : new Color(0.45f, 0.85f, 1f),

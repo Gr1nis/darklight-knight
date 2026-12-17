@@ -18,8 +18,11 @@ namespace DarklightKnight
         private Vector3 _weaponBaseLocalPos;
         private float _bobPhase;
 
-        public string InteractionPrompt => weapon != null
-            ? Loc.Format("prompt.hub_rack", Loc.WeaponName(weapon))
+        private int RentalPrice => weapon.rarity == WeaponRarity.Rare ? 12 : 8;
+
+        public string InteractionPrompt => MetaProgression.StarterSecondaryIndex >= 0
+            ? Loc.Get("hub.rented") : weapon != null
+            ? Loc.Format("prompt.hub_rack", Loc.WeaponName(weapon), RentalPrice)
             : "";
 
         public Vector3 Position => transform.position;
@@ -142,7 +145,14 @@ namespace DarklightKnight
 
         public void Interact(PlayerController player, PlayerCombat combat)
         {
-            if (weapon == null || combat == null) return;
+            if (weapon == null || combat == null || player == null || starterIndex < 0 || starterIndex > 3 ||
+                MetaProgression.StarterSecondaryIndex >= 0) return;
+            if (!player.TrySpendCoins(RentalPrice))
+            {
+                GameHUD.ShowToast(Loc.Format("toast.need_gold", RentalPrice));
+                AudioManager.PlaySfx(SfxId.DoorLock);
+                return;
+            }
 
             if (combat.weaponSlots == null || combat.weaponSlots.Length < 2)
             {

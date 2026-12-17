@@ -186,21 +186,25 @@ namespace DarklightKnight
             Text t = go.AddComponent<Text>();
             t.font = usePrimaryFont ? GetPrimaryFont() : GetBodyFont();
             t.text = text;
-            t.fontSize = fontSize;
+            // Tiny5 uses an eight-unit grid. Keep its strokes on whole pixels
+            // at the reference resolution, including small keycaps and counters.
+            t.fontSize = usePrimaryFont
+                ? Mathf.Max(16, Mathf.CeilToInt(fontSize / 8f) * 8)
+                : Mathf.Max(14, fontSize);
             // Pixel fonts look crispest un-bolded
             t.fontStyle = FontStyle.Normal;
             t.color = color;
             t.alignment = align;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-            t.lineSpacing = 1.15f;
+            t.lineSpacing = usePrimaryFont ? 1f : 1.08f;
             t.raycastTarget = false;
 
             if (addShadow)
             {
                 Shadow sh = go.AddComponent<Shadow>();
                 sh.effectColor = PixelShadowColor;
-                sh.effectDistance = new Vector2(2f, -2f);
+                sh.effectDistance = new Vector2(1f, -1f);
             }
 
             return t;
@@ -380,7 +384,7 @@ namespace DarklightKnight
             Color fillColor,
             Vector2? size = null,
             Color? bgColor = null,
-            int fontSize = 11,
+            int fontSize = 16,
             Sprite barBgSprite = null)
         {
             GameObject go = new GameObject("Bar");
@@ -424,7 +428,12 @@ namespace DarklightKnight
             fillImg.color = fillColor;
             fillImg.raycastTarget = false;
 
-            Text lbl = CreateText(go.transform, "", fontSize, Color.white, TextAnchor.MiddleCenter, FontStyle.Normal, true, false);
+            Text lbl = CreateText(go.transform, "", fontSize, Color.white, TextAnchor.MiddleCenter,
+                addShadow: false, usePrimaryFont: true);
+            // Keep digits legible over both the filled and empty parts of a bar.
+            Outline outline = lbl.gameObject.AddComponent<Outline>();
+            outline.effectColor = PixelShadowColor;
+            outline.effectDistance = new Vector2(1f, -1f);
             lbl.rectTransform.offsetMin = new Vector2(4f, 0f);
             lbl.rectTransform.offsetMax = new Vector2(-4f, 0f);
 

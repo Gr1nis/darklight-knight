@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: CinderDrum
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Cinder Drum
+  rarity: 2
+  rarityColor: {r: 0.28, g: 0.72, b: 1, a: 1}
+  fireMode: 15
+  energyCost: 5
+  damage: 3
+  fireCooldown: 0.72
+  projectileSpeed: 12
+  projectileCount: 3
+  spreadAngle: 28
+  projectileLifetime: 2.2
+  projectileScale: 0.95
+  explosionRadius: 1.25
+  maxBounces: 0
+  slowDuration: 0
+  slowMultiplier: 0.5
+  lightColor: {r: 1.0, g: 0.455, b: 0.196, a: 1}
+  lightRadius: 2.8
+  lightIntensity: 1.8
+  muzzleFlashIntensity: 1.6
+  muzzleFlashRadius: 2.4
+  muzzleFlashDuration: 0.07
+  recoilKick: 0.12
+  screenShake: 0.04
+  weaponSprite: {fileID: 616515875521071375, guid: 8eb65970fbfd225581c840809f5b94c8, type: 3}
+  projectileSprite: {fileID: -5864214319403502337, guid: bbc71c7be57c3411dab0bbae2f6c8f0f, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.55, y: 0}

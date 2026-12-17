@@ -127,10 +127,6 @@ namespace DarklightKnight
                         orb.energyAmount = 10f;
                     }
                 }
-                else if (roll < 0.60f)
-                {
-                    CoinPickup.Spawn(pos, coinFrames, 1);
-                }
             }
 
             Destroy(gameObject);

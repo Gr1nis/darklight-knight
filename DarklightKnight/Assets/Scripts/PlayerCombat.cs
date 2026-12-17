@@ -60,11 +60,6 @@ namespace DarklightKnight
             SelectSlot(0);
         }
 
-        private void Start()
-        {
-            ApplyStarterSecondaryOverride();
-        }
-
         public void ApplyStarterSecondaryOverride()
         {
             if (_player != null && !_player.IsInHub &&
@@ -83,6 +78,7 @@ namespace DarklightKnight
                         weaponSlots = new WeaponSO[2];
                     }
                     weaponSlots[1] = starterSecondary;
+                    MetaProgression.StarterSecondaryIndex = -1;
                     ApplyActiveWeaponVisual();
                 }
             }
@@ -273,7 +269,9 @@ namespace DarklightKnight
         public void SelectSlot(int index)
         {
             if (weaponSlots == null || weaponSlots.Length == 0) return;
-            ActiveSlotIndex = Mathf.Clamp(index, 0, weaponSlots.Length - 1);
+            index = Mathf.Clamp(index, 0, weaponSlots.Length - 1);
+            if (weaponSlots[index] == null) return;
+            ActiveSlotIndex = index;
             _meleeSwingAngle = 0f;
             ApplyActiveWeaponVisual();
         }
@@ -404,7 +402,7 @@ namespace DarklightKnight
             {
                 WeaponSO w = closestPickup.weapon;
                 string dmgStr = w.projectileCount > 1 ? $"{w.damage}x{w.projectileCount}" : w.damage.ToString();
-                NearbyInteractPrompt = Loc.Format("prompt.pickup_weapon_stats", Loc.WeaponName(w), dmgStr, Mathf.RoundToInt(w.energyCost));
+                NearbyInteractPrompt = Loc.Format("prompt.pickup_weapon_stats", Loc.WeaponRarityName(w.rarity) + " · " + Loc.WeaponName(w), dmgStr, Mathf.RoundToInt(w.energyCost));
             }
             else
             {
@@ -494,6 +492,29 @@ namespace DarklightKnight
 
             switch (weapon.fireMode)
             {
+                case WeaponFireMode.IceFork:
+                case WeaponFireMode.CinderDrum:
+                case WeaponFireMode.ThornBow:
+                case WeaponFireMode.OrbitCoil:
+                case WeaponFireMode.Daybreak:
+                case WeaponFireMode.NightTide:
+                {
+                    bool solar = weapon.fireMode == WeaponFireMode.Daybreak;
+                    bool tide = weapon.fireMode == WeaponFireMode.NightTide;
+                    int count = Mathf.Max(1, weapon.projectileCount);
+                    for (int i = 0; i < count; i++)
+                    {
+                        float angle = count == 1 ? 0f : (i / (count - 1f) - 0.5f) * weapon.spreadAngle;
+                        Vector2 dir = Quaternion.Euler(0, 0, angle) * _aimDir;
+                        // Parallel solar beams have a narrow gap and can pierce a crowd.
+                        Vector3 origin = solar ? spawnPos + (Vector3)Vector2.Perpendicular(_aimDir) * ((i - 1) * 0.36f) : spawnPos;
+                        SpawnWeaponProjectile(origin, solar ? _aimDir : dir, weapon.projectileSpeed, weapon, bonusDmg,
+                            isHoming: weapon.fireMode == WeaponFireMode.OrbitCoil || tide,
+                            explodeOnExpire: weapon.explosionRadius > 0f, isDarkExplosion: tide,
+                            isPiercing: solar || weapon.fireMode == WeaponFireMode.ThornBow);
+                    }
+                    break;
+                }
                 case WeaponFireMode.SingleProjectile:
                 case WeaponFireMode.ExplosiveOrb:
                 case WeaponFireMode.BouncingFrostOrb:
@@ -726,6 +747,12 @@ namespace DarklightKnight
         {
             switch (fireMode)
             {
+                case WeaponFireMode.ThornBow: return SfxId.Pistol;
+                case WeaponFireMode.Daybreak: return SfxId.Laser;
+                case WeaponFireMode.NightTide: return SfxId.BossDrain;
+                case WeaponFireMode.IceFork: return SfxId.Frost;
+                case WeaponFireMode.OrbitCoil: return SfxId.Lightning;
+                case WeaponFireMode.CinderDrum:
                 case WeaponFireMode.ShotgunSpread: return SfxId.Shotgun;
                 case WeaponFireMode.ExplosiveOrb:
                 case WeaponFireMode.BouncingGrenade:
@@ -856,7 +883,7 @@ namespace DarklightKnight
                 explodeOnExpire,
                 isDarkExplosion,
                 isPiercing,
-                wasCrit);
+                wasCrit, weapon.ImpactEffect());
         }
 
         private void FireMeleeSlash(Vector3 spawnPos, float aimAngle, WeaponSO weapon, int bonusDmg)
@@ -1191,6 +1218,9 @@ namespace DarklightKnight
     public class FlareBeacon : MonoBehaviour
     {
         public static readonly System.Collections.Generic.List<FlareBeacon> ActiveFlares = new System.Collections.Generic.List<FlareBeacon>();
+
+        public bool Illuminates(Vector2 point) => _light != null && _light.isActiveAndEnabled &&
+            Vector2.Distance(point, transform.position) <= _light.pointLightOuterRadius;
 
         public float lifetime = 5.5f;
         private Light2D _light;

@@ -1,0 +1,1217 @@
+fileFormatVersion: 2
+guid: 62b0d878fef0e40e8871707c1b4fc8ec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1094209424675954506
+    second: wall_fountain_basin_red_anim_f2
+  - first:
+      213: 634842441548588466
+    second: wall_fountain_mid_red_anim_f2
+  - first:
+      213: 727786466900855273
+    second: wall_fountain_basin_red_anim_f1
+  - first:
+      213: 397893634427666097
+    second: wall_fountain_mid_red_anim_f1
+  - first:
+      213: 409462331196253261
+    second: wall_fountain_basin_red_anim_f0
+  - first:
+      213: 113656400717952328
+    second: wall_fountain_mid_red_anim_f0
+  - first:
+      213: 597123406712246220
+    second: wall_fountain_basin_blue_anim_f2
+  - first:
+      213: 618710990124299370
+    second: wall_fountain_mid_blue_anim_f2
+  - first:
+      213: 925736019278801956
+    second: wall_fountain_basin_blue_anim_f1
+  - first:
+      213: 437358251111006035
+    second: wall_fountain_mid_blue_anim_f1
+  - first:
+      213: 840308812561639529
+    second: wall_fountain_basin_blue_anim_f0
+  - first:
+      213: 81904556727765064
+    second: wall_fountain_mid_blue_anim_f0
+  - first:
+      213: 502223265647163531
+    second: floor_spikes_anim_f3
+  - first:
+      213: 1036746548351862263
+    second: floor_spikes_anim_f2
+  - first:
+      213: 199224126019287479
+    second: floor_spikes_anim_f1
+  - first:
+      213: 7250367440147565
+    second: floor_spikes_anim_f0
+  - first:
+      213: 933680489074022231
+    second: doors_leaf_closed
+  - first:
+      213: 681503589944501069
+    second: doors_leaf_open
+  - first:
+      213: 880914623563919491
+    second: gate_vert_locked
+  - first:
+      213: 833991305605833054
+    second: gate_vert_open
+  - first:
+      213: 27533559975027694
+    second: gate_horiz_locked
+  - first:
+      213: 597456649510073846
+    second: gate_horiz_open
+  - first:
+      213: 1052578378670495105
+    second: doors_frame_top
+  - first:
+      213: 933334345533746726
+    second: doors_frame_right
+  - first:
+      213: 1134303684196537736
+    second: doors_frame_left
+  - first:
+      213: 368437807482605655
+    second: column
+  - first:
+      213: 825809806535135748
+    second: wall_banner_yellow
+  - first:
+      213: 79752793177667083
+    second: wall_banner_green
+  - first:
+      213: 1009216030771629587
+    second: wall_banner_blue
+  - first:
+      213: 571393636514081980
+    second: wall_banner_red
+  - first:
+      213: 766461104202568861
+    second: wall_hole_2
+  - first:
+      213: 331338247129714125
+    second: wall_hole_1
+  - first:
+      213: 1056397276501602008
+    second: wall_top_mid
+  - first:
+      213: 652421018693135285
+    second: wall_mid
+  - first:
+      213: 228385185397053160
+    second: prop_carpet_red
+  - first:
+      213: 434480261558492180
+    second: prop_carpet_blue
+  - first:
+      213: 564904179682737105
+    second: floor_5
+  - first:
+      213: 577240681038535380
+    second: floor_4
+  - first:
+      213: 397004898083258761
+    second: floor_3
+  - first:
+      213: 126935141686047043
+    second: floor_2
+  - first:
+      213: 492484194643783928
+    second: floor_1
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wall_fountain_basin_red_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f69aca3b1df4a56271f5bcb0b1931d
+      internalID: 1094209424675954506
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_mid_red_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf69d648d865b2eaeedcd767ceb553f
+      internalID: 634842441548588466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_basin_red_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a199def87f649e9eebfd709513a4dc3b
+      internalID: 727786466900855273
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_mid_red_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5859a2702733eb135ceece46284bc69a
+      internalID: 397893634427666097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_basin_red_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aeb3d21fdb244d8c388a78307ead5a5
+      internalID: 409462331196253261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_mid_red_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193c9e4ef3e3548e7ce4e53a73e59205
+      internalID: 113656400717952328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_basin_blue_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849689320278fcc41a8fb4270a532fdf
+      internalID: 597123406712246220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_mid_blue_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8961a5e10fd346a0682e86a9a362aa37
+      internalID: 618710990124299370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_basin_blue_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd8e00138e5ac243f6a27d7db788433a
+      internalID: 925736019278801956
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_mid_blue_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611cf031d0ebf532aa3991ddd7b34af1
+      internalID: 437358251111006035
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_basin_blue_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba96069b25de869a41e3cbac5a482446
+      internalID: 840308812561639529
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_fountain_mid_blue_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122fbc2a93e8848d93af5c8a645648ab
+      internalID: 81904556727765064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_spikes_anim_f3
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f8416632d5f88bd58be5319581d0064
+      internalID: 502223265647163531
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_spikes_anim_f2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63437e28a005f75a41fedc8b7875d4c
+      internalID: 1036746548351862263
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_spikes_anim_f1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3c9497e1139b73ea90821cdb0ea4d0
+      internalID: 199224126019287479
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_spikes_anim_f0
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 66
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019c22bb7c2d46d4e6134fdfe578733f
+      internalID: 7250367440147565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doors_leaf_closed
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf519753cf85757a2be982b72052131b
+      internalID: 933680489074022231
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doors_leaf_open
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 132
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9752fe77fcba34d837407657e871f055
+      internalID: 681503589944501069
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_vert_locked
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 100
+        width: 32
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39a32ecef97083e5809781061e0435b
+      internalID: 880914623563919491
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_vert_open
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 100
+        width: 32
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92eeac7c66615e042fdb7e54b4bb9ff
+      internalID: 833991305605833054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_horiz_locked
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 164
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061d1a07db6a3eeb908598af76224122
+      internalID: 27533559975027694
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_horiz_open
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a97a842be35f612a700f7d50905c7a
+      internalID: 597456649510073846
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doors_frame_top
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 234
+        width: 100
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b827566e95581ec58a851a4618f49a
+      internalID: 1052578378670495105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doors_frame_right
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 208
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3dea46a35ee2610d64c73fe4a88415
+      internalID: 933334345533746726
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doors_frame_left
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 208
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbddb30e3f39588e1d758255a87aa61d
+      internalID: 1134303684196537736
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: column
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 198
+        width: 32
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51cf43bdcd31057b815aa1fd592b1d21
+      internalID: 368437807482605655
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_banner_yellow
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 234
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75dda4ca8f9204037565f4c50deb838
+      internalID: 825809806535135748
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_banner_green
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 234
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b56be2b33360b75ab5926114cc7ca7
+      internalID: 79752793177667083
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_banner_blue
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 234
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0174a207c5ce136fecb3c5ba3cc22d0
+      internalID: 1009216030771629587
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_banner_red
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 234
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7edff7c2b572cbc33a929a3016be964b
+      internalID: 571393636514081980
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_hole_2
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa304503a25d49de2b92ae5f6378793c
+      internalID: 766461104202568861
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_hole_1
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499266158aacdcd51e811f47618d3799
+      internalID: 331338247129714125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_top_mid
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 288
+        width: 32
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape:
+      - - {x: -16, y: -6}
+        - {x: -16, y: 6}
+        - {x: 16, y: 6}
+        - {x: 16, y: -6}
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea913b9d7916ed8e4dd049e3b7d66781
+      internalID: 1056397276501602008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_mid
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape:
+      - - {x: -16, y: -16}
+        - {x: -16, y: 16}
+        - {x: 16, y: 16}
+        - {x: 16, y: -16}
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ddd75b733ebb527aad8e21f92cc72b
+      internalID: 652421018693135285
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_carpet_red
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b631db78d96e8b59c61636483f50d5
+      internalID: 228385185397053160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prop_carpet_blue
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607957ef41cdc14ffb73911c1888e82e
+      internalID: 434480261558492180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_5
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6f15bc21f7bd1d7364d47b2e36b6b3
+      internalID: 564904179682737105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_4
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 802c5574f34dad4ccc18be5b37bc28c4
+      internalID: 577240681038535380
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58271d9f457c189b952ec5971d82c20f
+      internalID: 397004898083258761
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_2
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2f6d6bdb5f143df405edd7df938d1c
+      internalID: 126935141686047043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 268
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5a7c4073cb0f8decbc959a14d9042b
+      internalID: 492484194643783928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wall_fountain_basin_red_anim_f2: 1094209424675954506
+      wall_fountain_mid_red_anim_f2: 634842441548588466
+      wall_fountain_basin_red_anim_f1: 727786466900855273
+      wall_fountain_mid_red_anim_f1: 397893634427666097
+      wall_fountain_basin_red_anim_f0: 409462331196253261
+      wall_fountain_mid_red_anim_f0: 113656400717952328
+      wall_fountain_basin_blue_anim_f2: 597123406712246220
+      wall_fountain_mid_blue_anim_f2: 618710990124299370
+      wall_fountain_basin_blue_anim_f1: 925736019278801956
+      wall_fountain_mid_blue_anim_f1: 437358251111006035
+      wall_fountain_basin_blue_anim_f0: 840308812561639529
+      wall_fountain_mid_blue_anim_f0: 81904556727765064
+      floor_spikes_anim_f3: 502223265647163531
+      floor_spikes_anim_f2: 1036746548351862263
+      floor_spikes_anim_f1: 199224126019287479
+      floor_spikes_anim_f0: 7250367440147565
+      doors_leaf_closed: 933680489074022231
+      doors_leaf_open: 681503589944501069
+      gate_vert_locked: 880914623563919491
+      gate_vert_open: 833991305605833054
+      gate_horiz_locked: 27533559975027694
+      gate_horiz_open: 597456649510073846
+      doors_frame_top: 1052578378670495105
+      doors_frame_right: 933334345533746726
+      doors_frame_left: 1134303684196537736
+      column: 368437807482605655
+      wall_banner_yellow: 825809806535135748
+      wall_banner_green: 79752793177667083
+      wall_banner_blue: 1009216030771629587
+      wall_banner_red: 571393636514081980
+      wall_hole_2: 766461104202568861
+      wall_hole_1: 331338247129714125
+      wall_top_mid: 1056397276501602008
+      wall_mid: 652421018693135285
+      prop_carpet_red: 228385185397053160
+      prop_carpet_blue: 434480261558492180
+      floor_5: 564904179682737105
+      floor_4: 577240681038535380
+      floor_3: 397004898083258761
+      floor_2: 126935141686047043
+      floor_1: 492484194643783928
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

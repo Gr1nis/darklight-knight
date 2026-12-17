@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e72ac27c71d147b98d7261988527f12, type: 3}
+  m_Name: NightTide
+  m_EditorClassIdentifier: Assembly-CSharp::DarklightKnight.WeaponSO
+  weaponName: Night Tide
+  rarity: 4
+  rarityColor: {r: 1, g: 0.72, b: 0.18, a: 1}
+  fireMode: 19
+  energyCost: 10
+  damage: 8
+  fireCooldown: 0.95
+  projectileSpeed: 8
+  projectileCount: 1
+  spreadAngle: 0
+  projectileLifetime: 1.35
+  projectileScale: 0.95
+  explosionRadius: 2.4
+  maxBounces: 0
+  slowDuration: 1.4
+  slowMultiplier: 0.5
+  lightColor: {r: 0.22, g: 1.0, b: 0.878, a: 1}
+  lightRadius: 2.8
+  lightIntensity: 1.8
+  muzzleFlashIntensity: 1.6
+  muzzleFlashRadius: 2.4
+  muzzleFlashDuration: 0.07
+  recoilKick: 0.12
+  screenShake: 0.04
+  weaponSprite: {fileID: 468680354188642602, guid: 8eb65970fbfd225581c840809f5b94c8, type: 3}
+  projectileSprite: {fileID: 7901155320989980472, guid: 8b109df80e2c04a91b37a407242038a2, type: 3}
+  spriteRotationOffset: 0
+  muzzleLocalOffset: {x: 0.55, y: 0}

@@ -180,7 +180,7 @@ namespace DarklightKnight
                 Loc.Get("menu.play"),
                 OnPlayClicked,
                 mainBtnSize,
-                14,
+                24,
                 new Color(1f, 0.92f, 0.56f, 1f));
             PlaceCentered(playBtn.GetComponent<RectTransform>(), 0f, -42f);
             _playBtnText = playBtn.GetComponentInChildren<Text>();
@@ -193,7 +193,7 @@ namespace DarklightKnight
                 Loc.Get("menu.heroes"),
                 OnHeroesClicked,
                 mainBtnSize,
-                12,
+                24,
                 new Color(0.52f, 0.94f, 1f, 1f));
             PlaceCentered(heroesBtn.GetComponent<RectTransform>(), 0f, -94f);
             _heroesBtnText = heroesBtn.GetComponentInChildren<Text>();
@@ -206,7 +206,7 @@ namespace DarklightKnight
                 Loc.Get("menu.settings"),
                 OnSettingsClicked,
                 mainBtnSize,
-                12,
+                24,
                 new Color(0.90f, 0.94f, 1f, 1f));
             PlaceCentered(settingsBtn.GetComponent<RectTransform>(), 0f, -146f);
             _settingsBtnText = settingsBtn.GetComponentInChildren<Text>();
@@ -219,7 +219,7 @@ namespace DarklightKnight
                 Loc.Get("menu.controls"),
                 ToggleControls,
                 mainBtnSize,
-                12,
+                24,
                 new Color(0.86f, 0.92f, 1f, 1f));
             PlaceCentered(controlsBtn.GetComponent<RectTransform>(), 0f, -198f);
             _controlsBtnText = controlsBtn.GetComponentInChildren<Text>();

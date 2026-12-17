@@ -96,7 +96,7 @@ namespace DarklightKnight
                 }
                 case 2:
                 {
-                    // Jackpot +25g
+                    player.AddEnergy(60f);
                     Color gold = new Color(1f, 0.85f, 0.25f);
                     AudioManager.PlaySfx(SfxId.Buy);
                     PixelVFXManager.Play(PixelVFXType.CollectBurst, transform.position, 0f, 1.35f, gold);
@@ -104,13 +104,6 @@ namespace DarklightKnight
                     FloatingDamageText.SpawnText(transform.position + Vector3.up * 0.8f, Loc.Get("callout.jackpot"), gold, 21, 1.35f);
                     GameHUD.ShowToast(Loc.Get("toast.well_jackpot"), gold, 2.8f);
 
-                    Sprite[] coinFrames = DungeonGenerator.Instance != null ? DungeonGenerator.Instance.coinFrames : null;
-                    for (int i = 0; i < 5; i++)
-                    {
-                        float angle = i * (Mathf.PI * 2f / 5f);
-                        Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * 0.85f;
-                        CoinPickup.Spawn(transform.position + offset, coinFrames, 5);
-                    }
                     break;
                 }
                 default:

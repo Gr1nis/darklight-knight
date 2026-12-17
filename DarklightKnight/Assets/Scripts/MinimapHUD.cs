@@ -8,21 +8,13 @@ namespace DarklightKnight
     {
         public static MinimapHUD Instance { get; private set; }
 
-        [Header("Pixel UI Kit")]
-        public Sprite stoneFrameSprite;
-
-        [Header("Pixel Fonts")]
-        public Font primaryFont;
-        public Font bodyFont;
-
         private const int TexW = 112;
         private const int TexH = 88;
         private const int RoomW = 18;
-        private const int RoomH = 13;
+        private const int RoomH = 14;
 
         private Canvas _canvas;
         private GameObject _panelRoot;
-        private Text _headerText;
         private RawImage _mapImage;
         private Texture2D _mapTex;
         private Color32[] _pixels;
@@ -34,26 +26,26 @@ namespace DarklightKnight
         private int _lastPulseStep = -1;
 
         // Crisp Dungeon Palette
-        private static readonly Color32 ColBg = new Color32(12, 14, 22, 235);
+        private static readonly Color32 ColBg = new Color32(0, 0, 0, 0);
         private static readonly Color32 ColBorder = new Color32(34, 34, 34, 255);        // #222222
         private static readonly Color32 ColCorridor = new Color32(74, 92, 118, 255);
         private static readonly Color32 ColCleared = new Color32(56, 96, 124, 255);      // #38607c
         private static readonly Color32 ColClearedHi = new Color32(78, 122, 152, 255);
         private static readonly Color32 ColUnexploredBg = new Color32(18, 22, 34, 255);
-        private static readonly Color32 ColUnexploredRim = new Color32(72, 84, 112, 255); // #485470
-        private static readonly Color32 ColCurrentRimA = new Color32(255, 255, 255, 255);
-        private static readonly Color32 ColCurrentRimB = new Color32(84, 238, 255, 255);
+        private static readonly Color32 ColUnexploredRim = new Color32(101, 120, 148, 255);
+        private static readonly Color32 ColCurrentRimA = new Color32(20, 244, 238, 255);
+        private static readonly Color32 ColCurrentRimB = new Color32(9, 187, 198, 255);
         private static readonly Color32 ColLockedRimA = new Color32(235, 48, 68, 255);
         private static readonly Color32 ColLockedRimB = new Color32(150, 26, 42, 255);
-        private static readonly Color32 ColPlayerDotA = new Color32(255, 255, 255, 255);
-        private static readonly Color32 ColPlayerDotB = new Color32(72, 240, 255, 255);
+        private static readonly Color32 ColPlayerDotA = new Color32(30, 255, 246, 255);
+        private static readonly Color32 ColPlayerDotB = new Color32(0, 218, 227, 255);
 
         private static readonly Color32 ColGlyphGold = new Color32(255, 212, 64, 255);
         private static readonly Color32 ColGlyphCyan = new Color32(74, 234, 255, 255);
         private static readonly Color32 ColGlyphAmber = new Color32(255, 178, 56, 255);
         private static readonly Color32 ColGlyphCrimson = new Color32(246, 62, 86, 255);
         private static readonly Color32 ColGlyphEmber = new Color32(255, 146, 58, 255);
-        private static readonly Color32 ColGlyphDim = new Color32(94, 108, 138, 255);
+        private static readonly Color32 ColGlyphDim = new Color32(118, 142, 175, 255);
 
         // 5x5 Pixel Glyphs (bit 4 = leftmost, row 0 = top)
         private static readonly byte[] GlyphChest =
@@ -115,7 +107,6 @@ namespace DarklightKnight
                 return;
             }
             Instance = this;
-            PixelUIHelper.SetFonts(primaryFont, bodyFont);
 
             _mapTex = new Texture2D(TexW, TexH, TextureFormat.RGBA32, false)
             {
@@ -123,21 +114,6 @@ namespace DarklightKnight
                 wrapMode = TextureWrapMode.Clamp
             };
             _pixels = new Color32[TexW * TexH];
-        }
-
-        private void OnEnable()
-        {
-            Loc.OnLanguageChanged += HandleLanguageChanged;
-        }
-
-        private void OnDisable()
-        {
-            Loc.OnLanguageChanged -= HandleLanguageChanged;
-        }
-
-        private void HandleLanguageChanged()
-        {
-            _lastStateHash = int.MinValue;
         }
 
         private void Start()
@@ -165,46 +141,15 @@ namespace DarklightKnight
 
             _canvas = PixelUIHelper.CreateCanvas("MinimapHUD_Canvas", 15, transform);
 
-            // Enlarged, super-readable semi-transparent dark glass minimap panel (246x216)
-            Image panel = PixelUIHelper.CreatePanel(
-                _canvas.transform,
-                null,
-                new Vector2(246f, 216f),
-                new Vector2(1f, 1f),
-                new Vector2(-14f, -14f),
-                new Color(0.035f, 0.047f, 0.078f, 0.82f));
-            panel.raycastTarget = false;
-            Outline rim = panel.gameObject.AddComponent<Outline>();
-            rim.effectColor = new Color(0.24f, 0.34f, 0.48f, 0.92f);
-            rim.effectDistance = new Vector2(1f, -1f);
-            _panelRoot = panel.gameObject;
-
-            // Pixel Header: ЭТ 1/3 • БОЙ
-            _headerText = PixelUIHelper.CreateText(
-                panel.transform,
-                "FL 1/3",
-                10,
-                new Color(0.88f, 0.94f, 1f, 1f),
-                TextAnchor.UpperCenter,
-                FontStyle.Normal,
-                true,
-                true);
-            _headerText.rectTransform.offsetMin = new Vector2(8f, 184f);
-            _headerText.rectTransform.offsetMax = new Vector2(-8f, -8f);
-
-            // Virtual pixel buffer RawImage inside the sleek glass panel (2x integer scale: 112x88 -> 224x176)
-            GameObject mapObj = new GameObject("MinimapTexture");
-            mapObj.transform.SetParent(panel.transform, false);
-            RectTransform mrt = mapObj.AddComponent<RectTransform>();
-            mrt.anchorMin = new Vector2(0.5f, 0f);
-            mrt.anchorMax = new Vector2(0.5f, 0f);
-            mrt.pivot = new Vector2(0.5f, 0f);
-            mrt.anchoredPosition = new Vector2(0f, 10f);
-            mrt.sizeDelta = new Vector2(224f, 176f);
-
-            _mapImage = mapObj.AddComponent<RawImage>();
+            _panelRoot = new GameObject("RoomMap", typeof(RectTransform), typeof(RawImage));
+            _panelRoot.transform.SetParent(_canvas.transform, false);
+            _mapImage = _panelRoot.GetComponent<RawImage>();
+            RectTransform rect = _mapImage.rectTransform;
+            rect.anchorMin = rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = new Vector2(-138, -72);
+            rect.sizeDelta = new Vector2(TexW * 2, TexH * 2);
             _mapImage.texture = _mapTex;
-            _mapImage.color = Color.white;
             _mapImage.raycastTarget = false;
         }
 
@@ -260,9 +205,6 @@ namespace DarklightKnight
 
         private void RedrawMinimap(DungeonGenerator gen, bool pulseHigh)
         {
-            string roomLabel = gen.CurrentRoom != null ? Loc.RoomTypeName(gen.CurrentRoom.Type) : "";
-            _headerText.text = Loc.Format("hud.minimap_floor", gen.CurrentFloor, gen.maxFloors, roomLabel);
-
             // Clear virtual buffer
             for (int i = 0; i < _pixels.Length; i++)
             {
@@ -386,23 +328,13 @@ namespace DarklightKnight
                         FillRect(rx + 1, ry + RoomH - 2, RoomW - 2, 1, ColClearedHi);
                     }
 
-                    // Special rim for locked combat or current room
-                    if (isLockedCombat)
-                    {
-                        DrawRectOutline(rx, ry, RoomW, RoomH, pulseHigh ? ColLockedRimA : ColLockedRimB);
-                    }
-                    else if (isCurrent)
-                    {
-                        DrawRectOutline(rx, ry, RoomW, RoomH, pulseHigh ? ColCurrentRimA : ColCurrentRimB);
-                    }
-
-                    // Draw 5x5 glyph or pulsing player dot
                     if (isCurrent)
                     {
-                        // Draw room glyph slightly dimmer if special, then bright 3x3 pulsing player dot
-                        DrawRoomGlyph(r.Type, center.x, center.y);
+                        DrawRectOutline(rx, ry, RoomW, RoomH, pulseHigh ? ColCurrentRimA : ColCurrentRimB);
+                        if (isLockedCombat)
+                            FillRect(rx + 1, ry, RoomW - 2, 1, pulseHigh ? ColLockedRimA : ColLockedRimB);
                         Color32 dotCol = pulseHigh ? ColPlayerDotA : ColPlayerDotB;
-                        FillRect(center.x - 1, center.y - 1, 3, 3, dotCol);
+                        FillRect(center.x - 3, center.y - 3, 6, 6, dotCol);
                     }
                     else
                     {
@@ -411,7 +343,7 @@ namespace DarklightKnight
                 }
                 else
                 {
-                    // Unexplored adjacent room: dark hollow outline #485470 with dim '?'
+                    // Unexplored adjacent room with a dim '?'
                     FillRect(rx + 1, ry + 1, RoomW - 2, RoomH - 2, ColUnexploredBg);
                     DrawRectOutline(rx, ry, RoomW, RoomH, ColUnexploredRim);
                     DrawGlyph5x5(GlyphQuestion, center.x, center.y, ColGlyphDim);

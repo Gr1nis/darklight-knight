@@ -190,7 +190,7 @@ namespace DarklightKnight
                 iconImg.rectTransform.anchoredPosition = new Vector2(0f, -48f);
                 _cardIcons[i] = iconImg;
 
-                // Crisp gold/cyan title (PressStart2P 12px)
+                // Pixel heading
                 Text cardTitle = PixelUIHelper.CreateText(
                     cardBtn.transform,
                     "PERK",
@@ -207,11 +207,11 @@ namespace DarklightKnight
                 cardTitle.rectTransform.sizeDelta = new Vector2(-36f, 40f);
                 _cardTitles[i] = cardTitle;
 
-                // Clean wrapped description (Silkscreen 12px)
+                // Wrapped description
                 Text cardDesc = PixelUIHelper.CreateText(
                     cardBtn.transform,
                     "",
-                    12,
+                    16,
                     new Color(0.86f, 0.91f, 0.98f, 1f),
                     TextAnchor.UpperCenter,
                     FontStyle.Normal,
